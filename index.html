@@ -1130,42 +1130,62 @@
 </div>
 
 
-<!-- AR Mode Modal (9:16 直向 AR 成就卡 / 貓咪全身展示動畫) -->
-<div class="modal-backdrop" id="arModeModal">
-  <div class="modal" id="arModalBox" style="max-width:560px;width:96vw;max-height:94vh;display:flex;flex-direction:column;overflow-y:auto;padding:12px;">
-    <h3 style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-      <span>📷 AR 實境展示 (9:16)</span>
-      <span style="display:flex;gap:5px;align-items:center;">
-        <button class="food-btn" type="button" id="btnArExpand" style="padding:4px 8px;font-size:11px;" title="放大／縮小視窗">⛶ 放大</button>
-        <button class="close-btn" id="btnCloseArMode">✕</button>
-      </span>
-    </h3>
-    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-      <button class="food-btn" type="button" id="btnArTabCard" style="flex:1;background:#fef08a;padding:7px 6px;">🃏 AR 成就卡</button>
-      <button class="food-btn" type="button" id="btnArTabCat" style="flex:1;padding:7px 6px;">🐾 貓咪全身動畫</button>
-      <button class="food-btn" type="button" id="btnArFlipCam" style="flex:0 0 auto;padding:7px 10px;">🔄 轉鏡頭</button>
-      <button class="food-btn" type="button" id="btnArAlbum" style="flex:0 0 auto;padding:7px 10px;">🖼️ 相簿 (<span id="arAlbumCount">0</span>)</button>
+<!-- AR Mode Modal (手機 App 式 9:16 直向 AR 相機) -->
+<div class="modal-backdrop" id="arModeModal" style="background:rgba(9,11,20,0.92);padding:0;">
+  <div id="arModalBox" style="position:relative;width:100vw;max-width:480px;height:100dvh;max-height:100vh;margin:0 auto;display:flex;flex-direction:column;background:#0b1020;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,0.6);">
+    <!-- Floating Top Camera Bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px 6px 12px;background:linear-gradient(180deg,rgba(0,0,0,0.72),rgba(0,0,0,0.18));z-index:4;">
+      <button type="button" id="btnCloseArMode" aria-label="關閉 AR" style="width:38px;height:38px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.28);background:rgba(0,0,0,0.45);color:#fff;font-size:16px;font-weight:800;cursor:pointer;">✕</button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="btnArFitMode" style="height:34px;padding:0 10px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.28);background:rgba(0,0,0,0.45);color:#fef08a;font-size:11px;font-weight:800;cursor:pointer;">↔️ 原比例</button>
+        <button type="button" id="btnArFlipCam" style="height:34px;padding:0 10px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.28);background:rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">🔄 轉鏡頭</button>
+        <button type="button" id="btnArAlbum" style="height:34px;padding:0 10px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.28);background:rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">🖼️ <span id="arAlbumCount">0</span></button>
+        <button type="button" id="btnArExpand" style="height:34px;padding:0 9px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.28);background:rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:800;cursor:pointer;" title="放大／縮小視窗">⛶</button>
+      </div>
     </div>
-    <div id="arStageWrap" style="position:relative;aspect-ratio:9/16;height:56vh;max-height:620px;max-width:100%;margin:0 auto 8px auto;background:linear-gradient(135deg,#1e293b,#312e81);border:3px solid #2b1d28;border-radius:16px;overflow:hidden;touch-action:none;flex-shrink:0;">
-      <video id="arVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;"></video>
-      <canvas id="arOverlayCanvas" width="360" height="640" style="position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;"></canvas>
-      <div id="arRecBadge" style="display:none;position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;color:#fff;background:#dc2626;padding:3px 8px;border-radius:99px;letter-spacing:0.5px;">● REC 00:00</div>
-      <div id="arCamBadge" style="position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,0.5);padding:3px 7px;border-radius:99px;">後鏡頭</div>
-      <div id="arCamHint" style="position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,0.48);padding:3px 7px;border-radius:8px;">拖曳移動・滑桿縮放</div>
+
+    <!-- 9:16 Viewfinder Stage -->
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 6px;">
+      <div id="arStageWrap" style="position:relative;aspect-ratio:9/16;height:100%;max-height:100%;max-width:100%;background:linear-gradient(135deg,#0f172a,#1e1b4b);border-radius:18px;overflow:hidden;touch-action:none;box-shadow:0 8px 28px rgba(0,0,0,0.5);">
+        <video id="arVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;"></video>
+        <canvas id="arOverlayCanvas" width="360" height="640" style="position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;"></canvas>
+        <div id="arRecBadge" style="display:none;position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;color:#fff;background:rgba(220,38,38,0.92);padding:4px 10px;border-radius:99px;letter-spacing:0.6px;box-shadow:0 2px 8px rgba(0,0,0,0.35);">● REC 00:00</div>
+        <div id="arCamBadge" style="position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(0,0,0,0.48);padding:3px 9px;border-radius:99px;">後鏡頭 · 原比例</div>
+        <div id="arCamHint" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:700;color:rgba(255,255,255,0.92);background:rgba(0,0,0,0.42);padding:3px 10px;border-radius:99px;">拖曳移動・點「調整」改大小濾鏡</div>
+      </div>
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <select id="arFilterSel" style="flex:1;padding:6px;border:2px solid #2b1d28;border-radius:8px;font-size:11px;font-weight:700;background:#fffbeb;"></select>
-      <select id="arFrameSel" style="flex:1;padding:6px;border:2px solid #2b1d28;border-radius:8px;font-size:11px;font-weight:700;background:#fffbeb;"></select>
+
+    <!-- Collapsible Adjustment Drawer -->
+    <div id="arAdjustPanel" style="display:none;background:rgba(15,23,42,0.95);border-top:1px solid rgba(255,255,255,0.16);padding:10px 14px;color:#fff;z-index:5;">
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <select id="arFilterSel" style="flex:1;padding:7px 8px;border:1.5px solid rgba(255,255,255,0.28);border-radius:10px;font-size:12px;font-weight:700;background:#1e293b;color:#fff;"></select>
+        <select id="arFrameSel" style="flex:1;padding:7px 8px;border:1.5px solid rgba(255,255,255,0.28);border-radius:10px;font-size:12px;font-weight:700;background:#1e293b;color:#fff;"></select>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:11px;font-weight:800;width:54px;">貓／卡大小</span>
+        <input id="arScaleRange" type="range" min="60" max="170" value="100" style="flex:1;" />
+        <span id="arScaleVal" style="font-size:11px;font-weight:800;width:38px;text-align:right;">100%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:11px;font-weight:800;width:54px;">鏡頭縮放</span>
+        <input id="arCamZoomRange" type="range" min="100" max="220" value="100" style="flex:1;" />
+        <span id="arCamZoomVal" style="font-size:11px;font-weight:800;width:38px;text-align:right;">1.0×</span>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-      <span style="font-size:11px;font-weight:800;white-space:nowrap;">縮放</span>
-      <input id="arScaleRange" type="range" min="60" max="170" value="100" style="flex:1;" />
-      <span id="arScaleVal" style="font-size:11px;font-weight:800;width:38px;text-align:right;">100%</span>
-    </div>
-    <div style="display:flex;gap:6px;">
-      <button class="primary-btn" id="btnArCapture" style="flex:1.2;margin-top:0;padding:10px 6px;font-size:13px;background:linear-gradient(135deg,#ec4899,#f43f5e);">📸 拍照 1080×1920</button>
-      <button class="primary-btn" id="btnArRecord" style="flex:1;margin-top:0;padding:10px 6px;font-size:13px;background:linear-gradient(135deg,#ef4444,#b91c1c);">⏺️ 錄影</button>
-      <button class="primary-btn" id="btnArBack" style="flex:0.55;margin-top:0;padding:10px 6px;font-size:13px;background:#e5e7eb;color:#374151;">返回</button>
+
+    <!-- Mobile Camera Bottom Deck -->
+    <div style="padding:8px 14px calc(14px + env(safe-area-inset-bottom, 0px)) 14px;background:linear-gradient(0deg,rgba(0,0,0,0.88),rgba(0,0,0,0.45));z-index:4;">
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px;">
+        <button type="button" id="btnArTabCat" style="padding:5px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:#fef08a;color:#111827;font-size:12px;font-weight:800;cursor:pointer;">🐾 貓咪</button>
+        <button type="button" id="btnArTabCard" style="padding:5px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.14);color:#fff;font-size:12px;font-weight:800;cursor:pointer;">🃏 成就卡</button>
+        <button type="button" id="btnArBack" style="padding:5px 12px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;">返回</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-around;gap:12px;">
+        <button type="button" id="btnArRecord" style="min-width:74px;height:48px;border-radius:99px;border:2px solid #fca5a5;background:rgba(220,38,38,0.88);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">⏺️ 錄影</button>
+        <button type="button" id="btnArCapture" aria-label="拍 1080x1920 AR 相片" style="width:68px;height:68px;border-radius:99px;border:4px solid #fff;background:linear-gradient(135deg,#ec4899,#f43f5e);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 18px rgba(244,63,94,0.55);display:flex;align-items:center;justify-content:center;">📸</button>
+        <button type="button" id="btnArAdjust" style="min-width:74px;height:48px;border-radius:99px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.14);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;">🎛️ 調整</button>
+      </div>
+      <div style="text-align:center;font-size:10px;color:rgba(255,255,255,0.62);margin-top:6px;">拍照／錄影輸出 1080×1920 (9:16)</div>
     </div>
   </div>
 </div>
@@ -3676,8 +3696,8 @@
       if (RUG_STYLES[rd.rug]) drawProceduralRug(RUG_STYLES[rd.rug]);
       // Customizable Multi-Slot Room Decor (left, backLeft, backRight, right)
       const _decorSlots = [
-        { key: "decorBackLeft",  x: 34,  y: 72, scale: 0.85 },
-        { key: "decorBackRight", x: 92,  y: 72, scale: 0.85 },
+        { key: "decorBackLeft",  x: 34,  y: 86, scale: 0.88 },
+        { key: "decorBackRight", x: 92,  y: 86, scale: 0.88 },
         { key: "decorLeft",      x: 4,   y: 86, scale: 1.0  },
         { key: "decorRight",     x: 120, y: 86, scale: 1.0  }
       ];
@@ -7627,7 +7647,26 @@
   let arTimer = null;
   let arMode = "cat";
   let arFacing = "environment"; // "environment" | "user"
+  let arFitMode = "contain";    // "contain" (no zoom) | "cover" (fill)
+  let arCamZoom = 1.0;          // 1.0 .. 2.2
   let arExpanded = false;
+  function updateArVideoStyle() {
+    const vid = document.getElementById("arVideo");
+    const badge = document.getElementById("arCamBadge");
+    const fitBtn = document.getElementById("btnArFitMode");
+    if (vid) {
+      vid.style.objectFit = arFitMode;
+      const sx = (arFacing === "user" ? -1 : 1) * arCamZoom;
+      vid.style.transform = `scale(${sx}, ${arCamZoom})`;
+      vid.style.transformOrigin = "center center";
+    }
+    if (badge) {
+      badge.textContent = `${arFacing === "user" ? "前鏡頭" : "後鏡頭"} · ${arFitMode === "contain" ? "原比例" : "填滿"}${arCamZoom > 1.01 ? ` ${arCamZoom.toFixed(1)}×` : ""}`;
+    }
+    if (fitBtn) {
+      fitBtn.textContent = arFitMode === "contain" ? "↔️ 原比例" : "↔️ 填滿";
+    }
+  }
   let arX = AR_W / 2, arY = AR_H / 2, arScale = 1.0;
   let arDragging = false;
   let arAlbum = loadJSON("nekopocket_ar_album_v1", []);
@@ -7726,14 +7765,14 @@
       return;
     }
     const recCanvas = document.createElement("canvas");
-    recCanvas.width = 720; recCanvas.height = 1280;
+    recCanvas.width = 1080; recCanvas.height = 1920;
     const rctx = recCanvas.getContext("2d");
     const drawFrame = () => {
       const prevX = arX, prevY = arY, prevScale = arScale;
-      arX = prevX * (720 / AR_W);
-      arY = prevY * (1280 / AR_H);
-      arScale = prevScale * (720 / AR_W);
-      renderArFrame(rctx, 720, 1280, true);
+      arX = prevX * (1080 / AR_W);
+      arY = prevY * (1920 / AR_H);
+      arScale = prevScale * (1080 / AR_W);
+      renderArFrame(rctx, 1080, 1920, true);
       arX = prevX; arY = prevY; arScale = prevScale;
     };
     drawFrame();
@@ -7747,7 +7786,7 @@
     const mimeCandidates = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
     const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
     try {
-      arRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(stream);
+      arRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 5500000 }) : new MediaRecorder(stream);
     } catch (_) {
       showToast("啟動 AR 錄影失敗");
       return;
@@ -7801,7 +7840,7 @@
       const ss = String(sec % 60).padStart(2, "0");
       if (badge) badge.textContent = `● REC ${mm}:${ss}`;
     }, 250);
-    showToast("⏺️ 開始錄製 9:16 AR 影片");
+    showToast("⏺️ 開始錄製 1080×1920 AR 影片");
   }
 
   function stopArCamera() {
@@ -7830,23 +7869,22 @@
     const vid = document.getElementById("arVideo");
     if (includeBg) {
       if (arStream && vid && vid.readyState >= 2) {
-        // Cover-crop video into vertical 9:16 canvas and mirror if front camera
+        targetCtx.fillStyle = "#000";
+        targetCtx.fillRect(0, 0, W, H);
         const vw = vid.videoWidth || W, vh = vid.videoHeight || H;
         const vRatio = vw / vh, cRatio = W / H;
-        let sx = 0, sy = 0, sw = vw, sh = vh;
-        if (vRatio > cRatio) {
-          sw = vh * cRatio;
-          sx = (vw - sw) / 2;
+        let dw = W, dh = H;
+        if (arFitMode === "contain") {
+          if (vRatio > cRatio) { dw = W; dh = W / vRatio; }
+          else { dh = H; dw = H * vRatio; }
         } else {
-          sh = vw / cRatio;
-          sy = (vh - sh) / 2;
+          if (vRatio > cRatio) { dh = H; dw = H * vRatio; }
+          else { dw = W; dh = W / vRatio; }
         }
         targetCtx.save();
-        if (arFacing === "user") {
-          targetCtx.translate(W, 0);
-          targetCtx.scale(-1, 1);
-        }
-        targetCtx.drawImage(vid, sx, sy, sw, sh, 0, 0, W, H);
+        targetCtx.translate(W / 2, H / 2);
+        targetCtx.scale((arFacing === "user" ? -1 : 1) * arCamZoom, arCamZoom);
+        targetCtx.drawImage(vid, 0, 0, vw, vh, -dw / 2, -dh / 2, dw, dh);
         targetCtx.restore();
       } else {
         const g = targetCtx.createLinearGradient(0, 0, W, H);
@@ -7923,16 +7961,15 @@
   function updateArTabStyles() {
     const tc = document.getElementById("btnArTabCard");
     const tm = document.getElementById("btnArTabCat");
-    if (tc) tc.style.background = arMode === "card" ? "#fef08a" : "#fff";
-    if (tm) tm.style.background = arMode === "cat" ? "#fef08a" : "#fff";
+    if (tc) { tc.style.background = arMode === "card" ? "#fef08a" : "rgba(255,255,255,0.14)"; tc.style.color = arMode === "card" ? "#111827" : "#fff"; }
+    if (tm) { tm.style.background = arMode === "cat" ? "#fef08a" : "rgba(255,255,255,0.14)"; tm.style.color = arMode === "cat" ? "#111827" : "#fff"; }
   }
 
   async function startArCamera() {
     const hint = document.getElementById("arCamHint");
     const badge = document.getElementById("arCamBadge");
     const vid = document.getElementById("arVideo");
-    if (badge) badge.textContent = arFacing === "user" ? "前鏡頭" : "後鏡頭";
-    if (vid) vid.style.transform = arFacing === "user" ? "scaleX(-1)" : "none";
+    updateArVideoStyle();
     if (arStream) {
       try { arStream.getTracks().forEach(t => t.stop()); } catch (_) {}
       arStream = null;
@@ -7940,7 +7977,7 @@
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       try {
         arStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: arFacing }, width: { ideal: 720 }, height: { ideal: 1280 } },
+          video: { facingMode: { ideal: arFacing } },
           audio: false
         });
         if (vid) {
@@ -7948,7 +7985,8 @@
           vid.style.display = "block";
           await vid.play().catch(()=>{});
         }
-        if (hint) hint.textContent = `📷 ${arFacing === "user" ? "前鏡頭" : "後鏡頭"} 9:16 已開啟 · 拖曳移動・滑桿縮放`;
+        updateArVideoStyle();
+        if (hint) hint.textContent = "拖曳移動・點「調整」改大小濾鏡";
       } catch (_) {
         if (vid) vid.style.display = "none";
         if (hint) hint.textContent = "未授權相機（星空背景模擬 9:16 AR）· 可拖曳縮放";
@@ -8007,22 +8045,30 @@
     await startArCamera();
     showToast(arFacing === "user" ? "🤳 已切換到前置鏡頭" : "📷 已切換到後置鏡頭");
   });
+  document.getElementById("btnArFitMode")?.addEventListener("click", () => {
+    sfx("click");
+    arFitMode = arFitMode === "contain" ? "cover" : "contain";
+    updateArVideoStyle();
+    showToast(arFitMode === "contain" ? "原比例：完整顯示相機畫面（唔 zoom 大）" : "填滿：自動裁切填滿 9:16 畫面");
+  });
+  document.getElementById("btnArAdjust")?.addEventListener("click", () => {
+    sfx("click");
+    const panel = document.getElementById("arAdjustPanel");
+    if (panel) panel.style.display = panel.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("arCamZoomRange")?.addEventListener("input", (e) => {
+    arCamZoom = Number(e.target.value) / 100;
+    const zv = document.getElementById("arCamZoomVal");
+    if (zv) zv.textContent = `${arCamZoom.toFixed(1)}×`;
+    updateArVideoStyle();
+  });
   document.getElementById("btnArExpand")?.addEventListener("click", () => {
     sfx("click");
     arExpanded = !arExpanded;
     const box = document.getElementById("arModalBox");
-    const wrap = document.getElementById("arStageWrap");
     const btn = document.getElementById("btnArExpand");
-    if (box) {
-      box.style.maxWidth = arExpanded ? "98vw" : "560px";
-      box.style.width = arExpanded ? "98vw" : "96vw";
-      box.style.maxHeight = arExpanded ? "98vh" : "94vh";
-    }
-    if (wrap) {
-      wrap.style.height = arExpanded ? "68vh" : "56vh";
-      wrap.style.maxHeight = arExpanded ? "820px" : "620px";
-    }
-    if (btn) btn.textContent = arExpanded ? "🗗 縮小" : "⛶ 放大";
+    if (box) box.style.maxWidth = arExpanded ? "100vw" : "480px";
+    if (btn) btn.textContent = arExpanded ? "🗗" : "⛶";
   });
   document.getElementById("btnArAlbum")?.addEventListener("click", () => {
     sfx("click");
