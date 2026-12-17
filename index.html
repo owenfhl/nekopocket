@@ -1149,6 +1149,7 @@
     <div id="arStageWrap" style="position:relative;aspect-ratio:9/16;height:56vh;max-height:620px;max-width:100%;margin:0 auto 8px auto;background:linear-gradient(135deg,#1e293b,#312e81);border:3px solid #2b1d28;border-radius:16px;overflow:hidden;touch-action:none;flex-shrink:0;">
       <video id="arVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;"></video>
       <canvas id="arOverlayCanvas" width="360" height="640" style="position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;"></canvas>
+      <div id="arRecBadge" style="display:none;position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;color:#fff;background:#dc2626;padding:3px 8px;border-radius:99px;letter-spacing:0.5px;">● REC 00:00</div>
       <div id="arCamBadge" style="position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,0.5);padding:3px 7px;border-radius:99px;">後鏡頭</div>
       <div id="arCamHint" style="position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,0.48);padding:3px 7px;border-radius:8px;">拖曳移動・滑桿縮放</div>
     </div>
@@ -1161,9 +1162,10 @@
       <input id="arScaleRange" type="range" min="60" max="170" value="100" style="flex:1;" />
       <span id="arScaleVal" style="font-size:11px;font-weight:800;width:38px;text-align:right;">100%</span>
     </div>
-    <div style="display:flex;gap:8px;">
-      <button class="primary-btn" id="btnArCapture" style="flex:1.4;margin-top:0;padding:10px;font-size:14px;background:linear-gradient(135deg,#ec4899,#f43f5e);">📸 拍 9:16 AR 相片</button>
-      <button class="primary-btn" id="btnArBack" style="flex:0.6;margin-top:0;padding:10px;background:#e5e7eb;color:#374151;">返回</button>
+    <div style="display:flex;gap:6px;">
+      <button class="primary-btn" id="btnArCapture" style="flex:1.2;margin-top:0;padding:10px 6px;font-size:13px;background:linear-gradient(135deg,#ec4899,#f43f5e);">📸 拍照 1080×1920</button>
+      <button class="primary-btn" id="btnArRecord" style="flex:1;margin-top:0;padding:10px 6px;font-size:13px;background:linear-gradient(135deg,#ef4444,#b91c1c);">⏺️ 錄影</button>
+      <button class="primary-btn" id="btnArBack" style="flex:0.55;margin-top:0;padding:10px 6px;font-size:13px;background:#e5e7eb;color:#374151;">返回</button>
     </div>
   </div>
 </div>
@@ -7697,7 +7699,113 @@
     });
   }
 
+  let arRecorder = null;
+  let arRecChunks = [];
+  let arRecTimer = null;
+  let arRecDrawTimer = null;
+  let arRecStartedAt = 0;
+
+  function stopArRecording() {
+    if (arRecTimer) { clearInterval(arRecTimer); arRecTimer = null; }
+    if (arRecDrawTimer) { clearInterval(arRecDrawTimer); arRecDrawTimer = null; }
+    const badge = document.getElementById("arRecBadge");
+    if (badge) badge.style.display = "none";
+    const btn = document.getElementById("btnArRecord");
+    if (btn) {
+      btn.textContent = "⏺️ 錄影";
+      btn.style.background = "linear-gradient(135deg,#ef4444,#b91c1c)";
+    }
+    if (arRecorder && arRecorder.state !== "inactive") {
+      try { arRecorder.stop(); } catch (_) {}
+    }
+  }
+
+  function startArRecording() {
+    if (typeof MediaRecorder === "undefined") {
+      showToast("此瀏覽器暫不支援 AR 錄影");
+      return;
+    }
+    const recCanvas = document.createElement("canvas");
+    recCanvas.width = 720; recCanvas.height = 1280;
+    const rctx = recCanvas.getContext("2d");
+    const drawFrame = () => {
+      const prevX = arX, prevY = arY, prevScale = arScale;
+      arX = prevX * (720 / AR_W);
+      arY = prevY * (1280 / AR_H);
+      arScale = prevScale * (720 / AR_W);
+      renderArFrame(rctx, 720, 1280, true);
+      arX = prevX; arY = prevY; arScale = prevScale;
+    };
+    drawFrame();
+    let stream;
+    try {
+      stream = recCanvas.captureStream(24);
+    } catch (_) {
+      showToast("此環境無法擷取 AR 畫面錄影");
+      return;
+    }
+    const mimeCandidates = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    try {
+      arRecorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(stream);
+    } catch (_) {
+      showToast("啟動 AR 錄影失敗");
+      return;
+    }
+    arRecChunks = [];
+    arRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) arRecChunks.push(ev.data);
+    };
+    arRecorder.onstop = async () => {
+      const mime = (arRecorder && arRecorder.mimeType) || chosenMime || "video/webm";
+      const ext = mime.includes("mp4") ? "mp4" : "webm";
+      const blob = new Blob(arRecChunks, { type: mime });
+      arRecChunks = [];
+      const fname = `NekoPocket_AR_9x16_${arMode}_${Date.now()}.${ext}`;
+      try {
+        if (navigator.canShare) {
+          const file = new File([blob], fname, { type: mime });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "神貓機 AR 影片" });
+            showToast("🎬 AR 影片已開啟系統儲存／分享！");
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          showToast("已取消分享 AR 影片");
+          return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.download = fname;
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`🎬 已下載 AR 9:16 影片 (.${ext})`);
+    };
+    arRecorder.start(200);
+    arRecStartedAt = Date.now();
+    const badge = document.getElementById("arRecBadge");
+    if (badge) { badge.style.display = "block"; badge.textContent = "● REC 00:00"; }
+    const btn = document.getElementById("btnArRecord");
+    if (btn) {
+      btn.textContent = "⏹️ 停止";
+      btn.style.background = "linear-gradient(135deg,#374151,#111827)";
+    }
+    arRecDrawTimer = setInterval(drawFrame, 42);
+    arRecTimer = setInterval(() => {
+      const sec = Math.floor((Date.now() - arRecStartedAt) / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+      if (badge) badge.textContent = `● REC ${mm}:${ss}`;
+    }, 250);
+    showToast("⏺️ 開始錄製 9:16 AR 影片");
+  }
+
   function stopArCamera() {
+    stopArRecording();
     clearInterval(arTimer); arTimer = null;
     if (arStream) {
       try { arStream.getTracks().forEach(t => t.stop()); } catch (_) {}
@@ -7794,14 +7902,9 @@
       renderFaithfulGuildCard(targetCtx, -400, -205, 800, 410, th, cTitle, meta.playerName || "玩家", `${catInfo.name}・${catInfo.title}`, crop, st);
       targetCtx.restore();
     } else {
-      // Full-body animated cat with subtle floating sparkles
+      // Full-body animated cat (no name label)
       const bounce = Math.round(Math.sin(tickCount / 7) * 5);
       if (catSnap) targetCtx.drawImage(catSnap, 92, 96, 136, 136, -92, -92 + bounce, 184, 184);
-      targetCtx.fillStyle = "#fef08a";
-      targetCtx.font = "bold 14px sans-serif";
-      targetCtx.textAlign = "center";
-      targetCtx.fillText(`✨ ${catInfo.name}（${catInfo.title}）`, 0, 102 + bounce * 0.3);
-      targetCtx.textAlign = "left";
     }
     targetCtx.restore();
     const afId = document.getElementById("arFilterSel")?.value || "none";
@@ -7934,25 +8037,34 @@
     sfx("click");
     document.getElementById("arAlbumModal")?.classList.remove("open");
   });
+  document.getElementById("btnArRecord")?.addEventListener("click", () => {
+    sfx("click");
+    if (arRecorder && arRecorder.state !== "inactive") stopArRecording();
+    else startArRecording();
+  });
   document.getElementById("btnArCapture")?.addEventListener("click", async () => {
     sfx("coin");
     const snap = document.createElement("canvas");
-    snap.width = 540; snap.height = 960;
+    snap.width = 1080; snap.height = 1920;
     const prevX = arX, prevY = arY, prevScale = arScale;
-    arX = prevX * (540 / AR_W);
-    arY = prevY * (960 / AR_H);
-    arScale = prevScale * (540 / AR_W);
-    renderArFrame(snap.getContext("2d"), 540, 960, true);
+    arX = prevX * (1080 / AR_W);
+    arY = prevY * (1920 / AR_H);
+    arScale = prevScale * (1080 / AR_W);
+    renderArFrame(snap.getContext("2d"), 1080, 1920, true);
     arX = prevX; arY = prevY; arScale = prevScale;
     const dataUrl = snap.toDataURL("image/png");
-    const fname = `NekoPocket_AR_9x16_${arMode}_${Date.now()}.png`;
+    const thumb = document.createElement("canvas");
+    thumb.width = 360; thumb.height = 640;
+    thumb.getContext("2d").drawImage(snap, 0, 0, 360, 640);
+    const albumDataUrl = thumb.toDataURL("image/png");
+    const fname = `NekoPocket_AR_1080x1920_${arMode}_${Date.now()}.png`;
     const dt = new Date();
     const label = `${arMode === "card" ? "成就卡" : "貓咪"} · ${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`;
-    arAlbum.push({ name: fname, label, dataUrl });
+    arAlbum.push({ name: fname, label, dataUrl: albumDataUrl });
     saveArAlbum();
     const outcome = await shareOrDownloadDataUrl(dataUrl, fname);
-    if (outcome === "shared") showToast("📸 已存入 AR 相簿並開啟系統儲存／分享！");
-    else if (outcome === "downloaded") showToast("📸 已存入 AR 相簿並下載（手機可開相簿長按儲存）");
+    if (outcome === "shared") showToast("📸 已存相簿並輸出 1080×1920 PNG！");
+    else if (outcome === "downloaded") showToast("📸 已存相簿並下載 1080×1920 PNG");
     else showToast("📸 已自動存入 AR 相簿！");
   });
   // Drag support on 9:16 AR overlay
