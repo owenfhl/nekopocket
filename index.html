@@ -893,7 +893,7 @@
       </div>
       <div class="top-icons">
         <button class="mini-icon-btn" id="btnManual" title="遊戲說明書">📘</button>
-        <button class="mini-icon-btn" id="btnShop" title="金幣商店與換裝">🛍️</button>
+        <button class="mini-icon-btn" id="btnShop" title="金幣商店與房間佈置">🛍️</button>
         <button class="mini-icon-btn" id="btnHall" title="貓神榜">🏆</button>
         <button class="mini-icon-btn" id="btnSound" title="音效開關">🔊</button>
         <button class="mini-icon-btn" id="btnSettings" title="AI 設定與外觀">⚙️</button>
@@ -963,11 +963,7 @@
     </div>
 
     <!-- Food Sub-Menu -->
-    <div class="sub-panel" id="foodPanel">
-      <button class="food-btn" data-food="fish">🐟 小魚乾 (🪙6)</button>
-      <button class="food-btn" data-food="can">🥫 肉肉罐罐 (🪙16)</button>
-      <button class="food-btn" data-food="milk">🥛 溫牛奶 (🪙8)</button>
-    </div>
+    <div class="sub-panel" id="foodPanel"></div>
 
     <!-- Difficulty / Mini-game Sub-Menu -->
     <div class="sub-panel" id="diffPanel">
@@ -1116,6 +1112,8 @@
       <button class="food-btn" type="button" data-decor-slot="decorBackLeft" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">後左</button>
       <button class="food-btn" type="button" data-decor-slot="decorBackRight" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">後右</button>
       <button class="food-btn" type="button" data-decor-slot="decorRight" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">右位</button>
+      <button class="food-btn" type="button" data-decor-slot="decorRugLeft" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">毯左</button>
+      <button class="food-btn" type="button" data-decor-slot="decorRugRight" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">毯右</button>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <span id="decorSlotLabel" style="font-size:11.5px;font-weight:800;color:#2b1d28;">已擁有物件（右位）</span>
@@ -1304,7 +1302,7 @@
     </h3>
     <div class="hint" id="questsSummary" style="margin-bottom:8px;"></div>
     <div id="questsBody"></div>
-    <button class="primary-btn" id="btnClaimQuestBonus">🎁 領取全完成寶箱（+🪙25）</button>
+    <button class="primary-btn" id="btnClaimQuestBonus">🎁 領取全完成寶箱（+🪙15）</button>
   </div>
 </div>
 
@@ -1399,7 +1397,7 @@
 <div class="modal-backdrop" id="shopModal">
   <div class="modal">
     <h3>
-      <span>🛍️ 貓貓商店與換裝</span>
+      <span>🛍️ 貓貓商店與房間佈置</span>
       <button class="close-btn" data-close="shopModal">✕</button>
     </h3>
     <div class="info-card" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
@@ -1411,15 +1409,14 @@
       <button class="food-btn" type="button" id="btnCheckin" style="flex:1;padding:8px 6px;background:#fde68a;">📅 7日簽到</button>
     </div>
     <div style="display:flex;gap:5px;margin-bottom:8px;">
-      <button class="food-btn" type="button" data-shop-tab="room" style="flex:1;">🏠 換場景</button>
-      <button class="food-btn" type="button" data-shop-tab="snack" style="flex:1;">🐟 零食</button>
+      <button class="food-btn" type="button" data-shop-tab="room" style="flex:1;">🏠 房間佈置</button>
     </div>
-        <div id="shopRoomSubTabs" style="display:none;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
-      <button class="food-btn" type="button" data-room-sub="wall" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">牆紙 (50)</button>
-      <button class="food-btn" type="button" data-room-sub="floor" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">地板 (50)</button>
-      <button class="food-btn" type="button" data-room-sub="rug" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">地毯 (50)</button>
-      <button class="food-btn" type="button" data-room-sub="wallDecor" style="flex:1;min-width:58px;font-size:11px;padding:5px 4px;">牆上 (50)</button>
-      <button class="food-btn" type="button" data-room-sub="decor" style="flex:1;min-width:58px;font-size:11px;padding:5px 4px;">擺設 (50)</button>
+    <div id="shopRoomSubTabs" style="display:none;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+      <button class="food-btn" type="button" data-room-sub="wall" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">牆紙</button>
+      <button class="food-btn" type="button" data-room-sub="floor" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">地板</button>
+      <button class="food-btn" type="button" data-room-sub="rug" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">地毯</button>
+      <button class="food-btn" type="button" data-room-sub="wallDecor" style="flex:1;min-width:58px;font-size:11px;padding:5px 4px;">牆上</button>
+      <button class="food-btn" type="button" data-room-sub="decor" style="flex:1;min-width:58px;font-size:11px;padding:5px 4px;">擺設</button>
     </div>
 <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;" id="shopItemsList"></div>
     <button class="primary-btn" data-close="shopModal" style="margin-top:10px;">完成</button>
@@ -1445,33 +1442,7 @@
   };
 
   const SHOP_ITEMS = [
-    // Snacks
-    { id: "golden_fish", name: "黃金魚乾", desc: "+45飽 / +20開心", price: 60, type: "snack", hunger: 45, happy: 20, xp: 12 },
-    { id: "deluxe_salmon", name: "豪華三文魚刺身", desc: "+60飽 / +35開心 / +20XP", price: 90, type: "snack", hunger: 60, happy: 35, xp: 20 },
-    // Hats / Accessories (15 total: 5 per lineage — stay with ascended Cat God, never carried over!)
-    { id: "bow",        name: "🎀 粉紅蝴蝶結",   desc: "棉花系裝束", price: 130,  type: "hat", lineage: "fluffy" },
-    { id: "sakura_ring",name: "🌸 櫻花花環",     desc: "棉花系裝束", price: 220, type: "hat", lineage: "fluffy" },
-    { id: "angel_halo", name: "😇 聖光天使環",   desc: "棉花系裝束", price: 310, type: "hat", lineage: "fluffy" },
-    { id: "wing_clip",  name: "🦋 幻彩蝶翅髮夾", desc: "棉花系裝束", price: 370, type: "hat", lineage: "fluffy" },
-    { id: "lace_crown", name: "👑 蕾絲小皇冠",   desc: "棉花系高級", price: 450, type: "hat", lineage: "fluffy" },
-
-    { id: "sprout",     name: "🌿 幸運小嫩芽",   desc: "橘皮系裝束", price: 150,  type: "hat", lineage: "ginger" },
-    { id: "cap",        name: "🧢 潮牌鴨舌帽",   desc: "橘皮系裝束", price: 250, type: "hat", lineage: "ginger" },
-    { id: "headset",    name: "🎧 貓耳耳機",     desc: "橘皮系裝束", price: 330, type: "hat", lineage: "ginger" },
-    { id: "scarf_or",   name: "🧣 暖橙小頸巾",   desc: "橘皮系裝束", price: 360, type: "hat", lineage: "ginger" },
-    { id: "chef_hat",   name: "🍳 小廚師高帽",   desc: "橘皮系高級", price: 430, type: "hat", lineage: "ginger" },
-
-    { id: "shades",     name: "🕶️ 酷炫墨鏡",     desc: "燕尾系裝束", price: 260, type: "hat", lineage: "tuxedo" },
-    { id: "tophat",     name: "🎩 紳士小禮帽",   desc: "燕尾系裝束", price: 340, type: "hat", lineage: "tuxedo" },
-    { id: "wizard_hat", name: "🧙 星光巫師帽",   desc: "燕尾系裝束", price: 410, type: "hat", lineage: "tuxedo" },
-    { id: "monocle",    name: "🧐 單片金框鏡",   desc: "燕尾系裝束", price: 380, type: "hat", lineage: "tuxedo" },
-    { id: "vamp_collar",name: "🧛 暗夜披風領",   desc: "燕尾系高級", price: 460, type: "hat", lineage: "tuxedo" },
-
-    { id: "bell_red",   name: "🔔 招財紅鈴鐺",   desc: "三花系裝束", price: 140,  type: "hat", lineage: "calico" },
-    { id: "kasa_hat",   name: "👒 和風編織斗笠", desc: "三花系裝束", price: 240, type: "hat", lineage: "calico" },
-    { id: "tea_leaf",   name: "🍵 抹茶小頭巾",   desc: "三花系裝束", price: 310, type: "hat", lineage: "calico" },
-    { id: "pirate_patch",name:"🏴‍☠️ 冒險家眼罩", desc: "三花系裝束", price: 380, type: "hat", lineage: "calico" },
-    { id: "gold_koban", name: "🪙 千萬兩小判",   desc: "三花系高級", price: 460, type: "hat", lineage: "calico" },
+    // 商店只販售「房間佈置」（零食與帽飾已移除）：牆紙 / 地板 / 地毯 / 牆上佈置 / 房間擺設
 
     // Room Parts (more unlocked as you discover more cat forms!)
     { id: "wall_sakura",  name: "🌸 櫻花粉格牆紙", desc: "更換牆壁背景", price: 140,  type: "room", slot: "wall", reqForms: 0 },
@@ -1497,7 +1468,7 @@
     { id: "decor_arcade",    name: "🕹️ 迷你街機",     desc: "需解鎖 6 種貓", price: 310, type: "room", slot: "decor", reqForms: 6 },
     { id: "decor_luckycat",  name: "🐱 黃金招財貓",   desc: "需解鎖 10 種貓",price: 280, type: "room", slot: "decor", reqForms: 10 },
     { id: "decor_globe",     name: "🔮 魔法水晶球",   desc: "需解鎖 14 種貓",price: 330, type: "room", slot: "decor", reqForms: 14 },
-    { id: "decor_piano",     name: "🎹 奶油小鋼琴",   desc: "需解鎖 20 種貓",price: 380, type: "room", slot: "decor", reqForms: 20 },
+    { id: "decor_piano",     name: "🎹 奶油小鋼琴",   desc: "房間右側擺設", price: 380, type: "room", slot: "decor", reqForms: 0 },
     { id: "wall_window",     name: "🪟 陽光小窗",     desc: "牆上預設（免費）", price: 0,   type: "room", slot: "wallDecor", reqForms: 0, isDefault: true },
     { id: "wall_clock",      name: "🕰️ 復古掛鐘",     desc: "牆上預設（免費）", price: 0,   type: "room", slot: "wallDecor", reqForms: 0, isDefault: true },
     { id: "wall_garland",    name: "🎏 彩旗掛飾",     desc: "牆上佈置（3位可擺）", price: 130, type: "room", slot: "wallDecor", reqForms: 0 },
@@ -1720,11 +1691,133 @@
     { id: "fdec_x30", name: "🐱 粉白招財", desc: "房間擺設（4位可擺）", price: 362, type: "room", slot: "decor", reqForms: 18 },
     { id: "fdec_x31", name: "🐱 黑金招財", desc: "房間擺設（4位可擺）", price: 387, type: "room", slot: "decor", reqForms: 18 },
     { id: "fdec_x32", name: "🧊 冰藍水球", desc: "房間擺設（4位可擺）", price: 212, type: "room", slot: "decor", reqForms: 18 },
-    { id: "fdec_x33", name: "🔥 赤焰水球", desc: "房間擺設（4位可擺）", price: 265, type: "room", slot: "decor", reqForms: 25 },
-    { id: "fdec_x34", name: "🎹 黑亮鋼琴", desc: "房間擺設（4位可擺）", price: 290, type: "room", slot: "decor", reqForms: 25 },
-    { id: "fdec_x35", name: "🎹 粉紅鋼琴", desc: "房間擺設（4位可擺）", price: 315, type: "room", slot: "decor", reqForms: 25 },
-    { id: "fdec_x36", name: "👑 皇家軟墊", desc: "房間擺設（4位可擺）", price: 340, type: "room", slot: "decor", reqForms: 25 },
-    { id: "fdec_x37", name: "☁️ 雲朵軟墊", desc: "房間擺設（4位可擺）", price: 365, type: "room", slot: "decor", reqForms: 25 }
+    { id: "fdec_x33", name: "🔥 赤焰水球", desc: "房間擺設（4位可擺）", price: 265, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_x34", name: "🎹 黑亮鋼琴", desc: "房間擺設（4位可擺）", price: 290, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_x35", name: "🎹 粉紅鋼琴", desc: "房間擺設（4位可擺）", price: 315, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_x36", name: "👑 皇家軟墊", desc: "房間擺設（4位可擺）", price: 340, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_x37", name: "☁️ 雲朵軟墊", desc: "房間擺設（4位可擺）", price: 365, type: "room", slot: "decor", reqForms: 0 },
+    // === 新增擺設・金幣直購款（無需圖鑑）===
+    { id: "fdec_y01", name: "🛋️ 雲朵小沙發",   desc: "全新傢俬（金幣直購）", price: 230, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y02", name: "🔥 磚砌小壁爐",   desc: "全新傢俬（金幣直購）", price: 300, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y03", name: "⛲ 迷你流水噴泉", desc: "全新擺設（金幣直購）", price: 320, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y04", name: "🚀 玩具小火箭",   desc: "全新玩具（金幣直購）", price: 210, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y05", name: "🔭 看星小望遠鏡", desc: "全新擺設（金幣直購）", price: 280, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y06", name: "🎰 貓貓扭蛋機",   desc: "全新擺設（金幣直購）", price: 340, type: "room", slot: "decor", reqForms: 0 },
+    // === 新增擺設・圖鑑解鎖款 ===
+    { id: "fdec_y07", name: "🛋️ 櫻粉沙發",     desc: "需解鎖 10 種貓", price: 360, type: "room", slot: "decor", reqForms: 10 },
+    { id: "fdec_y08", name: "🔥 青瓷壁爐",     desc: "需解鎖 18 種貓", price: 380, type: "room", slot: "decor", reqForms: 18 },
+    { id: "fdec_y09", name: "⛲ 星夜噴泉",     desc: "需解鎖 25 種貓", price: 400, type: "room", slot: "decor", reqForms: 25 },
+    { id: "fdec_y10", name: "🚀 星際火箭",     desc: "全新玩具（金幣直購）", price: 420, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y11", name: "🔭 黃金望遠鏡",   desc: "全新擺設（金幣直購）", price: 440, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_y12", name: "🎰 星空扭蛋機",   desc: "全新擺設（金幣直購）", price: 460, type: "room", slot: "decor", reqForms: 0 },
+    // === 新增牆上佈置・金幣直購款 ===
+    { id: "wdec_y01", name: "🏮 紙燈籠吊飾",   desc: "牆上佈置（金幣直購）", price: 180, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_y02", name: "🪧 貓爪海報",     desc: "牆上佈置（金幣直購）", price: 200, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_y03", name: "🎐 玻璃風鈴",     desc: "牆上佈置（金幣直購）", price: 220, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_y04", name: "🖼️ 貓咪合照框",   desc: "牆上佈置（金幣直購）", price: 240, type: "room", slot: "wallDecor", reqForms: 0 },
+    // === 新增牆上佈置・圖鑑解鎖款 ===
+    { id: "wdec_y05", name: "🏮 櫻花燈籠",     desc: "需解鎖 10 種貓", price: 300, type: "room", slot: "wallDecor", reqForms: 10 },
+    { id: "wdec_y06", name: "🪧 星空海報",     desc: "需解鎖 18 種貓", price: 320, type: "room", slot: "wallDecor", reqForms: 18 },
+    { id: "wdec_y07", name: "🎐 琉璃風鈴",     desc: "牆上佈置（金幣直購）", price: 350, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_y08", name: "🖼️ 黃金畫框",     desc: "牆上佈置（金幣直購）", price: 380, type: "room", slot: "wallDecor", reqForms: 0 },
+    // === 新增牆紙（wall_z01–z20）：全部金幣直購，使用新圖案（plaid / zigzag / vine / rain / tileW / rays / scallop / snow / hex / stripesWide）===
+    { id: "wall_z01", name: "🍭 糖果格紋牆紙",   desc: "牆紙分類（金幣直購）", price: 120, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z02", name: "🌈 彩虹斜紋牆紙",   desc: "牆紙分類（金幣直購）", price: 140, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z03", name: "🌿 藤蔓花園牆紙",   desc: "牆紙分類（金幣直購）", price: 150, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z04", name: "☔ 雨天窗邊牆紙",   desc: "牆紙分類（金幣直購）", price: 130, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z05", name: "🧱 復古花磚牆紙",   desc: "牆紙分類（金幣直購）", price: 160, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z06", name: "☀️ 陽光放射牆紙",   desc: "牆紙分類（金幣直購）", price: 170, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z07", name: "🐚 海洋魚鱗牆紙",   desc: "牆紙分類（金幣直購）", price: 180, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z08", name: "❄️ 冬日雪花牆紙",   desc: "牆紙分類（金幣直購）", price: 140, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z09", name: "🐝 蜂巢蜜糖牆紙",   desc: "牆紙分類（金幣直購）", price: 190, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z10", name: "🎀 粉紅緞帶牆紙",   desc: "牆紙分類（金幣直購）", price: 120, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z11", name: "🍵 抹茶千層牆紙",   desc: "牆紙分類（金幣直購）", price: 200, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z12", name: "🌇 黃昏天際牆紙",   desc: "牆紙分類（金幣直購）", price: 210, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z13", name: "🌌 星河雨落牆紙",   desc: "牆紙分類（金幣直購）", price: 220, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z14", name: "🪴 森系葉影牆紙",   desc: "牆紙分類（金幣直購）", price: 230, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z15", name: "🧁 馬卡龍格紋牆紙", desc: "牆紙分類（金幣直購）", price: 240, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z16", name: "🎠 兒童樂園牆紙",   desc: "牆紙分類（金幣直購）", price: 250, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z17", name: "🏰 城堡石磚牆紙",   desc: "牆紙分類（金幣直購）", price: 170, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z18", name: "🍂 秋日落葉牆紙",   desc: "牆紙分類（金幣直購）", price: 180, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z19", name: "🌊 深海水紋牆紙",   desc: "牆紙分類（金幣直購）", price: 210, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_z20", name: "🍀 四葉草園牆紙",   desc: "牆紙分類（金幣直購）", price: 190, type: "room", slot: "wall", reqForms: 0 },
+    // === 純色牆紙（wall_s01–wall_s12）：每款 🪙100 金幣直購 ===
+    { id: "wall_s01", name: "⬜ 純白牆紙",     desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s02", name: "🥛 奶油白牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s03", name: "🌾 燕麥米牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s04", name: "🧈 奶油黃牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s05", name: "🍑 蜜桃粉牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s06", name: "🌸 櫻桃粉牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s07", name: "💜 薰衣草牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s08", name: "🌫️ 霧霾藍牆紙",  desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s09", name: "☁️ 天空藍牆紙",  desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s10", name: "🌿 薄荷綠牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s11", name: "🌲 森林綠牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    { id: "wall_s12", name: "🧡 珊瑚橘牆紙",   desc: "純色牆紙（金幣直購）", price: 100, type: "room", slot: "wall", reqForms: 0 },
+    // === 新增地板（floor_z01–z20）：19 件金幣直購 + 1 件圖鑑解鎖（10 種）===
+    { id: "floor_z01", name: "🍯 蜂蜜拼木地板", desc: "地板分類（金幣直購）", price: 110, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z02", name: "🪵 人字拼花地板", desc: "地板分類（金幣直購）", price: 130, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z03", name: "🧺 藤編涼感地板", desc: "地板分類（金幣直購）", price: 150, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z04", name: "✨ 閃亮星塵地板", desc: "地板分類（金幣直購）", price: 170, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z05", name: "🫧 泡泡糖地磚", desc: "地板分類（金幣直購）", price: 190, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z06", name: "🌸 花瓣散落地板", desc: "地板分類（金幣直購）", price: 210, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z07", name: "🔵 圓點藍白地磚", desc: "地板分類（金幣直購）", price: 110, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z08", name: "🟩 菱格斜紋地板", desc: "地板分類（金幣直購）", price: 130, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z09", name: "🍇 葡萄紫斜紋", desc: "地板分類（金幣直購）", price: 150, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z10", name: "🍊 橘子奶油磚", desc: "地板分類（金幣直購）", price: 170, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z11", name: "🥥 椰奶木紋磚", desc: "地板分類（金幣直購）", price: 190, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z12", name: "🧊 冰島雪紋石", desc: "地板分類（金幣直購）", price: 210, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z13", name: "🌲 北歐松木地", desc: "地板分類（金幣直購）", price: 230, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z14", name: "🏖️ 淺灘白沙地", desc: "地板分類（金幣直購）", price: 240, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z15", name: "🍀 幸運草坪地", desc: "地板分類（金幣直購）", price: 200, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z16", name: "🎨 彩色拼布地板", desc: "地板分類（金幣直購）", price: 210, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z17", name: "🪨 雲霧灰石地", desc: "地板分類（金幣直購）", price: 220, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z18", name: "🧱 米白文化石", desc: "地板分類（金幣直購）", price: 250, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z19", name: "🦓 斑馬條紋地", desc: "地板分類（金幣直購）", price: 230, type: "room", slot: "floor", reqForms: 0 },
+    { id: "floor_z20", name: "👑 皇家藍絲絨", desc: "需解鎖 10 種貓", price: 260, type: "room", slot: "floor", reqForms: 10 },
+    // === 新增地毯（rug_z01–z20）：19 件金幣直購 + 1 件圖鑑解鎖（10 種），新圖案（dots / heart / paws / sun / bands / fish / catface）===
+    { id: "rug_z01", name: "🐾 滿地貓掌墊", desc: "地毯分類（金幣直購）", price: 100, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z02", name: "💗 愛心粉紅墊", desc: "地毯分類（金幣直購）", price: 120, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z03", name: "☀️ 小太陽圓墊", desc: "地毯分類（金幣直購）", price: 140, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z04", name: "🟣 圓點紫丁香", desc: "地毯分類（金幣直購）", price: 160, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z05", name: "🌈 彩虹條紋墊", desc: "地毯分類（金幣直購）", price: 180, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z06", name: "🍓 草莓牛奶墊", desc: "地毯分類（金幣直購）", price: 200, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z07", name: "🐟 魚骨圖案墊", desc: "地毯分類（金幣直購）", price: 110, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z08", name: "🧸 小熊格紋墊", desc: "地毯分類（金幣直購）", price: 130, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z09", name: "🌙 月牙夜光墊", desc: "地毯分類（金幣直購）", price: 150, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z10", name: "🍁 楓葉流蘇墊", desc: "地毯分類（金幣直購）", price: 170, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z11", name: "🫐 藍莓格紋墊", desc: "地毯分類（金幣直購）", price: 190, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z12", name: "🌺 熱帶花朵墊", desc: "地毯分類（金幣直購）", price: 210, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z13", name: "🐚 貝殼波紋墊", desc: "地毯分類（金幣直購）", price: 230, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z14", name: "🧶 摩洛哥花紋墊", desc: "地毯分類（金幣直購）", price: 180, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z15", name: "🪷 蓮花圓墊", desc: "地毯分類（金幣直購）", price: 200, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z16", name: "🎀 蝴蝶結格仔墊", desc: "地毯分類（金幣直購）", price: 220, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z17", name: "🍋 檸檬條紋墊", desc: "地毯分類（金幣直購）", price: 240, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z18", name: "🐈 貓臉圖案墊", desc: "地毯分類（金幣直購）", price: 250, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z19", name: "❄️ 霜雪花紋墊", desc: "地毯分類（金幣直購）", price: 230, type: "room", slot: "rug", reqForms: 0 },
+    { id: "rug_z20", name: "👑 金線波斯地毯", desc: "需解鎖 10 種貓", price: 260, type: "room", slot: "rug", reqForms: 10 },
+    // === 新增牆上佈置（wdec_z01–z12）：全部金幣直購，新造型（hanging_plant / photo / windchime / calendar / candle / banner / disco）===
+    { id: "wdec_z01", name: "🌿 吊掛綠植", desc: "牆上佈置（3位可擺）", price: 150, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z02", name: "📸 拍立得相框牆", desc: "牆上佈置（3位可擺）", price: 170, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z03", name: "🎐 貝殼風鈴", desc: "牆上佈置（3位可擺）", price: 190, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z04", name: "📅 貓貓月曆", desc: "牆上佈置（3位可擺）", price: 160, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z05", name: "🕯️ 壁掛燭台", desc: "牆上佈置（3位可擺）", price: 180, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z06", name: "🎏 招財直幅", desc: "牆上佈置（3位可擺）", price: 210, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z07", name: "🪩 迷你鏡球", desc: "牆上佈置・旋轉閃燈", price: 230, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z08", name: "🖼️ 雙相片框", desc: "牆上佈置（3位可擺）", price: 200, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z09", name: "🌵 壁掛多肉架", desc: "牆上佈置（3位可擺）", price: 220, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z10", name: "🐱 貓耳掛鐘", desc: "牆上佈置・搖擺鐘擺", price: 240, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z11", name: "🏮 招福提燈", desc: "牆上佈置（3位可擺）", price: 240, type: "room", slot: "wallDecor", reqForms: 0 },
+    { id: "wdec_z12", name: "🎨 貓咪塗鴉海報", desc: "牆上佈置（3位可擺）", price: 260, type: "room", slot: "wallDecor", reqForms: 0 },
+    // === 新增房間擺設（fdec_z01–z08）：全部金幣直購，全新造型（beanbag / wardrobe / desk / fridge / castle / plush / train / claw）===
+    { id: "fdec_z01", name: "🛋️ 懶骨頭豆袋", desc: "全新傢俬（金幣直購）", price: 190, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z02", name: "🚪 原木衣櫃", desc: "全新傢俬（金幣直購）", price: 250, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z03", name: "💻 貓奴書桌", desc: "全新傢俬（金幣直購）", price: 230, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z04", name: "🧊 迷你小雪櫃", desc: "全新傢俬（金幣直購）", price: 220, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z05", name: "🏰 貓咪小城堡", desc: "全新擺設（金幣直購）", price: 290, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z06", name: "🧸 巨型熊公仔", desc: "全新玩具（金幣直購）", price: 200, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z07", name: "🚂 玩具小火車", desc: "全新玩具（金幣直購）", price: 170, type: "room", slot: "decor", reqForms: 0 },
+    { id: "fdec_z08", name: "🕹️ 夾公仔機", desc: "全新擺設（金幣直購）", price: 280, type: "room", slot: "decor", reqForms: 0 }
   ];
 
   // Scene Metadata
@@ -1754,7 +1847,7 @@
     const baseState = defaultState();
     const nextState = Object.assign({}, baseState, incomingState);
     nextState.habits = Object.assign({}, baseState.habits, incomingState.habits || {});
-    nextState.roomDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "" }, incomingState.roomDecor || {});
+    nextState.roomDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "", decorRugLeft: "", decorRugRight: "" }, incomingState.roomDecor || {});
     if (nextState.roomDecor.decor && !nextState.roomDecor.decorRight) nextState.roomDecor.decorRight = nextState.roomDecor.decor;
     if (nextState.roomDecor.wallLeft === undefined) nextState.roomDecor.wallLeft = "wall_window";
     if (nextState.roomDecor.wallCenter === undefined) nextState.roomDecor.wallCenter = "";
@@ -1852,7 +1945,7 @@
       mysteryEvent: null,
       ownedItems: [],
       equippedHat: "",
-      roomDecor: { wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "" },
+      roomDecor: { wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "", decorRugLeft: "", decorRugRight: "", wallLeft: "wall_window", wallCenter: "", wallRight: "wall_clock" },
       habits: { feeds: 0, plays: 0, baths: 0, chats: 0, praises: 0, scolds: 0, sleeps: 0 },
       lastFreeFeedAt: 0,
       lastFreeCleanAt: 0,
@@ -1878,7 +1971,8 @@
   // Shared Decay Constants (per minute, 1.0x baseline):
   // Balanced for both office workers & active players (1.15x active cat):
   // Awake 100->0: Hunger ~5.6h, Clean ~5.8h, Happy ~6.0h, Energy ~7.2h
-  // Sleep protection window (0.25x): ~22-29h (100->0)
+  // Sleep protection window factor (0.6x): ~9.5-12h (100->0)
+  const SLEEP_WINDOW_FACTOR = 0.6; // 自動睡眠保護窗衰減倍率（0.6×）
   const BASE_DECAY_PER_MIN = {
     hunger: 0.26,
     happy:  0.24,
@@ -1975,7 +2069,7 @@
     { id: "gold",      name: "星空金卡",     bg: "linear-gradient(135deg,#1e1b4b,#78350f)", border: "#fcd34d", text: "#fef08a", accent: "#facc15", pat: "dots", req: 19, reqAch: "decor_12" },
     { id: "obsidian",  name: "喵皇曜黑至尊", bg: "linear-gradient(135deg,#09090b,#18181b,#3f3f46)", border: "#facc15", text: "#fef08a", accent: "#fbbf24", pat: "grid", req: 24 },
     { id: "celestial", name: "天界星穹卡",   bg: "linear-gradient(135deg,#0c4a6e,#312e81,#701a75)", border: "#bae6fd", text: "#f0f9ff", accent: "#38bdf8", pat: "dots", req: 28, reqAch: "dex_20" },
-    { id: "mythic",    name: "創世喵神幻彩", bg: "linear-gradient(135deg,#450a0a,#78350f,#1e1b4b,#064e3b)", border: "#fde047", text: "#fffbeb", accent: "#f472b6", pat: "grid", req: 34, reqAch: "dex_30" }
+    { id: "mythic",    name: "創世喵神幻彩", bg: "linear-gradient(135deg,#450a0a,#78350f,#1e1b4b,#064e3b)", border: "#fde047", text: "#fffbeb", accent: "#f472b6", pat: "grid", req: 34, reqAch: "dex_52" }
   ];
 
   function isThemeUnlocked(theme, gotAch) {
@@ -1995,18 +2089,18 @@
     { id: "gods_3",     name: "三神守護",   desc: "累計封印 3 位貓神",         reward: "稱號：貓宮守衛" },
     { id: "gods_5",     name: "貓神殿堂",   desc: "累計封印 5 位貓神",         reward: "稱號：殿堂飼主" },
     { id: "gods_10",    name: "十神傳奇",   desc: "累計封印 10 位貓神",        reward: "稱號：貓界傳奇" },
-    { id: "kittens_3",  name: "三花齊開",   desc: "收集全部 4 款幼年形態",     reward: "稱號：奶貓保姆" },
+    { id: "kittens_4",  name: "四款奶貓",   desc: "收集全部 4 款幼年形態",     reward: "稱號：奶貓保姆" },
     { id: "adults_5",   name: "成長圖鑑家", desc: "收集至少 5 款成年形態",     reward: "解鎖：翡翠綠卡" },
-    { id: "adults_9",   name: "成年大師",   desc: "收集全部 12 款成年形態",     reward: "稱號：進化博士" },
+    { id: "adults_12",  name: "成年大師",   desc: "收集全部 12 款成年形態",     reward: "稱號：進化博士" },
     { id: "elders_6",   name: "貓神傳說",   desc: "收集至少 6 款老年貓神",     reward: "稱號：貓神收藏家" },
-    { id: "elders_18",  name: "全形態制霸", desc: "解鎖全部 36 款最終貓神！",  reward: "稱號：終極喵皇" },
+    { id: "elders_36",  name: "全形態制霸", desc: "解鎖全部 36 款最終貓神！",  reward: "稱號：終極喵皇" },
     { id: "rich_50",    name: "儲錢入門",   desc: "同時持有 50 金幣以上",      reward: "稱號：節儉貓奴" },
     { id: "rich_100",   name: "貓界小富翁", desc: "同時持有 100 金幣以上",     reward: "稱號：黃金貓奴" },
     { id: "rich_250",   name: "魚乾大亨",   desc: "同時持有 250 金幣以上",     reward: "稱號：魚乾財閥" },
     { id: "picky_win",  name: "照顧達人",   desc: "令「嬌氣型」貓咪成功封神",  reward: "稱號：頂級鏟屎官" },
-    { id: "decor_3",    name: "小窩新裝",   desc: "收集 3 件裝扮或房間佈置",   reward: "稱號：見習裝修師" },
-    { id: "decor_6",    name: "室內設計師", desc: "收集 6 件裝扮或房間佈置",   reward: "稱號：風格設計師" },
-    { id: "decor_12",   name: "豪宅建築師", desc: "收集 12 件裝扮或房間佈置",  reward: "解鎖：星空金卡" },
+    { id: "decor_3",    name: "小窩新裝",   desc: "收集 3 件房間佈置",   reward: "稱號：見習裝修師" },
+    { id: "decor_6",    name: "室內設計師", desc: "收集 6 件房間佈置",   reward: "稱號：風格設計師" },
+    { id: "decor_12",   name: "豪宅建築師", desc: "收集 12 件房間佈置",  reward: "解鎖：星空金卡" },
     { id: "play_10",    name: "遊戲玩家",   desc: "累計玩小遊戲 10 次",        reward: "稱號：貓咪玩伴" },
     { id: "play_30",    name: "街機王者",   desc: "累計玩小遊戲 30 次",        reward: "解鎖：賽博紫卡" },
     { id: "play_60",    name: "遊戲宗師",   desc: "累計玩小遊戲 60 次",        reward: "稱號：電競貓皇" },
@@ -2014,28 +2108,28 @@
     { id: "gift_5",     name: "幸運撿寶",   desc: "累計開啟 5 個隨機奇遇禮物", reward: "稱號：幸運星" },
     { id: "gift_20",    name: "寶藏獵人",   desc: "累計開啟 20 個隨機奇遇禮物",reward: "稱號：尋寶大師" },
     { id: "pet_20",     name: "摸貓狂魔",   desc: "累計摸摸貓咪 20 次",        reward: "稱號：溫柔之手" },
-    { id: "visit_10",   name: "忠實鏟屎官", desc: "累計到訪本網站 10 次",      reward: "稱號：永恆守護" },
+    { id: "visit_10",   name: "忠實鏟屎官", desc: "累計開啟神貓機 10 次",      reward: "稱號：永恆守護" },
     { id: "rhythm_first", name: "初試節拍",   desc: "完成任何 1 首節奏敲擊歌曲", reward: "稱號：節拍新手" },
     { id: "rhythm_5",     name: "節奏達人",   desc: "累計完成 5 首完整節奏歌曲", reward: "稱號：音浪貓王" },
     { id: "rhythm_high",  name: "黃金節拍手", desc: "單曲節奏敲擊命中 40 粒以上",reward: "稱號：神級律動" },
     { id: "rhythm_fc",    name: "零失誤貓神", desc: "任何 1 首節奏敲擊達成 FULL COMBO", reward: "稱號：全連音神" },
-    { id: "outfits_3",    name: "貓咪造型師", desc: "累計擁有 3 件貓系專屬裝束", reward: "稱號：時尚貓奴" },
-    { id: "outfits_8",    name: "潮流教主",   desc: "累計擁有 8 件貓系專屬裝束", reward: "稱號：時裝大師" },
+    { id: "decor_20",     name: "佈置達人",   desc: "收集 20 件房間佈置",        reward: "稱號：夢幻佈置師" },
+    { id: "decor_30",     name: "房間收藏家", desc: "收集 30 件房間佈置",        reward: "稱號：貓窩設計大師" },
     { id: "room_rare",    name: "稀有裝潢家", desc: "擁有任何 1 件圖鑑解鎖裝飾", reward: "稱號：夢幻屋主" },
     { id: "sleep_custom", name: "規律作息",   desc: "自訂過 9 小時自動休眠時間", reward: "稱號：自律飼主" },
     { id: "care_5",       name: "細心看護",   desc: "累計完成 5 次清潔或治療",   reward: "稱號：喵咪醫護" },
     { id: "chat_10",      name: "話癆貓奴",   desc: "累計同貓咪傾偈 10 次",      reward: "稱號：傾心知己" },
     { id: "gods_15",      name: "萬貓宗師",   desc: "累計封印 15 位貓神",        reward: "稱號：喵神殿主" },
     { id: "dex_20",       name: "圖鑑收藏王", desc: "解鎖至少 20 種貓咪形態",    reward: "解鎖：天界星穹卡" },
-    { id: "dex_30",       name: "全圖鑑神話", desc: "解鎖全部 52 種貓咪形態！",  reward: "解鎖：創世喵神幻彩" },
+    { id: "dex_52",       name: "全圖鑑神話", desc: "解鎖全部 52 種貓咪形態！",  reward: "解鎖：創世喵神幻彩" },
     { id: "calico_win",   name: "幸運三花主", desc: "令「三花系」貓神成功登榜",  reward: "稱號：招財飼主" },
     { id: "secret_elder", name: "隱藏路線",   desc: "解鎖任何 1 隻第 3 隱藏貓神",reward: "稱號：命運旅人" },
     { id: "elders_24",    name: "貓神大軍",   desc: "收集至少 24 款老年貓神",    reward: "稱號：神殿長老" },
     { id: "dex_40",       name: "百科大師",   desc: "解鎖至少 40 種貓咪形態",    reward: "稱號：貓學泰斗" },
-    { id: "feeds_15",     name: "準時開飯",   desc: "單輪或累計餵食 15 次以上",  reward: "稱號：開飯專家" },
-    { id: "baths_15",     name: "泡沫達人",   desc: "累計清潔洗澡 15 次以上",    reward: "稱號：香噴噴飼主" },
-    { id: "praise_10",    name: "鼓勵大師",   desc: "累計讚賞／撫摸 10 次以上",  reward: "稱號：暖心教練" },
-    { id: "sleep_5",      name: "甜夢守護",   desc: "安排貓咪手動小睡 5 次以上", reward: "稱號：午睡管家" },
+    { id: "feeds_15",     name: "準時開飯",   desc: "同一隻貓累計餵食 15 次以上",  reward: "稱號：開飯專家" },
+    { id: "baths_15",     name: "泡沫達人",   desc: "同一隻貓累計清潔洗澡 15 次以上",    reward: "稱號：香噴噴飼主" },
+    { id: "praise_10",    name: "鼓勵大師",   desc: "同一隻貓累計讚賞／撫摸 10 次以上",  reward: "稱號：暖心教練" },
+    { id: "sleep_5",      name: "甜夢守護",   desc: "同一隻貓累計手動小睡 5 次以上", reward: "稱號：午睡管家" },
     { id: "free_care_1",  name: "救急小飯糰", desc: "首次使用免費應急飯糰或擦拭",reward: "稱號：省錢達人" },
     { id: "lineage_2",    name: "雙系大師",   desc: "封印過 2 種不同血統貓神",   reward: "稱號：雙系飼主" },
     { id: "lineage_4",    name: "四系全制霸", desc: "封印過全部 4 種血統貓神！", reward: "稱號：四系宗師" },
@@ -2274,7 +2368,10 @@
   const isBrandNewSave = !loadedRaw || Object.keys(loadedRaw).length === 0;
   let state = Object.assign(defaultState(), loadedRaw);
   state.habits = Object.assign(defaultState().habits, loadedRaw.habits || {});
-  state.roomDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "" }, loadedRaw.roomDecor || {});
+  state.roomDecor = getNormalizedRoomDecor(loadedRaw.roomDecor);
+  // 帽飾／零食已下架：過濾舊存檔中已不存在嘅收藏品 id（房間佈置全部保留並繼承）
+  state.ownedItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
+  state.equippedHat = ""; // 帽飾功能已下架，舊存檔一律清空已裝備帽飾
   let cfg = Object.assign(defaultConfig(), loadJSON(CFG_KEY, {}));
   let hallOfFame = loadJSON(HALL_KEY, []);
   if (!Array.isArray(hallOfFame)) hallOfFame = [];
@@ -2282,6 +2379,10 @@
   if (!Array.isArray(meta.unlockedForms)) meta.unlockedForms = [];
   if (!Array.isArray(meta.unlockedAch)) meta.unlockedAch = [];
   meta.visits = (meta.visits || 0) + 1;
+  // 成就 id 統一：舊存檔 id 自動遷移（門檻對應 id 數字），並移除已下架成就 id（例如 outfits_*）
+  const ACH_ID_MIGRATION = { kittens_3: "kittens_4", adults_9: "adults_12", elders_18: "elders_36", dex_30: "dex_52" };
+  meta.unlockedAch = Array.from(new Set(meta.unlockedAch.map((id) => ACH_ID_MIGRATION[id] || id)))
+    .filter((id) => ACHIEVEMENTS.some((x) => x.id === id));
   meta.lastVisit = Date.now();
   if (!state.currentFormId || !EVO_TREE[state.currentFormId]) state.currentFormId = randomKittenId();
   if (!state.careDiffId) state.careDiffId = rollCareDiff().id;
@@ -2313,20 +2414,23 @@
     const eCount = f.filter((x) => EVO_TREE[x]?.stage === 3).length;
     if (hallOfFame.length >= 1) unlockAch("first_god");
     if (hallOfFame.length >= 5) unlockAch("gods_5");
-    if (kCount >= 4) unlockAch("kittens_3");
+    if (kCount >= 4) unlockAch("kittens_4");
     if (aCount >= 5) unlockAch("adults_5");
-    if (aCount >= 12) unlockAch("adults_9");
+    if (aCount >= 12) unlockAch("adults_12");
     if (eCount >= 6) unlockAch("elders_6");
     if (eCount >= 24) unlockAch("elders_24");
-    if (eCount >= 36) unlockAch("elders_18");
+    if (eCount >= 36) unlockAch("elders_36");
     if (hallOfFame.some((g) => getLineage(g.evoForm) === "calico")) unlockAch("calico_win");
     const secretIds = Object.values(EVO_TREE).filter((v) => v.stage === 2).map((v) => v.children?.[2]).filter(Boolean);
     if (f.some((x) => secretIds.includes(x))) unlockAch("secret_elder");
     if ((state.coins || 0) >= 50) unlockAch("rich_50");
     if ((state.coins || 0) >= 100) unlockAch("rich_100");
-    if ((state.ownedItems || []).length >= 3) unlockAch("decor_3");
-    if ((state.ownedItems || []).length >= 6) unlockAch("decor_6");
-    if ((state.ownedItems || []).length >= 12) unlockAch("decor_12");
+    const ownedRoom = (state.ownedItems || []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
+    if (ownedRoom.length >= 3) unlockAch("decor_3");
+    if (ownedRoom.length >= 6) unlockAch("decor_6");
+    if (ownedRoom.length >= 12) unlockAch("decor_12");
+    if (ownedRoom.length >= 20) unlockAch("decor_20");
+    if (ownedRoom.length >= 30) unlockAch("decor_30");
     if ((meta.totalPlays || 0) >= 10) unlockAch("play_10");
     if ((meta.totalPlays || 0) >= 30) unlockAch("play_30");
     if ((meta.giftsOpened || 0) >= 5) unlockAch("gift_5");
@@ -2342,9 +2446,6 @@
     if ((meta.rhythmBest || 0) >= 40) unlockAch("rhythm_high");
     if (meta.rhythmFC && Object.keys(meta.rhythmFC).length >= 1) unlockAch("rhythm_fc");
     const owned = state.ownedItems || [];
-    const outfitCount = SHOP_ITEMS.filter((it) => it.type === "hat" && owned.includes(it.id)).length;
-    if (outfitCount >= 3) unlockAch("outfits_3");
-    if (outfitCount >= 8) unlockAch("outfits_8");
     const hasRareRoom = SHOP_ITEMS.some((it) => it.type === "room" && (it.reqForms || 0) > 0 && owned.includes(it.id));
     if (hasRareRoom) unlockAch("room_rare");
     if (meta.lastSleepChangeAt) unlockAch("sleep_custom");
@@ -2353,7 +2454,7 @@
     if (hallOfFame.length >= 15) unlockAch("gods_15");
     if (f.length >= 20) unlockAch("dex_20");
     if (f.length >= 40) unlockAch("dex_40");
-    if (f.length >= Object.keys(EVO_TREE).length) unlockAch("dex_30");
+    if (f.length >= Object.keys(EVO_TREE).length) unlockAch("dex_52");
     const hb = state.habits || {};
     if ((hb.feeds || 0) >= 15) unlockAch("feeds_15");
     if ((hb.baths || 0) >= 15) unlockAch("baths_15");
@@ -2410,11 +2511,11 @@
   function applyDecayStep(dtMin, hr, cdMult, isOffline = false) {
     if (state.dead) return;
     const inSleepWin = isInSleepWindow(hr);
-    const nightFactor = inSleepWin ? 0.25 : 1.0;
+    const nightFactor = inSleepWin ? SLEEP_WINDOW_FACTOR : 1.0;
     const m = cdMult * nightFactor;
     if (state.sleeping) {
       state.energy = clamp(state.energy + 3.0 * dtMin);
-      // Manual sleep drains faster (0.75x) than automatic sleep protection window (0.25x)
+      // Manual sleep drains at 0.75x (vs auto sleep window 0.6x)
       const manualSleepMult = 0.75 * cdMult;
       state.hunger = clamp(state.hunger - BASE_DECAY_PER_MIN.hunger * manualSleepMult * dtMin);
       state.clean  = clamp(state.clean  - BASE_DECAY_PER_MIN.clean  * manualSleepMult * dtMin);
@@ -2825,6 +2926,7 @@
     { type: "play",  label: "隨機玩小遊戲 2 次",   goal: 2, reward: 4 }
   ];
   const QUEST_BONUS_COINS = 15;
+  const RANDOM_QUEST_DAILY_CAP = 40; // 隨機加碼任務：每日最多領取 40 次（防無限刷幣）
 
   function rollDailyQuests() {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -2834,6 +2936,7 @@
     state.dailyQuests = {
       date: todayKeyHK(),
       bonusClaimed: false,
+      randomClaims: 0,
       tasks: [
         { id: "easy", tier: e.tier, type: e.type, label: e.label, goal: e.goal, prog: 0, reward: e.reward, claimed: false },
         { id: "mid",  tier: m.tier, type: m.type, label: m.label, goal: m.goal, prog: 0, reward: m.reward, claimed: false },
@@ -2984,12 +3087,9 @@
     checkAchievements();
 
     const carryCoins = (state.coins || 0) + 25;
-    // Outfits (type === 'hat') stay with the ascended Cat God and DO NOT carry over!
-    const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => {
-      const it = SHOP_ITEMS.find((x) => x.id === id);
-      return !it || it.type !== "hat";
-    });
-    const carryDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "" }, state.roomDecor || {});
+    // 房間佈置（牆紙／地板／地毯／牆上／擺設）全部繼承，唔會清空
+    const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
+    const carryDecor = getNormalizedRoomDecor(state.roomDecor);
     const oldName = state.name;
     state = defaultState();
     state.coins = carryCoins;
@@ -3087,11 +3187,9 @@
 
   function rebornNewKitten() {
     const carryCoins = state.coins || 0;
-    const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => {
-      const it = SHOP_ITEMS.find((x) => x.id === id);
-      return !it || it.type !== "hat";
-    });
-    const carryDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "" }, state.roomDecor || {});
+    // 房間佈置（牆紙／地板／地毯／牆上／擺設）全部繼承，唔會清空
+    const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
+    const carryDecor = getNormalizedRoomDecor(state.roomDecor);
     state = defaultState();
     state.coins = carryCoins;
     state.ownedItems = roomOnlyItems;
@@ -3383,6 +3481,140 @@
   const WALL_DECOR_STYLES = {"wdec_x01": {"arch": "window", "c1": "#15803d", "c2": "#dcfce7", "c3": "#86efac"}, "wdec_x02": {"arch": "window", "c1": "#0369a1", "c2": "#bae6fd", "c3": "#38bdf8"}, "wdec_x03": {"arch": "window", "c1": "#475569", "c2": "#e0f2fe", "c3": "#1e293b"}, "wdec_x04": {"arch": "window", "c1": "#9a3412", "c2": "#fed7aa", "c3": "#ea580c"}, "wdec_x05": {"arch": "window", "c1": "#6d28d9", "c2": "#ede9fe", "c3": "#c084fc"}, "wdec_x06": {"arch": "window", "c1": "#b45309", "c2": "#fde68a", "c3": "#fb923c"}, "wdec_x07": {"arch": "window", "c1": "#166534", "c2": "#bbf7d0", "c3": "#4ade80"}, "wdec_x08": {"arch": "window", "c1": "#1e1b4b", "c2": "#2dd4bf", "c3": "#a855f7"}, "wdec_x09": {"arch": "clock", "c1": "#b45309", "c2": "#fef3c7", "c3": "#ef4444"}, "wdec_x10": {"arch": "clock", "c1": "#059669", "c2": "#ecfdf5", "c3": "#10b981"}, "wdec_x11": {"arch": "clock", "c1": "#be185d", "c2": "#fce7f3", "c3": "#ec4899"}, "wdec_x12": {"arch": "clock", "c1": "#312e81", "c2": "#e0e7ff", "c3": "#facc15"}, "wdec_x13": {"arch": "clock", "c1": "#78350f", "c2": "#fffbeb", "c3": "#f59e0b"}, "wdec_x14": {"arch": "clock", "c1": "#ea580c", "c2": "#ffedd5", "c3": "#1f2937"}, "wdec_x15": {"arch": "painting", "c1": "#92400e", "c2": "#ffedd5", "c3": "#f43f5e"}, "wdec_x16": {"arch": "painting", "c1": "#1e293b", "c2": "#e0f2fe", "c3": "#2563eb"}, "wdec_x17": {"arch": "painting", "c1": "#be185d", "c2": "#fdf2f8", "c3": "#f472b6"}, "wdec_x18": {"arch": "painting", "c1": "#854d0e", "c2": "#fef9c3", "c3": "#eab308"}, "wdec_x19": {"arch": "painting", "c1": "#1e1b4b", "c2": "#1d4ed8", "c3": "#fde047"}, "wdec_x20": {"arch": "painting", "c1": "#374151", "c2": "#fce7f3", "c3": "#a855f7"}, "wdec_x21": {"arch": "painting", "c1": "#991b1b", "c2": "#fef3c7", "c3": "#f97316"}, "wdec_x22": {"arch": "painting", "c1": "#14532d", "c2": "#ecfdf5", "c3": "#16a34a"}, "wdec_x23": {"arch": "mirror", "c1": "#ca8a04", "c2": "#e0f2fe", "c3": "#fef08a"}, "wdec_x24": {"arch": "mirror", "c1": "#be123c", "c2": "#ffe4e6", "c3": "#fbcfe8"}, "wdec_x25": {"arch": "mirror", "c1": "#64748b", "c2": "#f0f9ff", "c3": "#ffffff"}, "wdec_x26": {"arch": "mirror", "c1": "#047857", "c2": "#d1fae5", "c3": "#34d399"}, "wdec_x27": {"arch": "garland", "c1": "#1e1b4b", "c2": "#fde047", "c3": "#38bdf8"}, "wdec_x28": {"arch": "garland", "c1": "#be185d", "c2": "#fbcfe8", "c3": "#f472b6"}, "wdec_x29": {"arch": "garland", "c1": "#1f2937", "c2": "#f97316", "c3": "#a855f7"}, "wdec_x30": {"arch": "garland", "c1": "#14532d", "c2": "#ef4444", "c3": "#fde047"}, "wdec_x31": {"arch": "shelf", "c1": "#78350f", "c2": "#ef4444", "c3": "#3b82f6"}, "wdec_x32": {"arch": "shelf", "c1": "#92400e", "c2": "#22c55e", "c3": "#4ade80"}, "wdec_x33": {"arch": "shelf", "c1": "#475569", "c2": "#f472b6", "c3": "#38bdf8"}, "wdec_x34": {"arch": "shelf", "c1": "#a16207", "c2": "#fef3c7", "c3": "#16a34a"}, "wdec_x35": {"arch": "neon", "c1": "#be185d", "c2": "#f472b6", "c3": "#fda4af"}, "wdec_x36": {"arch": "neon", "c1": "#1d4ed8", "c2": "#facc15", "c3": "#38bdf8"}, "wdec_x37": {"arch": "neon", "c1": "#0f766e", "c2": "#2dd4bf", "c3": "#a5f3fc"}, "wdec_x38": {"arch": "neon", "c1": "#4c1d95", "c2": "#c084fc", "c3": "#fde047"}, "wdec_x39": {"arch": "neon", "c1": "#78350f", "c2": "#fb923c", "c3": "#fef08a"}, "wdec_x40": {"arch": "neon", "c1": "#854d0e", "c2": "#fde047", "c3": "#f43f5e"}};
   const FLOOR_DECOR_STYLES = {"fdec_x01": {"arch": "plant", "c1": "#059669", "c2": "#34d399", "c3": "#b45309"}, "fdec_x02": {"arch": "plant", "c1": "#15803d", "c2": "#4ade80", "c3": "#c2410c"}, "fdec_x03": {"arch": "plant", "c1": "#be185d", "c2": "#f9a8d4", "c3": "#78350f"}, "fdec_x04": {"arch": "plant", "c1": "#b91c1c", "c2": "#fb923c", "c3": "#5c4033"}, "fdec_x05": {"arch": "plant", "c1": "#166534", "c2": "#facc15", "c3": "#92400e"}, "fdec_x06": {"arch": "tree", "c1": "#d97706", "c2": "#fef3c7", "c3": "#78350f"}, "fdec_x07": {"arch": "tree", "c1": "#ec4899", "c2": "#fce7f3", "c3": "#9d174d"}, "fdec_x08": {"arch": "tree", "c1": "#15803d", "c2": "#dcfce7", "c3": "#713f12"}, "fdec_x09": {"arch": "tree", "c1": "#4338ca", "c2": "#c7d2fe", "c3": "#1e1b4b"}, "fdec_x10": {"arch": "lamp", "c1": "#ec4899", "c2": "#fce7f3", "c3": "#9d174d"}, "fdec_x11": {"arch": "lamp", "c1": "#312e81", "c2": "#fef08a", "c3": "#475569"}, "fdec_x12": {"arch": "lamp", "c1": "#dc2626", "c2": "#fef3c7", "c3": "#78350f"}, "fdec_x13": {"arch": "lamp", "c1": "#0284c7", "c2": "#bae6fd", "c3": "#1e293b"}, "fdec_x14": {"arch": "tv", "c1": "#78350f", "c2": "#38bdf8", "c3": "#92400e"}, "fdec_x15": {"arch": "tv", "c1": "#ec4899", "c2": "#fde047", "c3": "#be185d"}, "fdec_x16": {"arch": "tv", "c1": "#15803d", "c2": "#4ade80", "c3": "#14532d"}, "fdec_x17": {"arch": "shrine", "c1": "#b45309", "c2": "#facc15", "c3": "#78350f"}, "fdec_x18": {"arch": "shrine", "c1": "#047857", "c2": "#6ee7b7", "c3": "#064e3b"}, "fdec_x19": {"arch": "shrine", "c1": "#be185d", "c2": "#fbcfe8", "c3": "#831843"}, "fdec_x20": {"arch": "teapot", "c1": "#15803d", "c2": "#bbf7d0", "c3": "#78350f"}, "fdec_x21": {"arch": "teapot", "c1": "#db2777", "c2": "#fce7f3", "c3": "#92400e"}, "fdec_x22": {"arch": "bookshelf", "c1": "#64748b", "c2": "#38bdf8", "c3": "#f472b6"}, "fdec_x23": {"arch": "bookshelf", "c1": "#15803d", "c2": "#facc15", "c3": "#fb923c"}, "fdec_x24": {"arch": "vinyl", "c1": "#0d9488", "c2": "#f43f5e", "c3": "#1e293b"}, "fdec_x25": {"arch": "vinyl", "c1": "#d97706", "c2": "#ec4899", "c3": "#78350f"}, "fdec_x26": {"arch": "aquarium", "c1": "#0284c7", "c2": "#fb7185", "c3": "#1e293b"}, "fdec_x27": {"arch": "aquarium", "c1": "#1e3a8a", "c2": "#facc15", "c3": "#0f172a"}, "fdec_x28": {"arch": "arcade", "c1": "#ca8a04", "c2": "#22d3ee", "c3": "#78350f"}, "fdec_x29": {"arch": "arcade", "c1": "#dc2626", "c2": "#fde047", "c3": "#1e293b"}, "fdec_x30": {"arch": "luckycat", "c1": "#f472b6", "c2": "#fce7f3", "c3": "#be123c"}, "fdec_x31": {"arch": "luckycat", "c1": "#1f2937", "c2": "#facc15", "c3": "#991b1b"}, "fdec_x32": {"arch": "globe", "c1": "#0284c7", "c2": "#bae6fd", "c3": "#475569"}, "fdec_x33": {"arch": "globe", "c1": "#dc2626", "c2": "#fde047", "c3": "#78350f"}, "fdec_x34": {"arch": "piano", "c1": "#1f2937", "c2": "#e5e7eb", "c3": "#b45309"}, "fdec_x35": {"arch": "piano", "c1": "#ec4899", "c2": "#fce7f3", "c3": "#be185d"}, "fdec_x36": {"arch": "cushion", "c1": "#991b1b", "c2": "#facc15", "c3": "#7f1d1d"}, "fdec_x37": {"arch": "cushion", "c1": "#e0f2fe", "c2": "#ffffff", "c3": "#38bdf8"}};
 
+  // 新增擺設（fdec_y / wdec_y）：全新物件設計（lantern / poster / sofa / fireplace / fountain / rocket / telescope / vending）
+  Object.assign(WALL_DECOR_STYLES, {
+    "wdec_y01": { arch: "lantern", c1: "#dc2626", c2: "#fde68a", c3: "#7f1d1d" },
+    "wdec_y02": { arch: "poster",  c1: "#fff7ed", c2: "#f97316", c3: "#1f2937" },
+    "wdec_y03": { arch: "lantern", c1: "#38bdf8", c2: "#e0f2fe", c3: "#0c4a6e" },
+    "wdec_y04": { arch: "poster",  c1: "#fef3c7", c2: "#f472b6", c3: "#92400e" },
+    "wdec_y05": { arch: "lantern", c1: "#f472b6", c2: "#fce7f3", c3: "#831843" },
+    "wdec_y06": { arch: "poster",  c1: "#1e1b4b", c2: "#fde047", c3: "#0f172a" },
+    "wdec_y07": { arch: "lantern", c1: "#a855f7", c2: "#e9d5ff", c3: "#4c1d95" },
+    "wdec_y08": { arch: "poster",  c1: "#78350f", c2: "#fde68a", c3: "#facc15" }
+  });
+  Object.assign(FLOOR_DECOR_STYLES, {
+    "fdec_y01": { arch: "sofa",      c1: "#fde68a", c2: "#fff7ed", c3: "#b45309" },
+    "fdec_y02": { arch: "fireplace", c1: "#b91c1c", c2: "#fb923c", c3: "#78350f" },
+    "fdec_y03": { arch: "fountain",  c1: "#38bdf8", c2: "#e0f2fe", c3: "#94a3b8" },
+    "fdec_y04": { arch: "rocket",    c1: "#ef4444", c2: "#f8fafc", c3: "#1d4ed8" },
+    "fdec_y05": { arch: "telescope", c1: "#facc15", c2: "#1e293b", c3: "#475569" },
+    "fdec_y06": { arch: "vending",   c1: "#ec4899", c2: "#fde047", c3: "#7e22ce" },
+    "fdec_y07": { arch: "sofa",      c1: "#fbcfe8", c2: "#fff1f2", c3: "#9d174d" },
+    "fdec_y08": { arch: "fireplace", c1: "#0f766e", c2: "#5eead4", c3: "#134e4a" },
+    "fdec_y09": { arch: "fountain",  c1: "#6366f1", c2: "#e0e7ff", c3: "#1e1b4b" },
+    "fdec_y10": { arch: "rocket",    c1: "#7c3aed", c2: "#f5f3ff", c3: "#facc15" },
+    "fdec_y11": { arch: "telescope", c1: "#fde047", c2: "#78350f", c3: "#b45309" },
+    "fdec_y12": { arch: "vending",   c1: "#312e81", c2: "#38bdf8", c3: "#a855f7" }
+  });
+
+  // 新增 80 件房間佈置（wall_z / floor_z / rug_z / wdec_z / fdec_z）：每分類總數 70 件（35 金幣直購 + 35 圖鑑解鎖，門檻上限 25 種貓）
+  Object.assign(WALL_STYLES, {
+    "wall_z01": { c1: "#fff1f2", c2: "#fb7185", pat: "plaid" },
+    "wall_z02": { c1: "#fffbeb", c2: "#f472b6", pat: "zigzag" },
+    "wall_z03": { c1: "#f0fdf4", c2: "#22c55e", pat: "vine" },
+    "wall_z04": { c1: "#e0f2fe", c2: "#60a5fa", pat: "rain" },
+    "wall_z05": { c1: "#fef3c7", c2: "#7dd3fc", pat: "tileW" },
+    "wall_z06": { c1: "#fffbeb", c2: "#fbbf24", pat: "rays" },
+    "wall_z07": { c1: "#ecfeff", c2: "#06b6d4", pat: "scallop" },
+    "wall_z08": { c1: "#f0f9ff", c2: "#93c5fd", pat: "snow" },
+    "wall_z09": { c1: "#fefce8", c2: "#f59e0b", pat: "hex" },
+    "wall_z10": { c1: "#fdf2f8", c2: "#f9a8d4", pat: "stripesWide" },
+    "wall_z11": { c1: "#ecfdf5", c2: "#34d399", pat: "plaid" },
+    "wall_z12": { c1: "#fdba74", c2: "#c084fc", pat: "gradient" },
+    "wall_z13": { c1: "#1e1b4b", c2: "#fde047", pat: "rain" },
+    "wall_z14": { c1: "#dcfce7", c2: "#15803d", pat: "vine" },
+    "wall_z15": { c1: "#fff7ed", c2: "#fdba74", pat: "plaid" },
+    "wall_z16": { c1: "#eff6ff", c2: "#38bdf8", pat: "zigzag" },
+    "wall_z17": { c1: "#f5f5f4", c2: "#a8a29e", pat: "brick" },
+    "wall_z18": { c1: "#fef3c7", c2: "#f97316", pat: "sakura" },
+    "wall_z19": { c1: "#0c4a6e", c2: "#38bdf8", pat: "scallop" },
+    "wall_z20": { c1: "#f0fdf4", c2: "#16a34a", pat: "vine" }
+  });
+  // 純色牆紙（wall_s01–wall_s12）：pat "solid" 只填底色、唔加任何花紋
+  Object.assign(WALL_STYLES, {
+    "wall_s01": { c1: "#ffffff", c2: "#ffffff", pat: "solid" },
+    "wall_s02": { c1: "#fdf6e3", c2: "#fdf6e3", pat: "solid" },
+    "wall_s03": { c1: "#f0e2cf", c2: "#f0e2cf", pat: "solid" },
+    "wall_s04": { c1: "#fff4c2", c2: "#fff4c2", pat: "solid" },
+    "wall_s05": { c1: "#ffe1e6", c2: "#ffe1e6", pat: "solid" },
+    "wall_s06": { c1: "#fbcfe8", c2: "#fbcfe8", pat: "solid" },
+    "wall_s07": { c1: "#e9d5ff", c2: "#e9d5ff", pat: "solid" },
+    "wall_s08": { c1: "#dbeafe", c2: "#dbeafe", pat: "solid" },
+    "wall_s09": { c1: "#bae6fd", c2: "#bae6fd", pat: "solid" },
+    "wall_s10": { c1: "#d1fae5", c2: "#d1fae5", pat: "solid" },
+    "wall_s11": { c1: "#bbf7d0", c2: "#bbf7d0", pat: "solid" },
+    "wall_s12": { c1: "#ffd9c0", c2: "#ffd9c0", pat: "solid" }
+  });
+  Object.assign(FLOOR_STYLES, {
+    "floor_z01": { c1: "#fde68a", c2: "#d97706", pat: "plank" },
+    "floor_z02": { c1: "#d6a77a", c2: "#8b5e34", pat: "herring" },
+    "floor_z03": { c1: "#f5ebe0", c2: "#c8a97e", pat: "weave" },
+    "floor_z04": { c1: "#1e1b4b", c2: "#fde047", pat: "stars" },
+    "floor_z05": { c1: "#fff0f6", c2: "#f472b6", pat: "bubble" },
+    "floor_z06": { c1: "#fff1f2", c2: "#fda4af", pat: "petal" },
+    "floor_z07": { c1: "#eff6ff", c2: "#3b82f6", pat: "dotgrid" },
+    "floor_z08": { c1: "#ecfdf5", c2: "#10b981", pat: "diag" },
+    "floor_z09": { c1: "#f5f3ff", c2: "#8b5cf6", pat: "diag" },
+    "floor_z10": { c1: "#fff7ed", c2: "#fb923c", pat: "weave" },
+    "floor_z11": { c1: "#fffbeb", c2: "#d6b98c", pat: "plank" },
+    "floor_z12": { c1: "#f8fafc", c2: "#bfdbfe", pat: "marble" },
+    "floor_z13": { c1: "#f3e8d2", c2: "#c9a26b", pat: "wood" },
+    "floor_z14": { c1: "#fefce8", c2: "#fde68a", pat: "sand" },
+    "floor_z15": { c1: "#dcfce7", c2: "#22c55e", pat: "grass" },
+    "floor_z16": { c1: "#fdf2f8", c2: "#a78bfa", pat: "mosaic" },
+    "floor_z17": { c1: "#f1f5f9", c2: "#94a3b8", pat: "stone" },
+    "floor_z18": { c1: "#fafaf9", c2: "#d6d3d1", pat: "brick" },
+    "floor_z19": { c1: "#fafafa", c2: "#27272a", pat: "diag" },
+    "floor_z20": { c1: "#1e3a8a", c2: "#facc15", pat: "carpet" }
+  });
+  Object.assign(RUG_STYLES, {
+    "rug_z01": { c1: "#fff7ed", c2: "#fb923c", pat: "paws" },
+    "rug_z02": { c1: "#fdf2f8", c2: "#ec4899", pat: "heart" },
+    "rug_z03": { c1: "#fefce8", c2: "#facc15", pat: "sun" },
+    "rug_z04": { c1: "#faf5ff", c2: "#a855f7", pat: "dots" },
+    "rug_z05": { c1: "#fff7ed", c2: "#f97316", pat: "bands" },
+    "rug_z06": { c1: "#fff1f2", c2: "#fb7185", pat: "dots" },
+    "rug_z07": { c1: "#f0fdfa", c2: "#0d9488", pat: "fish" },
+    "rug_z08": { c1: "#fef3c7", c2: "#b45309", pat: "checker" },
+    "rug_z09": { c1: "#1e1b4b", c2: "#fde047", pat: "star" },
+    "rug_z10": { c1: "#fff7ed", c2: "#c2410c", pat: "fringe" },
+    "rug_z11": { c1: "#eef2ff", c2: "#6366f1", pat: "checker" },
+    "rug_z12": { c1: "#fff1f2", c2: "#f43f5e", pat: "floral" },
+    "rug_z13": { c1: "#ecfeff", c2: "#0891b2", pat: "wave" },
+    "rug_z14": { c1: "#fef9c3", c2: "#0f766e", pat: "diamond" },
+    "rug_z15": { c1: "#f0fdf4", c2: "#16a34a", pat: "floral" },
+    "rug_z16": { c1: "#fdf2f8", c2: "#be185d", pat: "checker" },
+    "rug_z17": { c1: "#fefce8", c2: "#eab308", pat: "stripe" },
+    "rug_z18": { c1: "#fff7ed", c2: "#1f2937", pat: "catface" },
+    "rug_z19": { c1: "#f0f9ff", c2: "#7dd3fc", pat: "dots" },
+    "rug_z20": { c1: "#7f1d1d", c2: "#facc15", pat: "diamond" }
+  });
+  Object.assign(WALL_DECOR_STYLES, {
+    "wdec_z01": { arch: "hanging_plant", c1: "#f0fdf4", c2: "#22c55e", c3: "#78350f" },
+    "wdec_z02": { arch: "photo",         c1: "#fff7ed", c2: "#fb923c", c3: "#1f2937" },
+    "wdec_z03": { arch: "windchime",     c1: "#e0f2fe", c2: "#fbcfe8", c3: "#0c4a6e" },
+    "wdec_z04": { arch: "calendar",      c1: "#fff7ed", c2: "#ef4444", c3: "#1f2937" },
+    "wdec_z05": { arch: "candle",        c1: "#fde68a", c2: "#f59e0b", c3: "#78350f" },
+    "wdec_z06": { arch: "banner",        c1: "#fef3c7", c2: "#dc2626", c3: "#b45309" },
+    "wdec_z07": { arch: "disco",         c1: "#e9d5ff", c2: "#f0abfc", c3: "#a855f7" },
+    "wdec_z08": { arch: "photo",         c1: "#ecfdf5", c2: "#34d399", c3: "#1e293b" },
+    "wdec_z09": { arch: "shelf",         c1: "#fde68a", c2: "#16a34a", c3: "#92400e" },
+    "wdec_z10": { arch: "clock",         c1: "#be185d", c2: "#fff1f2", c3: "#f472b6" },
+    "wdec_z11": { arch: "lantern",       c1: "#f97316", c2: "#fef08a", c3: "#7c2d12" },
+    "wdec_z12": { arch: "poster",        c1: "#eff6ff", c2: "#6366f1", c3: "#1e293b" }
+  });
+  Object.assign(FLOOR_DECOR_STYLES, {
+    "fdec_z01": { arch: "beanbag",  c1: "#fbcfe8", c2: "#fce7f3", c3: "#9d174d" },
+    "fdec_z02": { arch: "wardrobe", c1: "#d6a77a", c2: "#92400e", c3: "#fef3c7" },
+    "fdec_z03": { arch: "desk",     c1: "#fef3c7", c2: "#38bdf8", c3: "#78350f" },
+    "fdec_z04": { arch: "fridge",   c1: "#e0f7fa", c2: "#bae6fd", c3: "#0e7490" },
+    "fdec_z05": { arch: "castle",   c1: "#e5e7eb", c2: "#93c5fd", c3: "#facc15" },
+    "fdec_z06": { arch: "plush",    c1: "#d6a77a", c2: "#fde68a", c3: "#78350f" },
+    "fdec_z07": { arch: "train",    c1: "#ef4444", c2: "#facc15", c3: "#1f2937" },
+    "fdec_z08": { arch: "claw",     c1: "#f472b6", c2: "#fce7f3", c3: "#7e22ce" }
+  });
+
+
   function drawProceduralWall(st, t) {
     const { c1, c2, pat } = st;
     px(0, 0, 160, 82, c1);
@@ -3398,14 +3630,29 @@
     else if (pat === "bamboo") { for (let x = 12; x < 156; x += 26) { px(x, 0, 4, 82, c2); px(x-2, 22, 8, 2, c1); px(x-2, 50, 8, 2, c1); } }
     else if (pat === "sakura") { for (let i = 0; i < 12; i++) px((i*17 + Math.floor(t/10))%156, (i*13 + Math.floor(t/14))%76, 3, 3, c2); }
     else if (pat === "gradient") { px(0, 0, 160, 28, c1); px(0, 28, 160, 28, c2); px(0, 56, 160, 26, c1); }
+    else if (pat === "plaid") { for (let x = 0; x < 160; x += 22) px(x, 0, 8, 82, c2); for (let y = 0; y < 82; y += 22) px(0, y, 160, 8, c2); }
+    else if (pat === "zigzag") { for (let y = 10; y < 78; y += 16) for (let x = 0; x < 160; x += 12) px(x, y + (((x / 12) % 2 === 0) ? 0 : 5), 10, 4, c2); }
+    else if (pat === "vine") { for (let r = 0, y = 8; y < 78; r++, y += 15) for (let x = 6; x < 150; x += 32) { const ox = x + (r % 2 === 0 ? 0 : 14); px(ox, y, 8, 3, c2); px(ox + 4, y - 4, 4, 4, c2); px(ox + 10, y + 2, 4, 3, c2); } }
+    else if (pat === "rain") { for (let x = 6; x < 158; x += 12) for (let y = ((x % 24 === 6) ? 0 : 9); y < 80; y += 18) px(x, y, 2, 9, c2); }
+    else if (pat === "tileW") { for (let r = 0, y = 0; y < 82; r++, y += 14) for (let x = (r % 2 === 0 ? 0 : 7); x < 160; x += 14) px(x, y, 12, 12, c2); }
+    else if (pat === "rays") { for (let i = -3; i <= 3; i++) { px(80 + i * 4, 0, 2, 28, c2); px(80 + i * 11, 28, 3, 26, c2); px(80 + i * 20, 54, 4, 28, c2); } }
+    else if (pat === "scallop") { for (let r = 0, y = 2; y < 80; r++, y += 12) for (let x = (r % 2 === 0 ? 0 : 10); x < 156; x += 20) { px(x, y, 16, 3, c2); px(x + 4, y + 3, 8, 3, c2); px(x + 6, y + 6, 4, 2, c2); } }
+    else if (pat === "snow") { for (let i = 0; i < 26; i++) px((i * 37) % 156, (i * 23) % 78, 3, 3, c2); }
+    else if (pat === "hex") { for (let r = 0, y = 6; y < 80; r++, y += 13) for (let x = (r % 2 === 0 ? 6 : 14); x < 152; x += 16) { px(x + 1, y, 5, 5, c2); px(x, y + 1, 7, 3, c2); } }
+    else if (pat === "stripesWide") { for (let x = 0; x < 160; x += 44) px(x, 0, 18, 82, c2); }
   }
 
   function drawProceduralFloor(st) {
     const { c1, c2, pat } = st;
     px(0, 82, 160, 38, c1);
-    if (pat === "wood" || pat === "herring") {
+    if (pat === "wood") {
       for (let y = 82; y < 120; y += 8) px(0, y, 160, 2, c2);
       for (let x = 16; x < 160; x += 32) px(x, 82, 2, 38, c2);
+    } else if (pat === "herring") {
+      for (let x = 0; x < 160; x += 16) {
+        for (let r = 0, y = 84; y < 120; r++, y += 8) px(x + (r % 2 === 0 ? 0 : 5), y, 10, 2, c2);
+        px(x, 82, 2, 38, c2);
+      }
     } else if (pat === "check" || pat === "mosaic") {
       for (let y = 82; y < 120; y += 10) for (let x = 0; x < 160; x += 10) if (((x/10)+Math.floor(y/10))%2===0) px(x, y, 10, 10, c2);
     } else if (pat === "tatami" || pat === "tile") {
@@ -3422,6 +3669,21 @@
       for (let i = 0; i < 14; i++) px((i*19)%152, 86 + (i*11)%26, 4, 4, c2);
     } else if (pat === "carpet") {
       px(0, 82, 160, 38, c1); px(0, 82, 160, 3, c2); px(0, 116, 160, 4, c2);
+    } else if (pat === "plank") {
+      for (let y = 86; y < 120; y += 12) px(0, y, 160, 2, c2);
+      for (let i = 0; i < 9; i++) px((i * 53) % 150, 82 + (i % 3) * 12, 2, 12, c2);
+    } else if (pat === "weave") {
+      for (let r = 0, y = 82; y < 120; r++, y += 8) for (let x = (r % 2 === 0 ? 0 : 8); x < 160; x += 16) px(x, y, 8, 8, c2);
+    } else if (pat === "stars") {
+      for (let i = 0; i < 22; i++) px((i * 29) % 154, 86 + (i * 13) % 28, 3, 3, c2);
+    } else if (pat === "bubble") {
+      for (let i = 0; i < 16; i++) { const bx = (i * 37) % 150, by = 86 + (i * 17) % 26; px(bx, by, 6, 6, c2); px(bx + 1, by + 1, 4, 4, c1); }
+    } else if (pat === "petal") {
+      for (let i = 0; i < 14; i++) { const bx = (i * 41) % 150, by = 86 + (i * 19) % 26; px(bx, by, 5, 3, c2); px(bx + 2, by + 2, 3, 3, c2); }
+    } else if (pat === "dotgrid") {
+      for (let r = 0, y = 88; y < 118; r++, y += 10) for (let x = (r % 2 === 0 ? 6 : 14); x < 156; x += 16) px(x, y, 4, 4, c2);
+    } else if (pat === "diag") {
+      for (let x = 0; x < 160; x += 16) { px(x, 82, 8, 12, c2); px(x + 8, 94, 8, 12, c2); }
     }
     px(0, 82, 160, 2, c2);
   }
@@ -3441,6 +3703,13 @@
     else if (pat === "floral") { [[48,104],[80,104],[112,104]].forEach(([fx,fy])=>px(fx,fy,5,5,c2)); }
     else if (pat === "wave") { for (let x = 34; x < 122; x += 12) px(x, 103, 8, 3, c2); }
     else if (pat === "fringe") { for (let x = 32; x < 128; x += 6) { px(x, 93, 2, 3, c2); px(x, 114, 2, 3, c2); } }
+    else if (pat === "dots") { [[42, 102], [58, 100], [74, 104], [90, 100], [106, 103], [118, 101]].forEach(([dx, dy]) => px(dx, dy, 5, 5, c2)); }
+    else if (pat === "heart") { px(74, 100, 5, 4, c2); px(82, 100, 5, 4, c2); px(76, 104, 9, 5, c2); px(79, 109, 3, 2, c2); }
+    else if (pat === "paws") { [[44, 102], [76, 102], [108, 102]].forEach(([qx, qy]) => { px(qx, qy, 7, 5, c2); px(qx - 1, qy - 3, 2, 2, c2); px(qx + 2, qy - 4, 3, 2, c2); px(qx + 6, qy - 3, 2, 2, c2); }); }
+    else if (pat === "sun") { px(72, 98, 16, 16, c2); px(76, 102, 8, 8, c1); }
+    else if (pat === "bands") { for (let x = 36; x < 122; x += 18) px(x, 96, 8, 18, c2); }
+    else if (pat === "fish") { px(62, 102, 22, 6, c2); px(84, 100, 8, 10, c2); px(88, 97, 8, 16, c2); px(68, 104, 2, 2, c1); }
+    else if (pat === "catface") { px(70, 100, 20, 14, c2); px(70, 96, 6, 6, c2); px(84, 96, 6, 6, c2); px(74, 104, 3, 3, c1); px(83, 104, 3, 3, c1); px(79, 108, 3, 2, c1); }
   }
 
   function drawProceduralWallDecor(st, cx, cy, t) {
@@ -3472,6 +3741,48 @@
       const g = Math.floor(t/8)%2;
       px(x, y, 28, 20, "#0f172a"); px(x+2, y+2, 24, 16, g ? c2 : c3); px(x+4, y+4, 20, 12, "#0f172a");
       px(x+10, y+7, 8, 6, g ? c3 : c2);
+    } else if (arch === "lantern") {
+      const x = cx - 8, y = cy - 12;
+      const sw = Math.round(Math.sin(t / 7) * 2);
+      px(cx - 1, y - 6, 2, 8, c3);
+      px(x + sw, y, 16, 6, c1); px(x + sw + 2, y + 6, 12, 16, c1); px(x + sw + 4, y + 8, 8, 12, c2);
+      px(x + sw + 7, y + 20, 2, 6, c3);
+    } else if (arch === "poster") {
+      const x = cx - 12, y = cy - 14;
+      px(x, y, 24, 28, c3); px(x + 2, y + 2, 20, 24, c1); px(x + 4, y + 8, 16, 12, c2);
+      px(x + 8, y + 4, 8, 3, c3);
+    } else if (arch === "hanging_plant") {
+      const sw = Math.round(Math.sin(t / 9) * 2);
+      px(cx - 1, cy - 18, 2, 10, c3);
+      px(cx - 6 + sw, cy - 8, 12, 8, c3); px(cx - 8 + sw, cy - 4, 4, 8, c2); px(cx + 4 + sw, cy - 5, 4, 9, c2); px(cx - 2 + sw, cy - 12, 4, 6, c1);
+    } else if (arch === "photo") {
+      const x = cx - 14, y = cy - 12;
+      px(x, y, 14, 17, c3); px(x + 2, y + 2, 10, 10, c1); px(x + 2, y + 13, 10, 2, c2);
+      px(x + 15, y + 4, 14, 17, c3); px(x + 17, y + 6, 10, 10, c2); px(x + 17, y + 17, 10, 2, c1);
+    } else if (arch === "windchime") {
+      const sw = Math.round(Math.sin(t / 7) * 3);
+      px(cx - 1, cy - 18, 2, 7, c3);
+      px(cx - 6, cy - 11, 12, 9, c1); px(cx - 4, cy - 9, 8, 5, c2);
+      px(cx - 1 + sw, cy - 2, 2, 9, c3); px(cx - 4 + sw, cy + 7, 8, 9, c2); px(cx - 2 + sw, cy + 10, 4, 3, c1);
+    } else if (arch === "calendar") {
+      const x = cx - 10, y = cy - 15;
+      px(x, y, 20, 27, c3); px(x + 1, y + 1, 18, 25, c1); px(x + 1, y + 1, 18, 7, c2);
+      px(x + 3, y + 10, 4, 4, c2); px(x + 9, y + 10, 4, 4, c3); px(x + 14, y + 10, 3, 4, c3);
+      px(x + 3, y + 17, 4, 4, c3); px(x + 9, y + 17, 4, 4, c2); px(x + 14, y + 17, 3, 4, c3);
+    } else if (arch === "candle") {
+      const fl = Math.floor(t / 8) % 2;
+      px(cx - 7, cy + 6, 14, 3, c2); px(cx - 3, cy + 9, 6, 7, c3);
+      px(cx - 3, cy - 6, 6, 12, c1); px(cx - 3, cy - 6, 6, 2, c3);
+      px(cx - 2, cy - 12 - fl, 4, 6 + fl, "#fb923c"); px(cx - 1, cy - 10 - fl, 2, 3, "#fde047");
+    } else if (arch === "banner") {
+      px(cx - 9, cy - 19, 18, 3, c3);
+      px(cx - 7, cy - 16, 14, 27, c1); px(cx - 3, cy - 11, 6, 11, c2); px(cx - 5, cy + 11, 10, 3, c2);
+    } else if (arch === "disco") {
+      const g = Math.floor(t / 8) % 2;
+      px(cx - 1, cy - 19, 2, 9, "#94a3b8");
+      px(cx - 10, cy - 10, 20, 20, c1); px(cx - 8, cy - 8, 16, 16, g ? c2 : c3);
+      px(cx - 5, cy - 5, 4, 4, "#ffffff"); px(cx + 2, cy + 1, 3, 3, "#ffffff");
+      if (g) { px(cx - 14, cy - 4, 3, 3, "#fef08a"); px(cx + 11, cy + 2, 3, 3, "#fef08a"); }
     }
   }
 
@@ -3506,6 +3817,66 @@
       px(118, 54, 36, 34, c1); px(116, 50, 40, 5, c3); px(120, 68, 32, 6, c2); for (let kx = 122; kx < 150; kx += 5) px(kx, 68, 2, 4, "#1f2937");
     } else if (arch === "cushion") {
       px(120, 74, 30, 12, c1); px(124, 70, 22, 6, c2); px(118, 82, 34, 6, c3);
+    } else if (arch === "sofa") {
+      px(116, 70, 38, 14, c1); px(120, 66, 30, 8, c2); px(118, 62, 34, 8, c2);
+      px(114, 80, 6, 6, c3); px(150, 80, 6, 6, c3); px(124, 66, 12, 4, c3);
+    } else if (arch === "fireplace") {
+      px(118, 84, 36, 4, c3); px(120, 54, 32, 30, c1); px(124, 58, 24, 26, "#1f2937"); px(122, 50, 28, 5, c3);
+      const fl = Math.floor(t/6)%2;
+      px(130, 72 - fl, 12, 12 + fl, c2); px(134, 66 - fl*2, 4, 6 + fl, "#fde047");
+    } else if (arch === "fountain") {
+      const wv = Math.floor(t/8)%2;
+      px(122, 78, 28, 8, c3); px(124, 70, 24, 8, c1); px(136, 58, 2, 14, c3);
+      px(130, 62 + wv, 14, 2, c2); px(126, 66 - wv, 6, 2, c2); px(140, 66 + wv, 6, 2, c2);
+      px(134, 52, 5, 6, c2);
+    } else if (arch === "rocket") {
+      px(132, 44, 12, 34, c2); px(136, 38, 4, 8, c1); px(130, 66, 4, 10, c3); px(142, 66, 4, 10, c3);
+      px(134, 56, 8, 6, "#38bdf8"); px(132, 78, 12, 4, c3);
+      const jt = Math.floor(t/4)%2; px(135, 82 + jt, 6, 4 - jt, "#fb923c");
+    } else if (arch === "telescope") {
+      px(132, 84, 16, 3, c3); px(138, 74, 4, 12, c2);
+      px(120, 56, 32, 8, c1); px(118, 54, 6, 12, c2); px(150, 58, 6, 8, c2);
+      px(133, 50, 6, 6, c3);
+    } else if (arch === "vending") {
+      px(122, 84, 30, 4, c3); px(124, 46, 26, 38, c1); px(127, 50, 20, 16, c2);
+      const bl = Math.floor(t/10)%2;
+      px(131, 54, 6, 6, bl ? "#fde047" : "#38bdf8"); px(139, 54, 6, 6, bl ? "#38bdf8" : "#fde047");
+      px(130, 72, 12, 6, c3); px(144, 68, 4, 4, "#f87171");
+    } else if (arch === "beanbag") {
+      px(116, 68, 36, 16, c1); px(120, 60, 28, 9, c1); px(120, 84, 30, 4, c3);
+      px(124, 64, 6, 3, c2); px(138, 64, 6, 3, c2); px(130, 72, 8, 4, c2);
+    } else if (arch === "wardrobe") {
+      px(122, 44, 26, 40, c1); px(124, 46, 10, 36, c2); px(135, 44, 2, 40, c3);
+      px(132, 62, 2, 7, c3); px(138, 62, 2, 7, c3); px(120, 84, 30, 4, c3);
+    } else if (arch === "desk") {
+      px(118, 68, 32, 4, c1); px(120, 72, 3, 12, c3); px(145, 72, 3, 12, c3);
+      px(128, 52, 18, 14, c3); px(130, 54, 14, 10, c2); px(134, 66, 6, 2, c3);
+      px(126, 78, 10, 6, c2);
+    } else if (arch === "fridge") {
+      px(124, 46, 24, 38, c1); px(126, 48, 20, 14, c2); px(126, 64, 20, 18, c1);
+      px(142, 56, 2, 8, c3); px(142, 70, 2, 8, c3); px(128, 52, 4, 4, c3); px(121, 84, 30, 4, c3);
+    } else if (arch === "castle") {
+      px(118, 52, 10, 32, c1); px(142, 52, 10, 32, c1); px(128, 58, 14, 26, c1);
+      px(118, 48, 4, 4, c1); px(124, 48, 4, 4, c1); px(142, 48, 4, 4, c1); px(148, 48, 4, 4, c1);
+      px(132, 70, 6, 14, c3); px(121, 58, 4, 5, c2); px(145, 58, 4, 5, c2);
+      px(134, 40, 2, 8, c3); px(136, 40, 8, 5, c3);
+      px(116, 84, 38, 4, c3);
+    } else if (arch === "plush") {
+      px(126, 50, 20, 17, c1); px(123, 45, 7, 7, c1); px(142, 45, 7, 7, c1);
+      px(123, 69, 26, 13, c2); px(118, 70, 6, 11, c1); px(148, 70, 6, 11, c1);
+      px(126, 82, 8, 5, c1); px(138, 82, 8, 5, c1);
+      px(131, 56, 2, 3, c3); px(139, 56, 2, 3, c3); px(134, 61, 4, 3, c3); px(126, 55, 4, 3, c2);
+    } else if (arch === "train") {
+      px(114, 84, 40, 3, c3);
+      px(118, 64, 16, 12, c1); px(120, 54, 10, 10, c1); px(136, 68, 16, 8, c2); px(140, 60, 8, 8, c2);
+      px(121, 50, 4, 5, c3); px(119, 46, 4, 4, c2);
+      px(120, 76, 7, 7, "#1f2937"); px(130, 76, 7, 7, "#1f2937"); px(143, 76, 7, 7, "#1f2937");
+      px(122, 68, 4, 4, c2); px(126, 68, 4, 4, c2);
+    } else if (arch === "claw") {
+      px(120, 48, 30, 36, c1); px(123, 51, 24, 26, "#0f172a");
+      px(126, 68, 6, 6, "#fde047"); px(133, 66, 6, 6, "#38bdf8"); px(140, 69, 5, 5, "#f472b6");
+      px(133, 52, 2, 9, "#e2e8f0"); px(130, 61, 8, 2, "#e2e8f0"); px(130, 63, 2, 4, "#e2e8f0"); px(136, 63, 2, 4, "#e2e8f0");
+      px(143, 80, 4, 4, c2); px(118, 84, 34, 4, c3);
     }
   }
 
@@ -3694,12 +4065,14 @@
       px(10, 86, 26, 11, "#72efdd");
       px(12, 88, 22, 6, "#b2f7ef");
       if (RUG_STYLES[rd.rug]) drawProceduralRug(RUG_STYLES[rd.rug]);
-      // Customizable Multi-Slot Room Decor (left, backLeft, backRight, right)
+      // Customizable Multi-Slot Room Decor (left, backLeft, backRight, right + rug-left / rug-right front slots)
       const _decorSlots = [
-        { key: "decorBackLeft",  x: 34,  y: 86, scale: 0.88 },
-        { key: "decorBackRight", x: 92,  y: 86, scale: 0.88 },
-        { key: "decorLeft",      x: 4,   y: 86, scale: 1.0  },
-        { key: "decorRight",     x: 120, y: 86, scale: 1.0  }
+        { key: "decorBackLeft",  x: 34,  y: 86,  scale: 0.88 },
+        { key: "decorBackRight", x: 92,  y: 86,  scale: 0.88 },
+        { key: "decorLeft",      x: 4,   y: 86,  scale: 1.0  },
+        { key: "decorRight",     x: 120, y: 86,  scale: 1.0  },
+        { key: "decorRugLeft",   x: 4.5, y: 112, scale: 0.75 },
+        { key: "decorRugRight",  x: 136, y: 112, scale: 0.75 }
       ];
       _decorSlots.forEach((sl) => {
         const itemId = rd[sl.key] || (sl.key === "decorRight" ? rd.decor : "");
@@ -7005,10 +7378,10 @@
     const now = new Date();
     const hr = now.getHours();
     const inSleepWin = isInSleepWindow(hr);
-    const rateMult = state.sleeping ? 0.35 : (inSleepWin ? 0.25 : 1.0);
+    const rateMult = state.sleeping ? 0.75 : (inSleepWin ? SLEEP_WINDOW_FACTOR : 1.0);
     const hRate = BASE_DECAY_PER_MIN.hunger * cd.mult * rateMult;
     const cRate = BASE_DECAY_PER_MIN.clean * cd.mult * rateMult;
-    const pRate = BASE_DECAY_PER_MIN.happy * cd.mult * (state.sleeping ? 0.25 : (inSleepWin ? 0.25 : 1.0));
+    const pRate = BASE_DECAY_PER_MIN.happy * cd.mult * rateMult;
     const hungerEta = state.hunger / Math.max(0.01, hRate);
     const cleanEta = state.clean / Math.max(0.01, cRate);
     const happyEta = state.happy / Math.max(0.01, pRate);
@@ -7020,7 +7393,7 @@
     if (sleepDiffMin <= 0) sleepDiffMin += 1440;
     const hi = (k) => focusStat === k ? "border:2px solid #db2777;background:#fdf2f8;" : "";
     return `
-      <div style="font-size:11px;font-weight:900;color:#6b5360;margin-bottom:4px;">⏰ 狀態倒數與保護時間（${state.sleeping ? "小睡中" : (inSleepWin ? "夜間睡眠窗 0.25×" : "日間正常衰減")} · ${cd.label}）</div>
+      <div style="font-size:11px;font-weight:900;color:#6b5360;margin-bottom:4px;">⏰ 狀態倒數與保護時間（${state.sleeping ? "手動小睡 0.75×" : (inSleepWin ? `夜間睡眠窗 ${SLEEP_WINDOW_FACTOR}×` : "日間正常衰減 1.0×")} · ${cd.label}）</div>
       <div class="info-grid" style="grid-template-columns:repeat(2,1fr);gap:5px;">
         <div class="info-card" style="${hi("hunger")}">🐟 飽足歸零<b>${fmtMins(hungerEta)}</b><span style="font-size:9.5px;color:#6b5360;">-${hRate.toFixed(2)}/分</span></div>
         <div class="info-card" style="${hi("happy")}">💖 開心歸零<b>${fmtMins(happyEta)}</b><span style="font-size:9.5px;color:#6b5360;">-${pRate.toFixed(2)}/分</span></div>
@@ -7103,11 +7476,13 @@
     decorLeft: "左位擺設",
     decorBackLeft: "後左擺設",
     decorBackRight: "後右擺設",
-    decorRight: "右位擺設"
+    decorRight: "右位擺設",
+    decorRugLeft: "地毯左位擺設",
+    decorRugRight: "地毯右位擺設"
   };
 
   function getNormalizedRoomDecor(src) {
-    const base = { wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "", wallLeft: "wall_window", wallCenter: "", wallRight: "wall_clock" };
+    const base = { wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "", decorRugLeft: "", decorRugRight: "", wallLeft: "wall_window", wallCenter: "", wallRight: "wall_clock" };
     const rd = Object.assign(base, src || {});
     if (src && src.wallLeft === "") rd.wallLeft = "";
     if (src && src.wallRight === "") rd.wallRight = "";
@@ -7146,7 +7521,9 @@
       decorLeft:      [4,   50, 32, 38],
       decorBackLeft:  [34,  40, 28, 34],
       decorBackRight: [92,  40, 28, 34],
-      decorRight:     [120, 50, 34, 38]
+      decorRight:     [120, 50, 34, 38],
+      decorRugLeft:   [1,   74, 28, 40],
+      decorRugRight:  [132, 74, 28, 40]
     };
     const sr = slotRects[activeDecorSlot];
     if (sr) {
@@ -7528,7 +7905,7 @@
     const displayTitle = selGod ? (selGod.title || displayForm.title || "傳說貓神") : (getLevel().title || "");
     const lvl = { stageLabel: displayStage, lv: selGod ? "神" : getLevel().lv, title: displayTitle };
     const rd = state.roomDecor || {};
-    const placedIds = [rd.decorLeft, rd.decorBackLeft, rd.decorBackRight, rd.decorRight || rd.decor].filter(Boolean);
+    const placedIds = [rd.decorLeft, rd.decorBackLeft, rd.decorBackRight, rd.decorRight || rd.decor, rd.decorRugLeft, rd.decorRugRight].filter(Boolean);
     const decorItem = placedIds.length ? SHOP_ITEMS.find(i => i.id === placedIds[placedIds.length - 1]) : null;
     const decorLabel = placedIds.length > 1 ? `已擺 ${placedIds.length} 件` : (decorItem ? decorItem.name.replace(/^[^\s]+\s*/, "") : "簡約原裝");
 
@@ -8218,18 +8595,23 @@
     document.getElementById("settingsModal").classList.add("open");
   });
 
+  const SHOP_SUB_LABELS = { wall: "牆紙", floor: "地板", rug: "地毯", wallDecor: "牆上", decor: "擺設" };
   let shopTab = "room";
   function renderShopModal() {
-    if (shopTab === "hat") shopTab = "room";
-    document.getElementById("shopCoinsText").textContent = `🪙 ${state.coins || 0} (已收集 ${(state.ownedItems||[]).length}/${SHOP_ITEMS.filter(x=>x.type==='room').length})`;
+    shopTab = "room"; // 商店只賣房間佈置（零食／帽飾已下架）
+    const roomItems = SHOP_ITEMS.filter((x) => x.type === "room");
+    const ownedRoom = (state.ownedItems || []).filter((id) => roomItems.some((x) => x.id === id));
+    document.getElementById("shopCoinsText").textContent = `🪙 ${state.coins || 0}（已擁有佈置 ${ownedRoom.length}/${roomItems.length}）`;
     const list = document.getElementById("shopItemsList");
-    const curLin = getLineage(state.currentFormId);
     const subTabsEl = document.getElementById("shopRoomSubTabs");
     if (subTabsEl) {
-      subTabsEl.style.display = shopTab === "room" ? "flex" : "none";
+      subTabsEl.style.display = "flex";
       if (!window._shopRoomSub) window._shopRoomSub = "wall";
       subTabsEl.querySelectorAll("[data-room-sub]").forEach((sb) => {
-        const active = sb.dataset.roomSub === window._shopRoomSub;
+        const slot = sb.dataset.roomSub;
+        const active = slot === window._shopRoomSub;
+        const slotCount = roomItems.filter((it) => it.slot === slot).length;
+        sb.textContent = `${SHOP_SUB_LABELS[slot] || slot} (${slotCount})`;
         sb.style.background = active ? "#facc15" : "#fff";
         sb.style.borderColor = active ? "#b45309" : "#2b1d28";
         if (!sb._bound) {
@@ -8242,19 +8624,12 @@
         }
       });
     }
-    const items = SHOP_ITEMS.filter((it) => {
-      if (it.type !== shopTab) return false;
-      if (it.type === "hat" && it.lineage && it.lineage !== curLin) return false;
-      if (it.type === "room" && window._shopRoomSub && it.slot !== window._shopRoomSub) return false;
-      return true;
-    });
+    const items = roomItems.filter((it) => !window._shopRoomSub || it.slot === window._shopRoomSub);
     list.innerHTML = items.map((it) => {
-      const owned = it.type !== "snack" && ((state.ownedItems || []).includes(it.id) || Boolean(it.isDefault));
-      const equipped = (it.type === "hat" && state.equippedHat === it.id)
-        || (it.type === "room" && (state.roomDecor || {})[it.slot] === it.id);
+      const owned = (state.ownedItems || []).includes(it.id) || Boolean(it.isDefault);
       const needF = it.reqForms || 0;
       const lockedByDex = needF > 0 && (meta.unlockedForms || []).length < needF;
-      const btnText = lockedByDex ? `🔒 ${needF}形態` : (owned && it.type === "room" ? "🛋️ 擺設模式" : (equipped ? "除下" : (owned ? "穿戴" : `🪙 ${it.price} 購買`)));
+      const btnText = lockedByDex ? `🔒 需解鎖 ${needF} 形態` : (owned ? "🛋️ 擺設模式" : `🪙 ${it.price} 購買`);
       return `<div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;opacity:${lockedByDex?0.6:1};">
         <div><b>${escapeHtml(it.name)}</b><span style="font-size:11px;color:var(--muted);">${escapeHtml(it.desc)}</span></div>
         <button class="food-btn" data-shop-buy="${it.id}" ${lockedByDex?"disabled":""}>${btnText}</button>
@@ -8264,51 +8639,33 @@
       btn.addEventListener("click", () => {
         const it = SHOP_ITEMS.find((x) => x.id === btn.dataset.shopBuy);
         if (!it) return;
-        if (it.type === "snack") {
-          if ((state.coins || 0) < it.price) { showToast("金幣唔夠喵！"); sfx("miss"); return; }
-          state.coins -= it.price;
-          state.hunger = clamp(state.hunger + (it.hunger || 45));
-          state.happy = clamp(state.happy + (it.happy || 20));
-          state.xp += it.xp || 12;
-          sfx("eat"); haptic(30);
-          triggerAction("eat", "kitchen", 5);
-          setSpeech(`嘩！${it.name}好好味喵～`);
-          saveJSON(SAVE_KEY, state);
-          renderUI();
-          renderShopModal();
-          return;
-        }
         const owned = (state.ownedItems || []).includes(it.id);
         if (owned) {
-          if (it.type === "hat") {
-            state.equippedHat = state.equippedHat === it.id ? "" : it.id;
-          } else if (it.type === "room") {
-            sfx("click");
-            document.getElementById("shopModal")?.classList.remove("open");
-            openDecorModeModal(it.slot === "decor" ? "decorRight" : (it.slot === "wallDecor" ? "wallLeft" : it.slot));
-            return;
-          }
-          sfx("click"); haptic(15);
-          saveJSON(SAVE_KEY, state);
-          renderShopModal();
-        } else {
-          if ((state.coins || 0) < it.price) { showToast("金幣唔夠喵！"); sfx("miss"); return; }
-          state.coins -= it.price;
-          state.ownedItems.push(it.id);
-          if (it.type === "hat") {
-            state.equippedHat = it.id;
-          } else if (it.type === "room") {
-            state.roomDecor = state.roomDecor || {};
-            state.roomDecor[it.slot] = it.id;
-            state.scene = "room";
-          }
-          checkAchievements();
-          sfx("coin"); haptic(30);
-          showToast(`已購買並套用：${it.name}`);
-          saveJSON(SAVE_KEY, state);
-          renderUI();
-          renderShopModal();
+          sfx("click");
+          document.getElementById("shopModal")?.classList.remove("open");
+          openDecorModeModal(it.slot === "decor" ? "decorRight" : (it.slot === "wallDecor" ? "wallLeft" : it.slot));
+          return;
         }
+        if ((state.coins || 0) < it.price) { showToast("金幣唔夠喵！"); sfx("miss"); return; }
+        state.coins -= it.price;
+        state.ownedItems.push(it.id);
+        state.roomDecor = state.roomDecor || {};
+        if (it.slot === "decor") {
+          state.roomDecor.decor = it.id;
+          state.roomDecor.decorRight = it.id;
+        } else if (it.slot === "wallDecor") {
+          const slot = ["wallLeft", "wallCenter", "wallRight"].find((k) => !state.roomDecor[k]) || "wallLeft";
+          state.roomDecor[slot] = it.id;
+        } else {
+          state.roomDecor[it.slot] = it.id;
+        }
+        state.scene = "room";
+        checkAchievements();
+        sfx("coin"); haptic(30);
+        showToast(`已購買並套用：${it.name}`);
+        saveJSON(SAVE_KEY, state);
+        renderUI();
+        renderShopModal();
       });
     });
   }
@@ -8321,7 +8678,7 @@
   });
 
   document.getElementById("btnDailyGacha").addEventListener("click", () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayKeyHK();
     if (state.lastGachaDate === today) {
       showToast("今日已經抽過免費扭蛋啦，聽日再嚟！");
       sfx("miss");
@@ -8340,7 +8697,7 @@
       msg = "大獎！中咗閃閃金幣 +🪙18！";
     } else {
       state.hunger = 100; state.happy = 100; state.energy = 100;
-      msg = "SSR！豪華貓貓大餐（狀態全滿）！";
+      msg = "SSR！豪華貓貓大餐（飽足／開心／精力 補滿 100）！";
     }
     checkAchievements();
     saveJSON(SAVE_KEY, state);
@@ -8354,7 +8711,7 @@
   document.getElementById("btnShop").addEventListener("click", () => {
     sfx("click");
     renderShopModal();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayKeyHK();
     const gb = document.getElementById("btnDailyGacha");
     if (gb) gb.textContent = state.lastGachaDate === today ? "🎁 今日已抽扭蛋（聽日再嚟）" : "🎁 每日免費幸運扭蛋";
     document.getElementById("shopModal").classList.add("open");
@@ -8553,23 +8910,30 @@
     document.querySelectorAll("[data-manual-tab]").forEach((b) => {
       b.style.background = b.dataset.manualTab === tab ? "#fde68a" : "";
     });
+    const roomAll = SHOP_ITEMS.filter((x) => x.type === "room");
+    const roomCoinOnly = roomAll.filter((x) => (x.reqForms || 0) === 0).length;
+    const roomGated = roomAll.filter((x) => (x.reqForms || 0) > 0).length;
+    const roomMaxGate = Math.max(0, ...roomAll.map((x) => x.reqForms || 0));
+    const roomSlotStats = ["wall", "floor", "rug", "wallDecor", "decor"].map((sl) => `${SHOP_SUB_LABELS[sl]} ${roomAll.filter((x) => x.slot === sl).length}`).join(" / ");
     if (tab === "rules") {
       const sw = getSleepWindow();
       sum.textContent = "48 小時真實時間養成 · 零隨機 52 形態進化 · 離線自動結算";
       box.innerHTML = [
         `<div class="log-item cat"><b>⏳ 三階段成長（共 48 小時）</b><br/>幼年 0–9.6h（20%）→ 成年 9.6–31.2h（45%）→ 老年 31.2–48h（35%）→ 滿 48h 自動封神登榜！</div>`,
-        `<div class="log-item cat"><b>📉 每分鐘基礎衰減</b><br/>飽足 0.26 · 清潔 0.25 · 開心 0.24 · 精力 0.20<br/>性格倍率：溫順 0.85× / 活潑 1.15× / 嬌氣 1.40×</div>`,
-        `<div class="log-item cat"><b>🌙 自動睡眠保護窗（9 小時）</b><br/>目前設定：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減降至 0.25× 且唔會生病，改動冷卻 48h）。手動小睡：飽潔 0.35×、樂 0.25×、回精 +3/min（期間可輕點睇夢話陪伴／換裝／睇圖鑑）；關閉程式離線亦會慢慢回復精力（日間 +0.18/min、睡眠窗 +0.45/min）。</div>`,
-        `<div class="log-item cat"><b>⚠️ 虛弱與死亡規則</b><br/>任何一項數值歸零累計 <b>2 小時</b>進入「虛弱」（影響進化）；累計 <b>3 小時</b>離世並彈出紀念畫面（重生免冷卻）。全數恢復 >0 時以 2 倍速冷卻。</div>`,
-        `<div class="log-item cat"><b>🍙 應急與冷卻</b><br/>清潔費 🪙6 · 藥物 🪙18。金幣唔夠時每 <b>4 小時</b>可領取免費應急飯糰（+20飽/+3樂）及免費擦拭（+25潔）。手動重置冷卻 24h。</div>`
+        `<div class="log-item cat"><b>📉 每分鐘基礎衰減（1.0×）</b><br/>飽足 0.26 · 清潔 0.25 · 開心 0.24 · 精力 0.20<br/>性格倍率：溫順 0.85× / 活潑 1.15× / 嬌氣 1.40×；每粒便便額外 -0.18 清潔/分（×睡眠窗係數）。</div>`,
+        `<div class="log-item cat"><b>🌙 自動睡眠保護窗（9 小時）</b><br/>目前設定：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減降至 <b>${SLEEP_WINDOW_FACTOR}×</b> 且唔會生病／唔會扣健康，改動冷卻 48h）。<br/>手動小睡：飽足／清潔／開心 <b>×0.75</b>、精力 +3/分、健康 +0.4/分（小睡期間可以摸／傾偈／換佈置）。<br/>關閉程式照樣結算（最多 24 小時、每 10 分鐘一段）：精力離線回復 日間 +0.18/分、睡眠窗 +0.45/分。</div>`,
+        `<div class="log-item cat"><b>⚠️ 虛弱與死亡規則</b><br/>任何一項數值歸零累計 <b>2 小時</b>進入「虛弱」（影響進化）；累計 <b>3 小時</b>離世並彈出紀念畫面（重生免冷卻）。全數恢復 >0 時，虛弱累計時間會以 2 倍速回落；非睡眠窗下飽足或清潔低於 20 會扣健康 -0.4/分；健康低於 45 會生病。</div>`,
+        `<div class="log-item cat"><b>🍙 應急與冷卻</b><br/>清潔 🪙8（清潔小遊戲）· 治療 🪙22（精準投藥：指針掃入綠色區連中 3 次根治；每次失敗 +25 健康、+8XP）。金幣唔夠時每 <b>4 小時</b>可領取免費應急飯糰（+20飽/+3樂）及免費擦拭（+25潔）。</div>`,
+        `<div class="log-item cat"><b>🏠 房間佈置</b><br/>商店只售房間佈置（零食與帽飾已下架）：牆紙（含 12 款 🪙100 純色牆紙）・地板・地毯・牆上（3 位）・擺設（6 位：左／後左／後右／右＋地毯左／地毯右）。各分類 70 件以上（${roomSlotStats}）；多數金幣直購，部分需解鎖圖鑑形態（最多 ${roomMaxGate} 種貓）。已購佈置會 <b>跨封神／重生永久繼承</b>，唔會清空。</div>`
       ].join("");
     } else if (tab === "econ") {
-      sum.textContent = "新貓起步 🪙10 · 清潔 🪙6 · 醫療 🪙18 · 商店 38 件物品";
+      sum.textContent = `新貓起步 🪙10 · 清潔 🪙8 · 治療 🪙22 · 房間佈置 ${roomAll.length} 件`;
       box.innerHTML = [
-        `<div class="log-item cat"><b>🎮 小遊戲金幣上限</b><br/>接嘢（簡 10 / 普 14 / 困 18🪙）· 捉蝴蝶／切水果（14🪙）· 街機統一上限（16🪙），另有每日免費扭蛋與每日任務！</div>`,
-        `<div class="log-item cat"><b>🍽️ 各階段糧價</b><br/>幼年：🪙7–12 · 成年（四系專屬）：🪙12–26 · 老年：🪙14–30 · 商店零食：🪙40 / 58。</div>`,
-        `<div class="log-item cat"><b>🛍️ 收藏與裝扮</b><br/>四系各 5 件專屬裝扮（共 20 件，主畫面＋名片雙顯示）；房間佈置 16 件（含 5 款需解鎖 4/8/12/18/25 形態）。</div>`,
-        `<div class="log-item cat"><b>📅 每日福利與免費賺幣</b><br/>7 日連簽（🪙10–60＋第7日全狀態+30）、每日 3 任務鏈（全清加送 +🪙25）、冷知識快問快答（隨機香港／生活／貓咪題、0 精力、每題 +🪙1，每日最多 20 題有獎）。</div>`,
+        `<div class="log-item cat"><b>🎮 小遊戲金幣上限</b><br/>接嘢（簡 10 / 普 14 / 困 18🪙）· 捉蝴蝶／切水果（14🪙）· 街機統一上限（16🪙）· 爪速反應入場 🪙3（<280ms +9／<320ms +6／<450ms +3）。每次小遊戲耗 7–10 精力（視遊戲）。</div>`,
+        `<div class="log-item cat"><b>🍽️ 各階段糧價</b><br/>幼年：🪙7–12 · 成年（四系專屬）：🪙12–26 · 老年：🪙14–30。商店已取消零食，肚餓請直接餵食。</div>`,
+        `<div class="log-item cat"><b>🛍️ 房間佈置收藏</b><br/>共 ${roomAll.length} 件（${roomSlotStats}）：金幣直購 ${roomCoinOnly} 件、需解鎖圖鑑形態 ${roomGated} 件（最多只需解鎖 ${roomMaxGate} 種貓）。全部永久繼承。</div>`,
+        `<div class="log-item cat"><b>📅 每日福利與免費賺幣</b><br/>7 日連簽（🪙10–60＋第 7 日全狀態 +30）、每日 3 任務鏈（全清寶箱 +🪙${QUEST_BONUS_COINS}；之後開放隨機加碼任務，每項 🪙1–4，<b>每日上限 ${RANDOM_QUEST_DAILY_CAP} 次</b>）、冷知識快問快答（0 精力、每題 +🪙1／+2樂／+2XP，每日最多 20 題有獎）、每日免費扭蛋（香港日期每日 1 次）。</div>`,
+        `<div class="log-item cat"><b>🎁 每日免費扭蛋</b><br/>45%：零用錢袋 🪙8–15；35%：閃閃金幣 +🪙18 及開心 +12；20%：豪華大餐（飽足／開心／精力 直接補滿 100）。</div>`,
         `<div class="log-item cat"><b>💼 上班族生存貼士</b><br/>離開前可撳「⏰ 倒數」睇各數值歸零 ETA；飽足與清潔補到 85+、開心摸到 90+，精力低於 70 可安排小睡。</div>`
       ].join("");
     } else {
@@ -9047,19 +9411,22 @@
     const body = document.getElementById("questsBody");
     const bonusBtn = document.getElementById("btnClaimQuestBonus");
     const inRandomPhase = !!dq.bonusClaimed;
+    const randomClaims = dq.randomClaims || 0;
+    const randomCapped = randomClaims >= RANDOM_QUEST_DAILY_CAP;
     const dailyDoneCount = dq.tasks.filter((t) => t.claimed).length;
     if (sum) sum.textContent = inRandomPhase
-      ? "隨機加碼任務模式（每項最高 🪙1–4，放心繼續玩！）"
+      ? `隨機加碼任務模式（每項 🪙1–4）· 今日已領 ${randomClaims}/${RANDOM_QUEST_DAILY_CAP}${randomCapped ? "（已達每日上限，聽日再嚟！）" : ""}`
       : `每日固定 3 項任務 · 全部完成先可以開啟寶箱（+🪙${QUEST_BONUS_COINS}）`;
     if (body) {
       body.innerHTML = dq.tasks.map((t) => {
         const pct = Math.min(100, Math.round(((t.prog || 0) / t.goal) * 100));
-        const canClaim = (t.prog || 0) >= t.goal && !t.claimed;
+        const canClaim = (t.prog || 0) >= t.goal && !t.claimed && !(inRandomPhase && randomCapped);
         const cls = "quest-card" + (t.claimed ? " claimed" : "");
+        const claimLabel = t.claimed ? "已領" : (canClaim ? "領取" : (inRandomPhase && randomCapped && (t.prog || 0) >= t.goal ? "已達上限" : `${t.prog || 0}/${t.goal}`));
         return `<div class="${cls}">
           <div class="quest-row-top">
             <div><span class="quest-tier">${escapeHtml(t.tier)}</span><b>${escapeHtml(t.label)}</b> <span style="font-size:11px;color:#9d174d;">+🪙${t.reward}</span></div>
-            <button class="quest-claim-btn" type="button" data-qclaim="${escapeHtml(t.id)}" ${canClaim ? "" : "disabled"}>${t.claimed ? "已領" : (canClaim ? "領取" : `${t.prog || 0}/${t.goal}`)}</button>
+            <button class="quest-claim-btn" type="button" data-qclaim="${escapeHtml(t.id)}" ${canClaim ? "" : "disabled"}>${claimLabel}</button>
           </div>
           <div class="quest-pbar"><div class="quest-pfill" style="width:${pct}%;"></div></div>
         </div>`;
@@ -9069,9 +9436,17 @@
           const tid = b.dataset.qclaim;
           const task = dq.tasks.find((x) => x.id === tid);
           if (!task || task.claimed || (task.prog || 0) < task.goal) return;
+          if (inRandomPhase && (dq.randomClaims || 0) >= RANDOM_QUEST_DAILY_CAP) {
+            showToast(`🎲 今日隨機任務已達 ${RANDOM_QUEST_DAILY_CAP} 次上限，聽日再嚟！`);
+            sfx("miss");
+            return;
+          }
           state.coins = (state.coins || 0) + task.reward;
           state.xp += inRandomPhase ? 4 : 8;
           if (inRandomPhase) {
+            const gained = task.reward;
+            dq.randomClaims = (dq.randomClaims || 0) + 1;
+            const hitCap = dq.randomClaims >= RANDOM_QUEST_DAILY_CAP;
             // Random bonus phase: immediately swap in a new random task capped strictly at $1–4!
             const alts = RANDOM_QUEST_POOL.filter((x) => x.label !== task.label);
             const nq = alts[Math.floor(Math.random() * alts.length)];
@@ -9082,7 +9457,9 @@
             task.reward = Math.min(4, Math.max(1, nq.reward));
             task.prog = 0;
             task.claimed = false;
-            showToast(`🎲 領取隨機任務 +🪙${task.reward}！已換上新任務`);
+            showToast(hitCap
+              ? `🎲 領取隨機任務 +🪙${gained}！今日已達 ${RANDOM_QUEST_DAILY_CAP} 次上限`
+              : `🎲 領取隨機任務 +🪙${gained}！已換上新任務（今日 ${dq.randomClaims}/${RANDOM_QUEST_DAILY_CAP}）`);
           } else {
             // Daily 3-task phase: mark claimed, do NOT spawn new random tasks yet!
             task.claimed = true;
@@ -9101,7 +9478,7 @@
       const canBonus = dailyDoneCount >= 3 && !dq.bonusClaimed;
       bonusBtn.disabled = !canBonus;
       bonusBtn.textContent = dq.bonusClaimed
-        ? "✅ 今日寶箱已領（隨機任務 $1–4 已開放）"
+        ? "✅ 今日寶箱已領（隨機任務 🪙1–4 已開放）"
         : (canBonus ? `🎁 領取每日寶箱（+🪙${QUEST_BONUS_COINS}）並解鎖隨機任務` : `🔒 完成今日全部 3 項每日任務解鎖（${dailyDoneCount}/3）`);
     }
   }
@@ -9207,12 +9584,12 @@
     const cd = CARE_DIFFS.find((c) => c.id === state.careDiffId) || CARE_DIFFS[0];
     const now = new Date();
     const inSleepWin = isInSleepWindow(now.getHours());
-    // Manual sleep drains at 0.75x (faster than auto sleep window 0.25x!)
-    const rateMult = state.sleeping ? 0.75 : (inSleepWin ? 0.25 : 1.0);
+    // Manual sleep drains at 0.75x (vs auto sleep window 0.6x)
+    const rateMult = state.sleeping ? 0.75 : (inSleepWin ? SLEEP_WINDOW_FACTOR : 1.0);
     const hRate = BASE_DECAY_PER_MIN.hunger * cd.mult * rateMult;
     const cRate = BASE_DECAY_PER_MIN.clean * cd.mult * rateMult;
     const pRate = BASE_DECAY_PER_MIN.happy * cd.mult * rateMult;
-    const eRate = BASE_DECAY_PER_MIN.energy * cd.mult * (inSleepWin ? 0.25 : 1.0);
+    const eRate = BASE_DECAY_PER_MIN.energy * cd.mult * (inSleepWin ? SLEEP_WINDOW_FACTOR : 1.0);
     const hungerEta = state.hunger / Math.max(0.01, hRate);
     const cleanEta = state.clean / Math.max(0.01, cRate);
     const happyEta = state.happy / Math.max(0.01, pRate);
@@ -9227,7 +9604,7 @@
     const statNames = { hunger: "🐟 飽足歸零時間", happy: "💖 開心歸零時間", energy: "⚡ 精力時間", clean: "🫧 清潔歸零時間", health: "💊 健康狀態" };
     const titleEl = document.querySelector("#countdownModal h3 span");
     if (titleEl) titleEl.textContent = statNames[focusStat] || "⏰ 狀態時間";
-    const modeLabel = state.sleeping ? "手動小睡 0.75×（比自動休眠窗快）" : (inSleepWin ? "自動休眠保護窗 0.25×" : "日間正常衰減 1.0×");
+    const modeLabel = state.sleeping ? "手動小睡 0.75×" : (inSleepWin ? `自動休眠保護窗 ${SLEEP_WINDOW_FACTOR}×` : "日間正常衰減 1.0×");
     if (sum) sum.textContent = `${modeLabel} · ${cd.label} ${cd.mult}×`;
     if (grid) {
       const anyZero = (state.hunger <= 0 || state.happy <= 0 || state.clean <= 0 || state.energy <= 0);
@@ -9237,7 +9614,7 @@
         happy:  `<div class="cd-tile wide ${clsFor(happyEta)}"><div class="cd-label">💖 開心現值 ${Math.round(state.happy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(happyEta)}</div><div class="cd-sub">每分鐘衰減 ${pRate.toFixed(2)} · 摸摸、小遊戲或答冷知識都可加開心</div></div>`,
         energy: state.sleeping
           ? `<div class="cd-tile wide safe"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 回滿倒數</div><div class="cd-val">${state.energy >= 100 ? "已回滿！" : fmtMins(energyFullEta)}</div><div class="cd-sub">小睡中 +3.0/分（留意飽足/開心/清潔會按 0.75× 消耗）</div></div>`
-          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">在線每分鐘衰減 ${eRate.toFixed(2)} · 小遊戲每次耗 4 精力 · 離線自動回精</div></div>`,
+          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">在線每分鐘衰減 ${eRate.toFixed(2)} · 小遊戲每次耗 7–10 精力（視遊戲）· 離線自動回精</div></div>`,
         clean:  `<div class="cd-tile wide ${clsFor(cleanEta)}"><div class="cd-label">🫧 清潔現值 ${Math.round(state.clean)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(cleanEta)}</div><div class="cd-sub">每分鐘衰減 ${cRate.toFixed(2)} · 清潔費 🪙8 · 免費擦拭冷卻：${fmtMsLeft(freeCleanLeft)}</div></div>`,
         health: `<div class="cd-tile wide ${state.sick || state.health < 50 || anyZero ? "danger" : "safe"}"><div class="cd-label">💊 健康現值 ${Math.round(state.health)} / 100${anyZero ? " · 歸零倒數" : ""}</div><div class="cd-val">${healthEta !== null ? fmtMins(healthEta) : (state.sick ? "生病中（需治療 🪙22）" : "不會扣減（良好）")}</div><div class="cd-sub">${anyZero ? "有其他數值歸零！正以 -0.55/分 下降，請盡快照顧" : "只要飽足/開心/清潔/精力高於 0 就不會扣健康"}</div></div>`
       };
@@ -9256,7 +9633,7 @@
     const alerts = [];
     if (rep.died) alerts.push(`<div class="diary-row" style="background:#fecdd3;color:#881337;">⚠️ 貓咪離開期間太長時間無人照顧，已經返回貓星球…</div>`);
     else if (rep.becameWeak) alerts.push(`<div class="diary-row" style="background:#fef08a;color:#854d0e;">⚠️ 貓咪進入「虛弱」狀態，快啲餵飽同清潔啦！</div>`);
-    if (rep.becameSick && !rep.died) alerts.push(`<div class="diary-row" style="background:#fee2e2;color:#991b1b;">🤒 貓咪有啲唔舒服，記得買藥（🪙18）照顧。</div>`);
+    if (rep.becameSick && !rep.died) alerts.push(`<div class="diary-row" style="background:#fee2e2;color:#991b1b;">🤒 貓咪有啲唔舒服，記得買藥（🪙22）照顧。</div>`);
     body.innerHTML = [
       `<div class="diary-row"><span>🍖 飽足變化</span><span>${dStr(rep.dHunger)}</span></div>`,
       `<div class="diary-row"><span>😊 開心變化</span><span>${dStr(rep.dHappy)}</span></div>`,
@@ -9292,7 +9669,7 @@
       checkAchievements();
       saveJSON(SAVE_KEY, state);
       sfx("coin"); haptic([25, 25, 45]);
-      showToast(`🎁 領取每日寶箱 +🪙${QUEST_BONUS_COINS}！已解鎖隨機任務（每項 🪙1–4）`);
+      showToast(`🎁 領取每日寶箱 +🪙${QUEST_BONUS_COINS}！已解鎖隨機任務（每項 🪙1–4，每日上限 ${RANDOM_QUEST_DAILY_CAP} 次）`);
       renderQuestsModal();
       renderUI();
     });
