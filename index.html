@@ -1130,35 +1130,54 @@
 </div>
 
 
-<!-- AR Mode Modal (AR 成就卡 / 貓咪全身展示動畫) -->
+<!-- AR Mode Modal (9:16 直向 AR 成就卡 / 貓咪全身展示動畫) -->
 <div class="modal-backdrop" id="arModeModal">
-  <div class="modal" style="max-width:480px;width:95%;">
-    <h3>
-      <span>📷 AR 實境展示模式</span>
-      <button class="close-btn" id="btnCloseArMode">✕</button>
+  <div class="modal" id="arModalBox" style="max-width:560px;width:96vw;max-height:94vh;display:flex;flex-direction:column;overflow-y:auto;padding:12px;">
+    <h3 style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+      <span>📷 AR 實境展示 (9:16)</span>
+      <span style="display:flex;gap:5px;align-items:center;">
+        <button class="food-btn" type="button" id="btnArExpand" style="padding:4px 8px;font-size:11px;" title="放大／縮小視窗">⛶ 放大</button>
+        <button class="close-btn" id="btnCloseArMode">✕</button>
+      </span>
     </h3>
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <button class="food-btn" type="button" id="btnArTabCard" style="flex:1;background:#fef08a;">🃏 AR 成就卡</button>
-      <button class="food-btn" type="button" id="btnArTabCat" style="flex:1;">🐾 貓咪全身動畫</button>
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+      <button class="food-btn" type="button" id="btnArTabCard" style="flex:1;background:#fef08a;padding:7px 6px;">🃏 AR 成就卡</button>
+      <button class="food-btn" type="button" id="btnArTabCat" style="flex:1;padding:7px 6px;">🐾 貓咪全身動畫</button>
+      <button class="food-btn" type="button" id="btnArFlipCam" style="flex:0 0 auto;padding:7px 10px;">🔄 轉鏡頭</button>
+      <button class="food-btn" type="button" id="btnArAlbum" style="flex:0 0 auto;padding:7px 10px;">🖼️ 相簿 (<span id="arAlbumCount">0</span>)</button>
     </div>
-    <div id="arStageWrap" style="position:relative;width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#1e293b,#312e81);border:3px solid #2b1d28;border-radius:14px;overflow:hidden;margin-bottom:8px;touch-action:none;">
+    <div id="arStageWrap" style="position:relative;aspect-ratio:9/16;height:56vh;max-height:620px;max-width:100%;margin:0 auto 8px auto;background:linear-gradient(135deg,#1e293b,#312e81);border:3px solid #2b1d28;border-radius:16px;overflow:hidden;touch-action:none;flex-shrink:0;">
       <video id="arVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;"></video>
-      <canvas id="arOverlayCanvas" width="480" height="360" style="position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;"></canvas>
-      <div id="arCamHint" style="position:absolute;bottom:6px;left:8px;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,0.45);padding:2px 6px;border-radius:6px;">拖曳移動・滑桿縮放</div>
+      <canvas id="arOverlayCanvas" width="360" height="640" style="position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;"></canvas>
+      <div id="arCamBadge" style="position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,0.5);padding:3px 7px;border-radius:99px;">後鏡頭</div>
+      <div id="arCamHint" style="position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,0.48);padding:3px 7px;border-radius:8px;">拖曳移動・滑桿縮放</div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <select id="arFilterSel" style="flex:1;padding:4px 6px;border:2px solid #2b1d28;border-radius:8px;font-size:11px;font-weight:700;background:#fffbeb;"></select>
-      <select id="arFrameSel" style="flex:1;padding:4px 6px;border:2px solid #2b1d28;border-radius:8px;font-size:11px;font-weight:700;background:#fffbeb;"></select>
+      <select id="arFilterSel" style="flex:1;padding:6px;border:2px solid #2b1d28;border-radius:8px;font-size:11px;font-weight:700;background:#fffbeb;"></select>
+      <select id="arFrameSel" style="flex:1;padding:6px;border:2px solid #2b1d28;border-radius:8px;font-size:11px;font-weight:700;background:#fffbeb;"></select>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
       <span style="font-size:11px;font-weight:800;white-space:nowrap;">縮放</span>
       <input id="arScaleRange" type="range" min="60" max="170" value="100" style="flex:1;" />
-      <span id="arScaleVal" style="font-size:11px;font-weight:800;width:36px;text-align:right;">100%</span>
+      <span id="arScaleVal" style="font-size:11px;font-weight:800;width:38px;text-align:right;">100%</span>
     </div>
     <div style="display:flex;gap:8px;">
-      <button class="primary-btn" id="btnArCapture" style="flex:1.2;margin-top:0;background:linear-gradient(135deg,#ec4899,#f43f5e);">📸 拍 AR 相片</button>
-      <button class="primary-btn" id="btnArBack" style="flex:0.8;margin-top:0;background:#e5e7eb;color:#374151;">返回</button>
+      <button class="primary-btn" id="btnArCapture" style="flex:1.4;margin-top:0;padding:10px;font-size:14px;background:linear-gradient(135deg,#ec4899,#f43f5e);">📸 拍 9:16 AR 相片</button>
+      <button class="primary-btn" id="btnArBack" style="flex:0.6;margin-top:0;padding:10px;background:#e5e7eb;color:#374151;">返回</button>
     </div>
+  </div>
+</div>
+
+<!-- AR Photo Album Modal -->
+<div class="modal-backdrop" id="arAlbumModal">
+  <div class="modal" style="max-width:520px;width:96vw;max-height:90vh;display:flex;flex-direction:column;">
+    <h3>
+      <span>🖼️ AR 相簿</span>
+      <button class="close-btn" id="btnCloseArAlbum">✕</button>
+    </h3>
+    <div style="font-size:11px;color:#6b5360;margin-bottom:8px;">手機用家可點選相片後「長按圖片」或撳「📤 儲存／分享」存入系統相簿。</div>
+    <div id="arAlbumGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;padding-bottom:6px;flex:1;"></div>
+    <button class="primary-btn" id="btnArAlbumBack" style="margin-top:8px;background:#e5e7eb;color:#374151;">返回 AR 模式</button>
   </div>
 </div>
 
@@ -2025,55 +2044,55 @@
   // Explicit, deterministic evolution conditions for ALL 12 Adults & 36 Elders (zero RNG!)
   const EVO_CONDITIONS = {
     // Stage 2 (Adults)
-    a_angel:    "清潔≥75 且 開心≥75",
-    a_chef:     "餵食≥3 次",
-    a_scholar:  "傾偈≥2 次（或均衡）",
-    a_foodie:   "餵食≥玩耍、餵食≥2 且 飽足≥70",
-    a_dj:       "玩耍≥3 次",
-    a_ninja:    "精力≥75 或 睡覺≥1 次",
-    a_prince:   "健康≥85 且 讚賞≥1 次",
-    a_mage:     "傾偈≥讚賞、傾偈≥2 且 清潔≥70",
-    a_tsundere: "鬧≥1 次 或 清潔<60 或 虛弱",
-    a_lucky:    "金幣≥30 且 開心≥75",
-    a_tea:      "餵食≥2 次 且 睡覺≥1 次",
-    a_pirate:   "玩耍≥2 次 且 精力≥65",
-    // Stage 3 (Elders: unique, clear target per form!)
-    e_seraph:     "清潔≥85 且 開心≥85",
+    a_angel:    "清潔≥72 且 開心≥72（非虛弱）",
+    a_chef:     "餵食≥3 次（非虛弱，未達天使）",
+    a_scholar:  "日常均衡 或 虛弱狀態",
+    a_foodie:   "餵食≥玩耍、餵食≥2 且 飽足≥68（非虛弱）",
+    a_dj:       "玩耍≥3 次（非虛弱，未達吃貨）",
+    a_ninja:    "日常均衡 或 虛弱狀態",
+    a_prince:   "日常均衡（未達傲嬌／魔法師）",
+    a_mage:     "傾偈≥讚賞、傾偈≥2 且 清潔≥66（非虛弱）",
+    a_tsundere: "鬧≥2 次 或 清潔<52 或 虛弱狀態",
+    a_lucky:    "金幣≥35 且 開心≥70（或日常均衡）",
+    a_tea:      "餵食≥2 次 且 睡覺≥1 次（未達招財）",
+    a_pirate:   "玩耍≥2 次 且 精力≥60 或 虛弱狀態",
+    // Stage 3 (Elders: unique, balanced target per form!)
+    e_seraph:     "清潔≥78 且 開心≥78",
     e_healing:    "日常均衡（未達精英／隱藏）",
     e_fallen:     "虛弱狀態 或 鬧≥2 次",
-    e_masterchef: "餵食≥5 次 且 飽足≥80",
+    e_masterchef: "餵食≥5 次 且 飽足≥75",
     e_baker:      "日常均衡",
     e_midnight:   "睡覺≥2 次 且 飽足<75",
-    e_prof:       "傾偈≥4 次 且 健康≥80",
+    e_prof:       "傾偈≥3 次 且 健康≥74",
     e_astronomer: "日常均衡",
     e_hermit_ink: "虛弱狀態 或 精力<55",
-    e_sumo:       "飽足≥85 且 餵食≥5 次",
+    e_sumo:       "飽足≥78 且 餵食≥5 次",
     e_gourmet:    "日常均衡",
     e_spicy:      "鬧≥2 次 或 虛弱狀態",
-    e_rockstar:   "玩耍≥5 次 且 開心≥80",
+    e_rockstar:   "玩耍≥4 次 且 開心≥72",
     e_disco:      "日常均衡",
-    e_retro:      "睡覺≥3 次 或 精力<55",
-    e_shogun:     "玩耍≥4 次 且 健康≥80",
+    e_retro:      "睡覺≥3 次 或 精力<52",
+    e_shogun:     "玩耍≥4 次 或（健康≥76 且 開心≥70）",
     e_hermit:     "日常均衡",
     e_ronin:      "虛弱狀態 或 清潔<55",
-    e_emperor:    "健康≥90 且 讚賞≥2 次",
+    e_emperor:    "健康≥72 且 讚賞≥1 次",
     e_duke:       "日常均衡",
-    e_exile:      "虛弱狀態 或 鬧≥2 次",
-    e_archmage:   "傾偈≥4 次 且 清潔≥80",
+    e_exile:      "虛弱狀態 或 鬧≥1 次 或 精力<52 或 開心<52",
+    e_archmage:   "傾偈≥4 次 且 清潔≥75",
     e_oracle:     "日常均衡",
     e_alchemist:  "虛弱狀態 或 飽足<55",
-    e_phantom:    "清潔≥75 且 玩耍≥3 次",
+    e_phantom:    "清潔≥66 且 玩耍≥2 次",
     e_rebel:      "日常均衡",
     e_abyss:      "鬧≥3 次 或 虛弱狀態",
-    e_maneki:     "金幣≥60 且 開心≥80",
+    e_maneki:     "金幣≥55 且 開心≥75",
     e_daruma:     "日常均衡",
-    e_kurofuku:   "虛弱狀態 或 平均分<60",
-    e_tea_master: "餵食≥4 次 且 清潔≥80",
+    e_kurofuku:   "虛弱狀態 或 平均分<66 或 鬧≥2 次",
+    e_tea_master: "餵食≥4 次 且 清潔≥76",
     e_zen:        "日常均衡",
     e_tanuki:     "虛弱狀態 或 鬧≥2 次",
-    e_captain:    "玩耍≥5 次 且 金幣≥45",
+    e_captain:    "玩耍≥5 次 且（金幣≥45 或 開心≥78）",
     e_explorer:   "日常均衡",
-    e_ghostship:  "虛弱狀態 或 清潔<55"
+    e_ghostship:  "虛弱狀態 或 清潔<50"
   };
 
   const SECRET_ELDER_IDS = new Set(
@@ -2114,27 +2133,26 @@
 
     if (kittenId === "k_fluffy") {
       if (neg) return "a_scholar";
-      if (state.clean >= 75 && state.happy >= 75) return "a_angel";
+      if (state.clean >= 72 && state.happy >= 72) return "a_angel";
       if (feeds >= 3) return "a_chef";
       return "a_scholar";
     }
     if (kittenId === "k_ginger") {
       if (neg) return "a_ninja";
-      if (feeds >= plays && feeds >= 2 && state.hunger >= 70) return "a_foodie";
+      if (feeds >= plays && feeds >= 2 && state.hunger >= 68) return "a_foodie";
       if (plays >= 3) return "a_dj";
       return "a_ninja";
     }
     if (kittenId === "k_tuxedo") {
-      if (neg || scolds >= 1 || state.clean < 60) return "a_tsundere";
-      if (chats >= 2 && chats >= praises && state.clean >= 70) return "a_mage";
-      if (state.health >= 85 && praises >= 1) return "a_prince";
+      if (neg || scolds >= 2 || state.clean < 52) return "a_tsundere";
+      if (chats >= 2 && chats >= praises && state.clean >= 66) return "a_mage";
       return "a_prince";
     }
     if (kittenId === "k_calico") {
       if (neg) return "a_pirate";
-      if ((state.coins || 0) >= 30 && state.happy >= 75) return "a_lucky";
+      if ((state.coins || 0) >= 35 && state.happy >= 70) return "a_lucky";
       if (feeds >= 2 && sleeps >= 1) return "a_tea";
-      if (plays >= 2 && state.energy >= 65) return "a_pirate";
+      if (plays >= 2 && state.energy >= 60) return "a_pirate";
       return "a_lucky";
     }
     return getForm(kittenId).children[0];
@@ -2153,51 +2171,51 @@
     switch (adultId) {
       case "a_angel":
         if (neg || scolds >= 2) return "e_fallen";
-        if (state.clean >= 85 && state.happy >= 85) return "e_seraph";
+        if (state.clean >= 78 && state.happy >= 78) return "e_seraph";
         return "e_healing";
       case "a_chef":
         if (sleeps >= 2 && state.hunger < 75) return "e_midnight";
-        if (feeds >= 5 && state.hunger >= 80) return "e_masterchef";
+        if (feeds >= 5 && state.hunger >= 75) return "e_masterchef";
         return "e_baker";
       case "a_scholar":
         if (neg || state.energy < 55) return "e_hermit_ink";
-        if (chats >= 4 && state.health >= 80) return "e_prof";
+        if (chats >= 3 && state.health >= 74) return "e_prof";
         return "e_astronomer";
       case "a_foodie":
         if (neg || scolds >= 2) return "e_spicy";
-        if (state.hunger >= 85 && feeds >= 5) return "e_sumo";
+        if (state.hunger >= 78 && feeds >= 5) return "e_sumo";
         return "e_gourmet";
       case "a_dj":
-        if (sleeps >= 3 || state.energy < 55) return "e_retro";
-        if (plays >= 5 && state.happy >= 80) return "e_rockstar";
+        if (sleeps >= 3 || state.energy < 52) return "e_retro";
+        if (plays >= 4 && state.happy >= 72) return "e_rockstar";
         return "e_disco";
       case "a_ninja":
         if (neg || state.clean < 55) return "e_ronin";
-        if (plays >= 4 && state.health >= 80) return "e_shogun";
+        if (plays >= 4 || (state.health >= 76 && state.happy >= 70)) return "e_shogun";
         return "e_hermit";
       case "a_prince":
-        if (neg || scolds >= 2) return "e_exile";
-        if (state.health >= 90 && praises >= 2) return "e_emperor";
+        if (neg || scolds >= 1 || state.energy < 52 || state.happy < 52) return "e_exile";
+        if (state.health >= 72 && praises >= 1) return "e_emperor";
         return "e_duke";
       case "a_mage":
         if (neg || state.hunger < 55) return "e_alchemist";
-        if (chats >= 4 && state.clean >= 80) return "e_archmage";
+        if (chats >= 4 && state.clean >= 75) return "e_archmage";
         return "e_oracle";
       case "a_tsundere":
         if (neg || scolds >= 3) return "e_abyss";
-        if (state.clean >= 75 && plays >= 3) return "e_phantom";
+        if (state.clean >= 66 && plays >= 2) return "e_phantom";
         return "e_rebel";
       case "a_lucky":
-        if (neg || avg < 60) return "e_kurofuku";
-        if (coins >= 60 && state.happy >= 80) return "e_maneki";
+        if (neg || avg < 66 || scolds >= 2) return "e_kurofuku";
+        if (coins >= 55 && state.happy >= 75) return "e_maneki";
         return "e_daruma";
       case "a_tea":
         if (neg || scolds >= 2) return "e_tanuki";
-        if (feeds >= 4 && state.clean >= 80) return "e_tea_master";
+        if (feeds >= 4 && state.clean >= 76) return "e_tea_master";
         return "e_zen";
       case "a_pirate":
-        if (neg || state.clean < 55) return "e_ghostship";
-        if (plays >= 5 && coins >= 45) return "e_captain";
+        if (neg || state.clean < 50) return "e_ghostship";
+        if (plays >= 5 && (coins >= 45 || state.happy >= 78)) return "e_captain";
         return "e_explorer";
       default:
         return avg >= 82 ? ch[0] : (neg ? ch[2] : ch[1]);
@@ -2231,6 +2249,7 @@
   }
 
   const loadedRaw = loadJSON(SAVE_KEY, {});
+  const isBrandNewSave = !loadedRaw || Object.keys(loadedRaw).length === 0;
   let state = Object.assign(defaultState(), loadedRaw);
   state.habits = Object.assign(defaultState().habits, loadedRaw.habits || {});
   state.roomDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "" }, loadedRaw.roomDecor || {});
@@ -2860,17 +2879,19 @@
     }
     const ageMinNow = Math.max(0, Math.floor(state.ageMinutes || 0));
     const gPct = Math.min(100, Math.round((ageMinNow / TWO_DAYS_MIN) * 100));
-    const remMinTotal = Math.max(0, TWO_DAYS_MIN - ageMinNow);
+    const curStageNow = (getForm(state.currentFormId) || {}).stage || 1;
+    const nextTargetNow = curStageNow === 1 ? { min: 576, label: "成年" } : (curStageNow === 2 ? { min: 1872, label: "老年" } : { min: TWO_DAYS_MIN, label: "封神" });
+    const remMinTotal = Math.max(0, nextTargetNow.min - ageMinNow);
     const remH = Math.floor(remMinTotal / 60), remM = remMinTotal % 60;
     const gl = document.getElementById("growthLabel");
     const ge = document.getElementById("growthEta");
     const gf = document.getElementById("growthFill");
     if (gl) {
       const stageTxt = lvl.stageLabel || "幼年";
-      gl.textContent = state.dead ? "🕊️ 已停止成長" : `🌱 ${stageTxt} · 封神進度 ${gPct}%`;
+      gl.textContent = state.dead ? "🕊️ 已停止成長" : `🌱 ${stageTxt} · 成長進度 ${gPct}%`;
     }
     if (ge) {
-      ge.textContent = state.dead ? "已離開" : (remMinTotal <= 0 ? "即將封神！" : `剩 ${remH}h ${remM}m`);
+      ge.textContent = state.dead ? "已離開" : (remMinTotal <= 0 ? `即將${nextTargetNow.label}！` : `距${nextTargetNow.label} 剩 ${remH}h ${remM}m`);
     }
     if (gf) gf.style.width = `${gPct}%`;
     const sc = SCENES[state.scene] || SCENES.room;
@@ -6993,12 +7014,14 @@
     const lvl = getLevel();
     const ageMin = Math.floor(state.ageMinutes || 0);
     const pct = Math.min(100, Math.floor((ageMin / TWO_DAYS_MIN) * 100));
-    const remMin = Math.max(0, TWO_DAYS_MIN - ageMin);
+    const curStageModal = (getForm(state.currentFormId) || {}).stage || 1;
+    const nextTargetModal = curStageModal === 1 ? { min: 576, label: "成年" } : (curStageModal === 2 ? { min: 1872, label: "老年" } : { min: TWO_DAYS_MIN, label: "封神" });
+    const remMin = Math.max(0, nextTargetModal.min - ageMin);
     const gl = document.getElementById("growthLabel");
     const ge = document.getElementById("growthEta");
     const gf = document.getElementById("growthFill");
-    if (gl) gl.textContent = `🌱 成長進度 ${pct}%`;
-    if (ge) ge.textContent = state.dead ? "已返喵星" : (remMin <= 0 ? "可封神登榜！" : `剩 ${Math.floor(remMin/60)}h ${remMin%60}m`);
+    if (gl) gl.textContent = state.dead ? "🕊️ 已停止成長" : `🌱 ${lvl.stageLabel || "幼年"} · 成長進度 ${pct}%`;
+    if (ge) ge.textContent = state.dead ? "已返喵星" : (remMin <= 0 ? `即將${nextTargetModal.label}！` : `距${nextTargetModal.label} 剩 ${Math.floor(remMin/60)}h ${remMin%60}m`);
     if (gf) gf.style.width = `${pct}%`;
     document.getElementById("statusGrid").innerHTML = `
       <div class="info-card">名字<b>${escapeHtml(state.name)}</b></div>
@@ -7597,11 +7620,82 @@
     showToast("💾 已下載貓咪橫場景相片！");
   }
 
+  const AR_W = 360, AR_H = 640;
   let arStream = null;
   let arTimer = null;
   let arMode = "cat";
-  let arX = 240, arY = 180, arScale = 1.0;
+  let arFacing = "environment"; // "environment" | "user"
+  let arExpanded = false;
+  let arX = AR_W / 2, arY = AR_H / 2, arScale = 1.0;
   let arDragging = false;
+  let arAlbum = loadJSON("nekopocket_ar_album_v1", []);
+  if (!Array.isArray(arAlbum)) arAlbum = [];
+  function saveArAlbum() {
+    while (arAlbum.length > 18) arAlbum.shift();
+    try { saveJSON("nekopocket_ar_album_v1", arAlbum); } catch (_) {
+      while (arAlbum.length > 6) {
+        arAlbum.shift();
+        try { saveJSON("nekopocket_ar_album_v1", arAlbum); break; } catch (__) {}
+      }
+    }
+    const c = document.getElementById("arAlbumCount");
+    if (c) c.textContent = String(arAlbum.length);
+  }
+  async function shareOrDownloadDataUrl(dataUrl, filename) {
+    try {
+      if (navigator.canShare) {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], filename, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "神貓機 AR 相片" });
+          return "shared";
+        }
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return "cancelled";
+    }
+    const a = document.createElement("a");
+    a.download = filename;
+    a.href = dataUrl;
+    a.click();
+    return "downloaded";
+  }
+  function renderArAlbumModal() {
+    const grid = document.getElementById("arAlbumGrid");
+    if (!grid) return;
+    const c = document.getElementById("arAlbumCount");
+    if (c) c.textContent = String(arAlbum.length);
+    if (!arAlbum.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#6b5360;font-weight:700;">暫未有 AR 相片，返去影一張啦 📸</div>`;
+      return;
+    }
+    grid.innerHTML = arAlbum.slice().reverse().map((p, rIdx) => {
+      const idx = arAlbum.length - 1 - rIdx;
+      return `<div style="border:2px solid #2b1d28;border-radius:12px;background:#fffbeb;padding:6px;display:flex;flex-direction:column;gap:5px;">
+        <img src="${p.dataUrl}" alt="AR相片" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1.5px solid #2b1d28;background:#0f172a;" />
+        <div style="font-size:10px;font-weight:700;color:#4b5563;text-align:center;">${escapeHtml(p.label || "")}</div>
+        <div style="display:flex;gap:4px;">
+          <button class="food-btn" type="button" data-ar-save="${idx}" style="flex:1;padding:4px;font-size:10px;">📤 儲存／分享</button>
+          <button class="food-btn" type="button" data-ar-del="${idx}" style="flex:0 0 auto;padding:4px 7px;font-size:10px;background:#fee2e2;">🗑️</button>
+        </div>
+      </div>`;
+    }).join("");
+    grid.querySelectorAll("[data-ar-save]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const p = arAlbum[Number(btn.dataset.arSave)];
+        if (!p) return;
+        const r = await shareOrDownloadDataUrl(p.dataUrl, p.name || `NekoPocket_AR_${Date.now()}.png`);
+        if (r === "downloaded") showToast("💾 已下載（手機可長按圖片存入相簿）");
+      });
+    });
+    grid.querySelectorAll("[data-ar-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.arDel);
+        if (!Number.isNaN(i)) { arAlbum.splice(i, 1); saveArAlbum(); renderArAlbumModal(); }
+      });
+    });
+  }
 
   function stopArCamera() {
     clearInterval(arTimer); arTimer = null;
@@ -7628,7 +7722,24 @@
     const vid = document.getElementById("arVideo");
     if (includeBg) {
       if (arStream && vid && vid.readyState >= 2) {
-        targetCtx.drawImage(vid, 0, 0, W, H);
+        // Cover-crop video into vertical 9:16 canvas and mirror if front camera
+        const vw = vid.videoWidth || W, vh = vid.videoHeight || H;
+        const vRatio = vw / vh, cRatio = W / H;
+        let sx = 0, sy = 0, sw = vw, sh = vh;
+        if (vRatio > cRatio) {
+          sw = vh * cRatio;
+          sx = (vw - sw) / 2;
+        } else {
+          sh = vw / cRatio;
+          sy = (vh - sh) / 2;
+        }
+        targetCtx.save();
+        if (arFacing === "user") {
+          targetCtx.translate(W, 0);
+          targetCtx.scale(-1, 1);
+        }
+        targetCtx.drawImage(vid, sx, sy, sw, sh, 0, 0, W, H);
+        targetCtx.restore();
       } else {
         const g = targetCtx.createLinearGradient(0, 0, W, H);
         g.addColorStop(0, "#1e293b"); g.addColorStop(1, "#312e81");
@@ -7677,8 +7788,9 @@
         ["收藏", String((state.ownedItems||[]).length)],
         ["到訪", String(meta.visits||1)]
       ];
+      const fitScale = (W / 800) * 0.88;
       targetCtx.save();
-      targetCtx.scale(0.46, 0.46);
+      targetCtx.scale(fitScale, fitScale);
       renderFaithfulGuildCard(targetCtx, -400, -205, 800, 410, th, cTitle, meta.playerName || "玩家", `${catInfo.name}・${catInfo.title}`, crop, st);
       targetCtx.restore();
     } else {
@@ -7712,9 +7824,42 @@
     if (tm) tm.style.background = arMode === "cat" ? "#fef08a" : "#fff";
   }
 
+  async function startArCamera() {
+    const hint = document.getElementById("arCamHint");
+    const badge = document.getElementById("arCamBadge");
+    const vid = document.getElementById("arVideo");
+    if (badge) badge.textContent = arFacing === "user" ? "前鏡頭" : "後鏡頭";
+    if (vid) vid.style.transform = arFacing === "user" ? "scaleX(-1)" : "none";
+    if (arStream) {
+      try { arStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+      arStream = null;
+    }
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        arStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: arFacing }, width: { ideal: 720 }, height: { ideal: 1280 } },
+          audio: false
+        });
+        if (vid) {
+          vid.srcObject = arStream;
+          vid.style.display = "block";
+          await vid.play().catch(()=>{});
+        }
+        if (hint) hint.textContent = `📷 ${arFacing === "user" ? "前鏡頭" : "後鏡頭"} 9:16 已開啟 · 拖曳移動・滑桿縮放`;
+      } catch (_) {
+        if (vid) vid.style.display = "none";
+        if (hint) hint.textContent = "未授權相機（星空背景模擬 9:16 AR）· 可拖曳縮放";
+      }
+    } else {
+      if (hint) hint.textContent = "此環境無相機（星空背景模擬 9:16 AR）· 可拖曳縮放";
+    }
+  }
+
   async function openArModeModal(mode = "cat") {
     arMode = mode;
-    arX = 240; arY = 180;
+    arX = AR_W / 2; arY = AR_H / 2;
+    const c = document.getElementById("arAlbumCount");
+    if (c) c.textContent = String(arAlbum.length);
     document.getElementById("sceneShareModal")?.classList.remove("open");
     const modal = document.getElementById("arModeModal");
     if (!modal) return;
@@ -7729,19 +7874,7 @@
     if (afmSel && !afmSel.options.length) {
       afmSel.innerHTML = PHOTO_FRAMES.map(f => `<option value="${f.id}">🖼️ 邊框：${f.label}</option>`).join("");
     }
-    const hint = document.getElementById("arCamHint");
-    const vid = document.getElementById("arVideo");
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      try {
-        arStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-        if (vid) { vid.srcObject = arStream; vid.style.display = "block"; await vid.play().catch(()=>{}); }
-        if (hint) hint.textContent = "📷 相機已開啟 · 拖曳移動・滑桿縮放";
-      } catch (_) {
-        if (hint) hint.textContent = "未授權相機（已用星空背景模擬 AR）· 可拖曳縮放";
-      }
-    } else {
-      if (hint) hint.textContent = "此環境無相機（已用星空背景模擬 AR）· 可拖曳縮放";
-    }
+    await startArCamera();
 
     const ov = document.getElementById("arOverlayCanvas");
     const octx = ov ? ov.getContext("2d") : null;
@@ -7765,24 +7898,70 @@
     const sv = document.getElementById("arScaleVal");
     if (sv) sv.textContent = `${e.target.value}%`;
   });
-  document.getElementById("btnArCapture")?.addEventListener("click", () => {
+  document.getElementById("btnArFlipCam")?.addEventListener("click", async () => {
+    sfx("click");
+    arFacing = arFacing === "environment" ? "user" : "environment";
+    await startArCamera();
+    showToast(arFacing === "user" ? "🤳 已切換到前置鏡頭" : "📷 已切換到後置鏡頭");
+  });
+  document.getElementById("btnArExpand")?.addEventListener("click", () => {
+    sfx("click");
+    arExpanded = !arExpanded;
+    const box = document.getElementById("arModalBox");
+    const wrap = document.getElementById("arStageWrap");
+    const btn = document.getElementById("btnArExpand");
+    if (box) {
+      box.style.maxWidth = arExpanded ? "98vw" : "560px";
+      box.style.width = arExpanded ? "98vw" : "96vw";
+      box.style.maxHeight = arExpanded ? "98vh" : "94vh";
+    }
+    if (wrap) {
+      wrap.style.height = arExpanded ? "68vh" : "56vh";
+      wrap.style.maxHeight = arExpanded ? "820px" : "620px";
+    }
+    if (btn) btn.textContent = arExpanded ? "🗗 縮小" : "⛶ 放大";
+  });
+  document.getElementById("btnArAlbum")?.addEventListener("click", () => {
+    sfx("click");
+    renderArAlbumModal();
+    document.getElementById("arAlbumModal")?.classList.add("open");
+  });
+  document.getElementById("btnCloseArAlbum")?.addEventListener("click", () => {
+    sfx("click");
+    document.getElementById("arAlbumModal")?.classList.remove("open");
+  });
+  document.getElementById("btnArAlbumBack")?.addEventListener("click", () => {
+    sfx("click");
+    document.getElementById("arAlbumModal")?.classList.remove("open");
+  });
+  document.getElementById("btnArCapture")?.addEventListener("click", async () => {
     sfx("coin");
     const snap = document.createElement("canvas");
-    snap.width = 480; snap.height = 360;
-    renderArFrame(snap.getContext("2d"), 480, 360, true);
-    const a = document.createElement("a");
-    a.download = `NekoPocket_AR_${arMode}_${Date.now()}.png`;
-    a.href = snap.toDataURL("image/png");
-    a.click();
-    showToast("📸 已拍攝並下載 AR 相片！");
+    snap.width = 540; snap.height = 960;
+    const prevX = arX, prevY = arY, prevScale = arScale;
+    arX = prevX * (540 / AR_W);
+    arY = prevY * (960 / AR_H);
+    arScale = prevScale * (540 / AR_W);
+    renderArFrame(snap.getContext("2d"), 540, 960, true);
+    arX = prevX; arY = prevY; arScale = prevScale;
+    const dataUrl = snap.toDataURL("image/png");
+    const fname = `NekoPocket_AR_9x16_${arMode}_${Date.now()}.png`;
+    const dt = new Date();
+    const label = `${arMode === "card" ? "成就卡" : "貓咪"} · ${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`;
+    arAlbum.push({ name: fname, label, dataUrl });
+    saveArAlbum();
+    const outcome = await shareOrDownloadDataUrl(dataUrl, fname);
+    if (outcome === "shared") showToast("📸 已存入 AR 相簿並開啟系統儲存／分享！");
+    else if (outcome === "downloaded") showToast("📸 已存入 AR 相簿並下載（手機可開相簿長按儲存）");
+    else showToast("📸 已自動存入 AR 相簿！");
   });
-  // Drag support on AR overlay
+  // Drag support on 9:16 AR overlay
   const arOv = document.getElementById("arOverlayCanvas");
   if (arOv) {
     const movePt = (clientX, clientY) => {
       const r = arOv.getBoundingClientRect();
-      arX = Math.max(40, Math.min(440, ((clientX - r.left) / r.width) * 480));
-      arY = Math.max(40, Math.min(320, ((clientY - r.top) / r.height) * 360));
+      arX = Math.max(40, Math.min(AR_W - 40, ((clientX - r.left) / r.width) * AR_W));
+      arY = Math.max(50, Math.min(AR_H - 50, ((clientY - r.top) / r.height) * AR_H));
     };
     arOv.addEventListener("pointerdown", (e) => { arDragging = true; movePt(e.clientX, e.clientY); });
     window.addEventListener("pointermove", (e) => { if (arDragging) movePt(e.clientX, e.clientY); });
@@ -8339,10 +8518,9 @@
     state = defaultState();
     saveJSON(SAVE_KEY, state);
     document.getElementById("settingsModal").classList.remove("open");
-    setSpeech("喵嗚～重新出世啦，請多多指教！");
-    triggerAction("happy", "room", 4);
-    showToast("已重置寵物進度（下次可重置：24小時後）");
-    sfx("meow");
+    renderUI();
+    showToast("已重置寵物進度，請揀選新幼貓！（下次可重置：24小時後）");
+    openKittenPicker((chosenId) => applyChosenKitten(chosenId, `🌱 重新開局：${getForm(chosenId).title}`));
   });
 
   // Local Smart Fallback AI (works without API Key!)
@@ -9167,7 +9345,7 @@
   if (btnReborn) btnReborn.addEventListener("click", rebornNewKitten);
 
   window.addEventListener("load", () => {
-    unlockForm(state.currentFormId);
+    if (!isBrandNewSave) unlockForm(state.currentFormId);
     if (!state.dead) {
       checkDayEvolution();
       if (getForm(state.currentFormId).stage === 3 && (state.ageMinutes || 0) >= TWO_DAYS_MIN) {
@@ -9177,6 +9355,9 @@
     ensureQuest();
     renderUI();
     if (state.dead) renderDeathModal();
+    else if (isBrandNewSave) {
+      openKittenPicker((chosenId) => applyChosenKitten(chosenId, `🌱 歡迎新幼貓：${getForm(chosenId).title}`));
+    }
     else if (offlineReport) showOfflineDiary(offlineReport);
     setSpeech(state.lastSpeech);
     lastFrameTime = performance.now();
