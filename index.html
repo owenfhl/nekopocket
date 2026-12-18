@@ -877,7 +877,111 @@
       font-weight: 700;
     }
 
-  </style>
+  
+  /* === V2 Battle, Skills & Stat Potions === */
+    .v2-badge { display:inline-block; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:800; color:#fff; margin-right:4px; vertical-align:middle; }
+  .v2-el-fire { background:#ef4444; } .v2-el-wood { background:#16a34a; } .v2-el-earth { background:#b45309; } .v2-el-water { background:#0284c7; } .v2-el-thunder { background:#7c3aed; }
+  .v2-arena { position:relative; height:296px; border:3px solid #2b1d28; border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 26%,#bae6fd 42%,#fef3c7 47%,#86efac 48%,#4ade80 74%,#16a34a 100%); box-shadow:inset 0 -8px 0 rgba(20,83,45,0.28), 0 4px 0 rgba(43,29,40,0.18); margin-bottom:6px; user-select:none; }
+  .v2-arena.shake { animation:v2ArenaShake .32s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes v2ArenaShake { 0%,100%{transform:translate(0,0);} 20%{transform:translate(-5px,2px);} 40%{transform:translate(5px,-3px);} 60%{transform:translate(-4px,-1px);} 80%{transform:translate(3px,2px);} }
+  .v2-sun { position:absolute; top:14px; left:50%; transform:translateX(-50%); width:46px; height:46px; border-radius:50%; background:radial-gradient(circle,#fffbeb 0%,#fde047 55%,rgba(253,224,71,0) 100%); pointer-events:none; z-index:0; animation:v2SunPulse 4.5s ease-in-out infinite; }
+  @keyframes v2SunPulse { 0%,100%{transform:translateX(-50%) scale(1);} 50%{transform:translateX(-50%) scale(1.12);} }
+  .v2-cloud { position:absolute; background:rgba(255,255,255,0.92); border-radius:999px; height:14px; pointer-events:none; z-index:1; animation:v2CloudDrift 16s linear infinite; box-shadow:0 2px 0 rgba(186,230,253,0.65); }
+  @keyframes v2CloudDrift { 0%{transform:translateX(0);} 50%{transform:translateX(16px);} 100%{transform:translateX(0);} }
+  .v2-mountain { position:absolute; top:96px; width:130px; height:50px; clip-path:polygon(50% 0%,100% 100%,0% 100%); background:linear-gradient(180deg,#64748b 0%,#94a3b8 65%,#cbd5e1 100%); opacity:0.35; pointer-events:none; z-index:1; }
+  .v2-hill { position:absolute; top:122px; width:150px; height:32px; border-radius:50% 50% 0 0; background:#15803d; opacity:0.42; pointer-events:none; z-index:1; }
+  .v2-grass { position:absolute; font-size:12px; opacity:0.75; pointer-events:none; z-index:1; }
+  .v2-spark { position:absolute; width:4px; height:4px; border-radius:50%; background:#fef08a; opacity:0; pointer-events:none; z-index:2; animation:v2SparkFloat 3.6s ease-in-out infinite; }
+  @keyframes v2SparkFloat { 0%{opacity:0;transform:translateY(0) scale(0.5);} 50%{opacity:0.9;transform:translateY(-14px) scale(1.2);} 100%{opacity:0;transform:translateY(-28px) scale(0.4);} }
+  .v2-move-pill { position:absolute; top:6px; left:50%; transform:translateX(-50%); background:rgba(43,29,40,0.92); color:#fef08a; font-size:10.5px; font-weight:900; padding:3px 11px; border-radius:999px; border:1.5px solid #fef08a; z-index:6; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s ease; box-shadow:0 2px 0 rgba(0,0,0,0.28); max-width:92%; overflow:hidden; text-overflow:ellipsis; }
+  .v2-move-pill.show { opacity:1; }
+  .v2-plat { position:absolute; border-radius:50%; background:radial-gradient(ellipse at center,#fefce8 0%,#d9f99d 52%,#22c55e 100%); border:2.5px solid rgba(20,83,45,0.72); box-shadow:0 6px 0 rgba(20,83,45,0.34); z-index:2; }
+  .v2-plat-foe { width:136px; height:36px; right:14px; top:98px; }
+  .v2-plat-me  { width:146px; height:38px; left:14px; bottom:24px; }
+  .v2-aura-ring { position:absolute; border-radius:50%; pointer-events:none; z-index:2; opacity:0.55; animation:v2AuraPulse 2.4s ease-in-out infinite; }
+  @keyframes v2AuraPulse { 0%,100%{transform:scale(0.95);opacity:0.45;} 50%{transform:scale(1.08);opacity:0.72;} }
+  .v2-hud { position:absolute; width:174px; background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%); border:2.5px solid #2b1d28; border-radius:10px; padding:5px 7px; box-shadow:3px 3px 0 rgba(43,29,40,0.85); z-index:4; }
+  .v2-hud-foe { left:8px; top:30px; }
+  .v2-hud-me  { right:8px; bottom:10px; }
+  .v2-hud-name { display:flex; align-items:center; justify-content:space-between; font-size:10.5px; font-weight:900; color:#2b1d28; gap:3px; }
+  .v2-hp-row { display:flex; align-items:center; gap:4px; margin-top:3px; }
+  .v2-hp-label { font-size:8.5px; font-weight:900; color:#b45309; background:#fef08a; border:1.5px solid #2b1d28; border-radius:4px; padding:0 3px; line-height:1.2; }
+  .v2-hp-wrap { flex:1; background:#374151; border:1.5px solid #2b1d28; border-radius:999px; height:10px; overflow:hidden; position:relative; }
+  .v2-hp-fill { height:100%; background:linear-gradient(90deg,#16a34a,#4ade80); transition:width .42s cubic-bezier(.22,.9,.32,1), background .25s ease; }
+  .v2-hp-fill.mid { background:linear-gradient(90deg,#d97706,#fbbf24); } .v2-hp-fill.low { background:linear-gradient(90deg,#b91c1c,#f87171); }
+  .v2-hp-num { font-size:9.5px; font-weight:900; color:#2b1d28; text-align:right; margin-top:2px; font-family:monospace; }
+  .v2-status-row { display:flex; flex-wrap:wrap; gap:2px; margin-top:2px; min-height:12px; }
+  .v2-st-chip { font-size:8px; font-weight:800; padding:0 4px; border-radius:4px; border:1px solid #2b1d28; color:#fff; background:#475569; line-height:1.35; }
+  .v2-st-burn { background:#ea580c; } .v2-st-poison { background:#9333ea; } .v2-st-stun { background:#ca8a04; }
+  .v2-st-buff { background:#0284c7; } .v2-st-debuff { background:#be123c; } .v2-st-shield { background:#0d9488; }
+  .v2-sprite-wrap { position:absolute; width:96px; height:96px; z-index:3; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; transition:opacity .35s ease, transform .35s ease; }
+  .v2-sprite-foe { right:34px; top:26px; }
+  .v2-sprite-me  { left:38px; bottom:34px; }
+  .v2-sprite-canvas, .v2-sprite-svg { width:92px; height:92px; image-rendering:pixelated; animation:v2Breathe 2.1s ease-in-out infinite; filter:drop-shadow(0 5px 0 rgba(43,29,40,0.28)); }
+  .v2-sprite-foe .v2-sprite-canvas, .v2-sprite-foe .v2-sprite-svg { transform:scaleX(-1); animation-name:v2BreatheFlip; }
+  @keyframes v2Breathe { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+  @keyframes v2BreatheFlip { 0%,100%{transform:scaleX(-1) translateY(0);} 50%{transform:scaleX(-1) translateY(-4px);} }
+  .v2-sprite-wrap.lunge-me  { animation:v2LungeMe .36s cubic-bezier(.25,1.2,.4,1); }
+  .v2-sprite-wrap.lunge-foe { animation:v2LungeFoe .36s cubic-bezier(.25,1.2,.4,1); }
+  @keyframes v2LungeMe  { 0%{transform:translate(0,0);} 45%{transform:translate(82px,-48px) scale(1.14);} 100%{transform:translate(0,0);} }
+  @keyframes v2LungeFoe { 0%{transform:translate(0,0);} 45%{transform:translate(-82px,48px) scale(1.14);} 100%{transform:translate(0,0);} }
+  .v2-sprite-wrap.hit { animation:v2HitFlash .38s linear; }
+  @keyframes v2HitFlash { 0%,100%{filter:none;transform:translateX(0);} 15%{filter:brightness(2.8) contrast(1.4);transform:translateX(-9px);} 35%{filter:brightness(0.8);transform:translateX(9px);} 55%{filter:brightness(2.6);transform:translateX(-6px);} 75%{transform:translateX(5px);} }
+  .v2-sprite-wrap.heal { animation:v2HealPulse .45s ease; }
+  @keyframes v2HealPulse { 0%,100%{filter:none;} 50%{filter:drop-shadow(0 0 14px #22c55e) brightness(1.28);} }
+  .v2-sprite-wrap.faint { opacity:0.18; transform:translateY(28px) scale(0.84); }
+  .v2-fx-flash { position:absolute; inset:0; pointer-events:none; opacity:0; z-index:5; }
+  .v2-fx-flash.boom { animation:v2BoomFlash .32s ease-out; }
+  @keyframes v2BoomFlash { 0%{opacity:0.55;} 100%{opacity:0;} }
+  .v2-fx-burst { position:absolute; width:108px; height:108px; border-radius:50%; pointer-events:none; opacity:0; z-index:5; transform:scale(0.3); }
+  .v2-fx-burst.pop { animation:v2BurstPop .38s ease-out forwards; }
+  @keyframes v2BurstPop { 0%{opacity:0.95;transform:scale(0.25);} 68%{opacity:0.78;transform:scale(1.22);} 100%{opacity:0;transform:scale(1.52);} }
+  .v2-fx-ring { position:absolute; width:84px; height:84px; border-radius:50%; border:4px solid #fff; pointer-events:none; opacity:0; z-index:5; transform:scale(0.25); }
+  .v2-fx-ring.pop { animation:v2RingPop .4s ease-out forwards; }
+  @keyframes v2RingPop { 0%{opacity:0.95;transform:scale(0.25);} 100%{opacity:0;transform:scale(1.65);} }
+  .v2-dmg-pop { position:absolute; font-weight:900; font-size:18px; color:#fff; text-shadow:-2px -2px 0 #2b1d28,2px -2px 0 #2b1d28,-2px 2px 0 #2b1d28,2px 2px 0 #2b1d28; pointer-events:none; z-index:7; animation:v2FloatUp .82s cubic-bezier(.18,.88,.32,1) forwards; white-space:nowrap; }
+  @keyframes v2FloatUp { 0%{opacity:0;transform:translateY(6px) scale(0.7);} 20%{opacity:1;transform:translateY(-8px) scale(1.2);} 100%{opacity:0;transform:translateY(-48px) scale(0.95);} }
+  .v2-dialog-box { background:#fffbeb; border:3px solid #2b1d28; border-radius:10px; padding:8px 10px; min-height:46px; font-size:12px; font-weight:800; color:#2b1d28; line-height:1.45; box-shadow:inset 0 -3px 0 rgba(180,83,9,0.16); margin-bottom:6px; display:flex; align-items:center; }
+  .v2-log { background:#fff; border:2px solid #2b1d28; border-radius:10px; padding:6px 8px; max-height:92px; overflow-y:auto; font-size:10.5px; line-height:1.45; color:#2b1d28; }
+  .v2-log-row { padding:2px 0; border-bottom:1px dashed #e5e7eb; }
+  .v2-log-row:last-child { border-bottom:none; }
+  .v2-skill-filters { display:flex; gap:4px; margin:4px 0 6px; flex-shrink:0; }
+  .v2-skill-filters .food-btn { flex:1; font-size:10.5px; padding:5px 4px; }
+  .v2-skill-filters .food-btn.active { background:#facc15; border-color:#b45309; }
+  .v2-skill-grid { display:flex; flex-direction:column; gap:5px; flex-shrink:0; }
+  .v2-skill-card { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; border:2px solid #2b1d28; border-radius:10px; padding:7px 8px; font-size:11px; flex-shrink:0; }
+  .v2-skill-card.equipped { background:#fef3c7; border-color:#d97706; }
+  .v2-stat-pills { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; font-size:10px; }
+  .v2-pill { background:#f3f4f6; border:1px solid #d1d5db; border-radius:6px; padding:1px 5px; font-weight:700; color:#1f2937; }
+  .v2-code-box { font-family:monospace; font-size:12px; font-weight:800; letter-spacing:.5px; background:#fefce8; border:2px dashed #ca8a04; border-radius:8px; padding:6px 8px; text-align:center; word-break:break-all; color:#422006; }
+  .v2-tab-row { display:flex; gap:5px; margin-bottom:8px; }
+  .v2-tab-row .food-btn { flex:1; padding:6px 4px; font-size:11.5px; }
+  .v2-tab-row .food-btn.active { background:#fde047; border-color:#a16207; }
+  /* === Mobile RPG Hall of Fame Cards === */
+  .v2-hall-toolbar { display:flex; gap:4px; margin-bottom:7px; flex-wrap:wrap; align-items:center; }
+  .v2-hall-toolbar select { flex:1; min-width:96px; padding:4px 6px; font-size:11px; font-weight:800; border:2px solid #2b1d28; border-radius:8px; background:#fffbeb; color:#2b1d28; }
+  .v2-hall-card { background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%); border:2.5px solid #2b1d28; border-radius:12px; padding:8px; margin-bottom:7px; box-shadow:0 3px 0 rgba(43,29,40,0.16); display:flex; flex-direction:column; gap:6px; }
+  .v2-hall-card.rank-1 { background:linear-gradient(180deg,#fefce8 0%,#fef3c7 100%); border-color:#b45309; }
+  .v2-hall-card.rank-2 { background:linear-gradient(180deg,#f8fafc 0%,#e2e8f0 100%); border-color:#475569; }
+  .v2-hall-card.rank-3 { background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 100%); border-color:#c2410c; }
+  .v2-hall-top { display:flex; align-items:center; gap:8px; }
+  .v2-hall-ava { position:relative; width:54px; height:54px; flex-shrink:0; border-radius:11px; border:2.5px solid #2b1d28; background:radial-gradient(circle at 50% 35%,#ffffff 0%,#f1f5f9 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .v2-hall-ava canvas { width:50px; height:50px; image-rendering:pixelated; }
+  .v2-hall-rank { position:absolute; top:-2px; left:-2px; background:#2b1d28; color:#fef08a; font-size:9px; font-weight:900; padding:1px 4px; border-radius:0 0 7px 0; line-height:1.1; }
+  .v2-hall-meta { flex:1; min-width:0; }
+  .v2-hall-title { font-size:12.5px; font-weight:900; color:#2b1d28; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .v2-hall-sub { font-size:10px; color:#64748b; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .v2-hall-badges { display:flex; flex-wrap:wrap; gap:3px; margin-top:3px; }
+  .v2-hall-pwr { text-align:right; flex-shrink:0; }
+  .v2-hall-pwr-num { font-size:14px; font-weight:900; color:#b45309; font-family:monospace; line-height:1.1; }
+  .v2-hall-pwr-lbl { font-size:8.5px; font-weight:800; color:#78350f; }
+  .v2-hall-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; }
+  .v2-hall-stat { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:900; color:#1e293b; line-height:1.2; }
+  .v2-hall-stat span { display:block; font-size:8px; font-weight:700; color:#64748b; }
+  .v2-hall-actions { display:flex; gap:5px; }
+  .v2-hall-actions .food-btn { padding:5px 8px; font-size:11px; border-radius:8px; }
+
+</style>
 </head>
 <body data-theme="pink">
 
@@ -977,7 +1081,7 @@
     <div class="action-grid" id="actionGrid">
       <button class="action-btn" id="btnFeed"><span class="ico">🐟</span><span>餵食(付費)</span></button>
       <button class="action-btn" id="btnSleep"><span class="ico">🌙</span><span>睡覺</span></button>
-      <button class="action-btn" id="btnClean"><span class="ico">🫧</span><span>清潔(🪙8)</span></button>
+      <button class="action-btn" id="btnClean"><span class="ico">🫧</span><span>清潔(🪙16)</span></button>
       <button class="action-btn" id="btnPlay" style="grid-column:span 2;"><span class="ico">🧶</span><span>玩耍(賺幣)</span></button>
       <button class="action-btn" id="btnMed"><span class="ico">💊</span><span>治療(🪙22)</span></button>
     </div>
@@ -1244,8 +1348,11 @@
       <button class="food-btn" type="button" data-hall-tab="ach" style="flex:1;padding:5px 2px;font-size:11px;">🎖️ 成就</button>
     </div>
     <div class="hint" id="hallSummary" style="margin-bottom:8px;"></div>
-    <div class="chat-log" id="hallList" style="max-height:250px;"></div>
-    <button class="primary-btn" data-close="hallModal">關閉</button>
+    <div class="chat-log" id="hallList" style="max-height:315px;padding:6px;"></div>
+    <div style="display:flex;gap:6px;">
+      <button class="primary-btn" id="btnOpenBattleModal" type="button" style="flex:1;background:#ef4444;border-color:#7f1d1d;">⚔️ 朋友對戰</button>
+      <button class="primary-btn" data-close="hallModal" style="flex:1;">關閉</button>
+    </div>
   </div>
 </div>
 
@@ -1256,11 +1363,12 @@
       <span>📘 神貓機 遊戲說明書</span>
       <button class="close-btn" data-close="manualModal">✕</button>
     </h3>
-    <div style="display:flex;gap:5px;margin-bottom:8px;">
-      <button class="food-btn" type="button" data-manual-tab="rules" style="flex:1;padding:5px 2px;font-size:11px;">📜 規則</button>
-      <button class="food-btn" type="button" data-manual-tab="games" style="flex:1;padding:5px 2px;font-size:11px;">🎮 遊戲</button>
-      <button class="food-btn" type="button" data-manual-tab="econ" style="flex:1;padding:5px 2px;font-size:11px;">💰 經濟</button>
-      <button class="food-btn" type="button" data-manual-tab="meta" style="flex:1;padding:5px 2px;font-size:11px;">🎖️ 備份</button>
+    <div style="display:flex;gap:4px;margin-bottom:8px;">
+      <button class="food-btn" type="button" data-manual-tab="rules" style="flex:1;padding:5px 2px;font-size:10.5px;">📜 養成</button>
+      <button class="food-btn" type="button" data-manual-tab="battle" style="flex:1;padding:5px 2px;font-size:10.5px;">⚔️ 對戰</button>
+      <button class="food-btn" type="button" data-manual-tab="games" style="flex:1;padding:5px 2px;font-size:10.5px;">🎮 遊戲</button>
+      <button class="food-btn" type="button" data-manual-tab="econ" style="flex:1;padding:5px 2px;font-size:10.5px;">💰 藥水</button>
+      <button class="food-btn" type="button" data-manual-tab="meta" style="flex:1;padding:5px 2px;font-size:10.5px;">🎖️ 備份</button>
     </div>
     <div class="hint" id="manualSummary" style="margin-bottom:8px;"></div>
     <div class="chat-log" id="manualBody" style="max-height:270px;font-size:12px;line-height:1.55;"></div>
@@ -1410,8 +1518,9 @@
       <button class="food-btn" type="button" id="btnCheckin" style="flex:1;padding:8px 6px;background:#fde68a;">📅 7日簽到</button>
     </div>
     <div style="display:flex;gap:5px;margin-bottom:8px;">
-      <button class="food-btn" type="button" data-shop-tab="room" style="flex:1;">🏠 房間佈置</button>
-      <button class="food-btn" type="button" data-shop-tab="potion" style="flex:1;">🧪 神速藥劑</button>
+      <button class="food-btn" type="button" data-shop-tab="room" style="flex:1;">🏠 房間</button>
+      <button class="food-btn" type="button" data-shop-tab="potion" style="flex:1;">🧪 藥劑</button>
+      <button class="food-btn" type="button" data-shop-tab="skill" style="flex:1;">⚔️ 技能</button>
     </div>
     <div id="shopRoomSubTabs" style="display:none;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
       <button class="food-btn" type="button" data-room-sub="wall" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">牆紙</button>
@@ -1420,8 +1529,83 @@
       <button class="food-btn" type="button" data-room-sub="wallDecor" style="flex:1;min-width:58px;font-size:11px;padding:5px 4px;">牆上</button>
       <button class="food-btn" type="button" data-room-sub="decor" style="flex:1;min-width:58px;font-size:11px;padding:5px 4px;">擺設</button>
     </div>
-<div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;" id="shopItemsList"></div>
+<div style="display:flex;flex-direction:column;gap:6px;max-height:310px;overflow-y:auto;padding-right:2px;" id="shopItemsList"></div>
     <button class="primary-btn" data-close="shopModal" style="margin-top:10px;">完成</button>
+  </div>
+</div>
+
+
+<!-- V2 No-Server Friend Battle Modal -->
+<div class="modal-backdrop" id="battleModal" style="z-index:130;">
+  <div class="modal" style="max-width:440px;">
+    <h3>
+      <span>⚔️ 貓神對戰（朋友短碼）</span>
+      <button class="close-btn" data-close="battleModal">✕</button>
+    </h3>
+    <div class="v2-tab-row">
+      <button class="food-btn active" type="button" data-battle-tab="setup">🎯 出戰與短碼</button>
+      <button class="food-btn" type="button" data-battle-tab="arena">🥊 對戰現場</button>
+    </div>
+    <div id="battleSetupPane">
+      <div class="hint" style="margin-bottom:6px;">由「貓神榜」或目前愛貓揀 1 隻出戰！複製短碼貼畀朋友即可離線對打，雙方用同組短碼會出<b>完全一樣</b>嘅戰況。</div>
+      <label style="font-size:11px;font-weight:800;">選擇我方出戰貓咪：</label>
+      <select id="battleSelectCat" style="width:100%;padding:6px;border:2px solid #2b1d28;border-radius:8px;margin:4px 0 6px;font-size:12px;font-weight:700;"></select>
+      <div id="battleMyPreview" class="info-card" style="margin-bottom:8px;font-size:11px;"></div>
+      <div style="font-size:11px;font-weight:800;margin-bottom:3px;">我方對戰短碼：</div>
+      <div class="v2-code-box" id="battleMyCode">NP2-...</div>
+      <div style="display:flex;gap:6px;margin:6px 0 10px;">
+        <button class="food-btn" type="button" id="btnCopyBattleCode" style="flex:1;background:#fef08a;">📋 複製短碼</button>
+        <button class="food-btn" type="button" id="btnGenRandomFoe" style="flex:1;background:#dbeafe;">🎲 隨機強敵</button>
+      </div>
+      <div style="font-size:11px;font-weight:800;margin-bottom:3px;">貼上朋友對戰短碼：</div>
+      <input id="battleFriendCode" type="text" placeholder="貼上 NP2- 開頭嘅短碼" style="width:100%;padding:7px;border:2px solid #2b1d28;border-radius:8px;font-size:12px;font-family:monospace;box-sizing:border-box;margin-bottom:6px;" />
+      <div id="battleDecodeStatus" style="font-size:11px;min-height:16px;color:#475569;margin-bottom:6px;"></div>
+      <button class="primary-btn" type="button" id="btnStartBattle" style="width:100%;background:#ef4444;border-color:#7f1d1d;">⚔️ 開始實質對戰（打到分勝負）</button>
+    </div>
+    <div id="battleArenaPane" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <span id="battleTurnBadge" style="font-weight:900;font-size:11.5px;color:#2b1d28;">準備就緒</span>
+        <button class="food-btn" type="button" id="btnBattleSpeed" style="font-size:10.5px;padding:3px 8px;">⚡ 速度：1x</button>
+      </div>
+      <div class="v2-arena" id="v2ArenaStage">
+        <div class="v2-sun"></div>
+        <div class="v2-cloud" style="width:56px;top:16px;left:20px;"></div>
+        <div class="v2-cloud" style="width:40px;top:28px;right:118px;animation-duration:21s;"></div>
+        <div class="v2-mountain" style="left:10px;"></div>
+        <div class="v2-mountain" style="right:56px;width:155px;height:60px;top:86px;opacity:0.28;"></div>
+        <div class="v2-hill" style="left:-24px;"></div>
+        <div class="v2-hill" style="right:-14px;width:170px;"></div>
+        <div class="v2-grass" style="left:14px;top:156px;">🌿</div>
+        <div class="v2-grass" style="left:128px;top:168px;">🌸</div>
+        <div class="v2-grass" style="right:24px;top:160px;">🌱</div>
+        <div class="v2-grass" style="left:48%;bottom:66px;">🌼</div>
+        <div class="v2-spark" style="left:28%;bottom:74px;animation-delay:0s;"></div>
+        <div class="v2-spark" style="left:64%;top:96px;animation-delay:1.1s;"></div>
+        <div class="v2-spark" style="left:45%;top:138px;animation-delay:2.2s;"></div>
+        <div class="v2-move-pill" id="v2MovePill"></div>
+        <canvas id="v2VfxCanvas" width="360" height="296" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;"></canvas>
+        <div class="v2-fx-flash" id="v2FxFlash"></div>
+        <div class="v2-plat v2-plat-foe"></div>
+        <div class="v2-aura-ring" id="v2AuraB" style="width:118px;height:30px;right:23px;top:101px;"></div>
+        <div class="v2-plat v2-plat-me"></div>
+        <div class="v2-aura-ring" id="v2AuraA" style="width:126px;height:32px;left:24px;bottom:27px;"></div>
+        <div class="v2-hud v2-hud-foe" id="v2HudB"></div>
+        <div class="v2-sprite-wrap v2-sprite-foe" id="v2SpriteB"></div>
+        <div class="v2-fx-burst" id="v2BurstB" style="right:30px;top:18px;"></div>
+        <div class="v2-fx-ring" id="v2RingB" style="right:42px;top:30px;"></div>
+        <div class="v2-sprite-wrap v2-sprite-me" id="v2SpriteA"></div>
+        <div class="v2-fx-burst" id="v2BurstA" style="left:36px;bottom:34px;"></div>
+        <div class="v2-fx-ring" id="v2RingA" style="left:48px;bottom:46px;"></div>
+        <div class="v2-hud v2-hud-me" id="v2HudA"></div>
+      </div>
+      <div class="v2-dialog-box" id="battleDialog">準備開戰⋯⋯</div>
+      <div class="v2-log" id="battleLog"></div>
+      <div id="battleResultBanner" style="display:none;margin-top:6px;padding:7px;border-radius:10px;border:2.5px solid #2b1d28;text-align:center;font-weight:900;font-size:12.5px;"></div>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button class="food-btn" type="button" id="btnBattleReplay" style="flex:1;">🔄 重播</button>
+        <button class="food-btn" type="button" id="btnBattleSkip" style="flex:1;background:#fef08a;">⏩ 直接睇結果</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1899,6 +2083,16 @@
     if (isWrapped && parsed.extras && typeof parsed.extras === "object") {
       nextExtras = Object.assign({}, parsed.extras);
     }
+    // V2 forward/backward safety: preserve statPotions, ownedSkills, equippedSkills (including unknown future IDs!)
+    if (incomingState.statPotions && typeof incomingState.statPotions === "object") {
+      nextState.statPotions = Object.assign({ hp: 0, atk: 0, def: 0, spd: 0, crit: 0, lck: 0 }, incomingState.statPotions);
+    }
+    if (Array.isArray(incomingState.ownedSkills)) {
+      nextState.ownedSkills = Array.from(new Set(incomingState.ownedSkills.filter((id) => typeof id === "string" && id)));
+    }
+    if (Array.isArray(incomingState.equippedSkills)) {
+      nextState.equippedSkills = Array.from(new Set(incomingState.equippedSkills.filter((id) => typeof id === "string" && id))).slice(0, 4);
+    }
     return { nextState, nextHall, nextMeta, nextExtras };
   }
 
@@ -2058,7 +2252,43 @@
 
     e_captain:    { stage: 3, parent: "a_pirate",   title: "寶藏船長貓神", fur: "#fef3c7", patch: "#7c2d12", acc: "crown",   favScene: "park",    personality: "帶領喵喵艦隊尋找金魚乾寶藏" },
     e_explorer:   { stage: 3, parent: "a_pirate",   title: "珊瑚探險貓",   fur: "#e0f2fe", patch: "#0369a1", acc: "glasses", favScene: "bath",    personality: "背住地圖游遍五大洋嘅貓冒險家" },
-    e_ghostship:  { stage: 3, parent: "a_pirate",   title: "幽靈艦長貓",   fur: "#e2e8f0", patch: "#4338ca", acc: "horn",    favScene: "storm",   personality: "喺迷霧入面出現嘅傳奇幽靈貓" }
+    e_ghostship:  { stage: 3, parent: "a_pirate",   title: "幽靈艦長貓",   fur: "#e2e8f0", patch: "#4338ca", acc: "horn",    favScene: "storm",   personality: "喺迷霧入面出現嘅傳奇幽靈貓" },
+    er_aurora: { stage: 3, parent: "a_angel", title: "極光聖歌貓", fur: "#e0f2fe", patch: "#38bdf8", acc: "wings", favScene: "sky", rare: true, personality: "冰藍羽翼帶著虹彩光環嘅空靈貓神" },
+    er_foxspring: { stage: 3, parent: "a_angel", title: "藥泉狐面貓", fur: "#f8fafc", patch: "#86efac", acc: "leaf", favScene: "forest", rare: true, personality: "白毛戴半面狐具嘅神秘療毒仙貓" },
+    er_eclipse: { stage: 3, parent: "a_angel", title: "月蝕審判貓", fur: "#1e293b", patch: "#facc15", acc: "halo", favScene: "night", rare: true, personality: "漆黑金邊雙翼守護新月嘅冷峻貓神" },
+    er_teppan: { stage: 3, parent: "a_chef", title: "火焰鐵板宗師", fur: "#ffedd5", patch: "#ea580c", acc: "chef", favScene: "kitchen", rare: true, personality: "雙鑊鏟烈焰滾燙嘅硬派鐵板宗師" },
+    er_macaron: { stage: 3, parent: "a_chef", title: "法式馬卡龍伯爵", fur: "#fce7f3", patch: "#60a5fa", acc: "crown", favScene: "cafe", rare: true, personality: "粉藍彩斑高頂帽嘅優雅疾風甜點伯爵" },
+    er_yatai: { stage: 3, parent: "a_chef", title: "霓虹屋台貓大將", fur: "#e0e7ff", patch: "#a855f7", acc: "bandana", favScene: "night", rare: true, personality: "凌晨點亮霓虹燈嘅高運屋台大將" },
+    er_abacus: { stage: 3, parent: "a_scholar", title: "量子算盤大儒", fur: "#f1f5f9", patch: "#6366f1", acc: "glasses", favScene: "study", rare: true, personality: "銀框鏡配懸浮金算盤嘅極限破防學者" },
+    er_astrolabe: { stage: 3, parent: "a_scholar", title: "星圖航海司祭", fur: "#dbeafe", patch: "#1d4ed8", acc: "wizard", favScene: "night", rare: true, personality: "深靛斗篷懷抱星象儀嘅溫厚司祭" },
+    er_porcelain: { stage: 3, parent: "a_scholar", title: "青花詩仙貓", fur: "#f0f9ff", patch: "#0ea5e9", acc: "leaf", favScene: "garden", rare: true, personality: "青白瓷毛色慢條斯理耗血嘅雅詩仙貓" },
+    er_sushi: { stage: 3, parent: "a_foodie", title: "黃金壽司將軍", fur: "#fef3c7", patch: "#f97316", acc: "bandana", favScene: "kitchen", rare: true, personality: "金箔腹兜配三文魚頭帶嘅猛攻將軍" },
+    er_truffle: { stage: 3, parent: "a_foodie", title: "松露評審侯爵", fur: "#fef9c3", patch: "#854d0e", acc: "monocle", favScene: "cafe", rare: true, personality: "棕金燕尾掛金叉徽章嘅挑剔美食侯爵" },
+    er_hellpot: { stage: 3, parent: "a_foodie", title: "爆椒鬼火廚魔", fur: "#fee2e2", patch: "#991b1b", acc: "horn", favScene: "storm", rare: true, personality: "沸騰辣鍋淬鍊出嘅吸血持久廚魔" },
+    er_metal: { stage: 3, parent: "a_dj", title: "重金屬雷神貓", fur: "#334155", patch: "#7c3aed", acc: "shades", favScene: "stage", rare: true, personality: "紫黑龐克毛揹閃電結他嘅鐵壁雷神" },
+    er_cyber: { stage: 3, parent: "a_dj", title: "賽博電音貓", fur: "#ecfeff", patch: "#ec4899", acc: "visor", favScene: "night", rare: true, personality: "螢光青粉戴VR護目鏡嘅高速爆發貓" },
+    er_vinyl: { stage: 3, parent: "a_dj", title: "黑膠爵士老紳士", fur: "#fef3c7", patch: "#78350f", acc: "tophat", favScene: "cafe", rare: true, personality: "戴紳士帽轉黑膠愈打愈穩嘅老紳士" },
+    er_sakura: { stage: 3, parent: "a_ninja", title: "櫻吹雪影忍", fur: "#fff1f2", patch: "#fb7185", acc: "scarf", favScene: "garden", rare: true, personality: "白粉忍裝纏落櫻圍巾嘅溫柔守衛忍貓" },
+    er_moss: { stage: 3, parent: "a_ninja", title: "苔影藥師貓", fur: "#ecfdf5", patch: "#15803d", acc: "leaf", favScene: "forest", rare: true, personality: "翠綠披風背竹筒藥囊嘅高速毒術貓" },
+    er_bloodmoon: { stage: 3, parent: "a_ninja", title: "血月鬼斬貓", fur: "#fef2f2", patch: "#dc2626", acc: "hat", favScene: "night", rare: true, personality: "緋紅斗笠喺血月下伺機逆轉嘅浪人貓" },
+    er_sungod: { stage: 3, parent: "a_prince", title: "太陽神冕貓帝", fur: "#fef9c3", patch: "#f59e0b", acc: "crown", favScene: "sky", rare: true, personality: "純金獅鬃戴烈陽王冠嘅炙熱狂戰貓帝" },
+    er_rose: { stage: 3, parent: "a_prince", title: "玫瑰決鬥伯爵", fur: "#ffe4e6", patch: "#be123c", acc: "cape", favScene: "garden", rare: true, personality: "酒紅披風執細劍玫瑰嘅高雅閃避王" },
+    er_bard: { stage: 3, parent: "a_prince", title: "風琴吟遊騎士", fur: "#e0f2fe", patch: "#0284c7", acc: "hat", favScene: "sky", rare: true, personality: "藍白旅行帽彈奏羽琴守護眾貓嘅騎士" },
+    er_voidmage: { stage: 3, parent: "a_mage", title: "虛空星界賢皇", fur: "#ede9fe", patch: "#4f46e5", acc: "wizard", favScene: "night", rare: true, personality: "星空漸層長袍展開厚盾嘅不屈大法皇" },
+    er_tarot: { stage: 3, parent: "a_mage", title: "日冕塔羅貓", fur: "#fff7ed", patch: "#ea580c", acc: "bandana", favScene: "sky", rare: true, personality: "金紅頭巾操縱三張浮空塔羅嘅狂砲貓" },
+    er_emerald: { stage: 3, parent: "a_mage", title: "翡翠爆藥狂匠", fur: "#ecfdf5", patch: "#10b981", acc: "goggles", favScene: "study", rare: true, personality: "螢光試管配護目鏡嘅穩健毒藥狂匠" },
+    er_crimson: { stage: 3, parent: "a_tsundere", title: "紅蓮面具怪盜", fur: "#fef2f2", patch: "#b91c1c", acc: "mask", favScene: "night", rare: true, personality: "黑紅披風金羽面具嘅魅影吸血怪盜" },
+    er_azuredrag: { stage: 3, parent: "a_tsundere", title: "蒼雷龍爪貓", fur: "#e0f2fe", patch: "#2563eb", acc: "horn", favScene: "storm", rare: true, personality: "電藍鬃毛生龍角嘅極速閃避雷龍貓" },
+    er_frostsea: { stage: 3, parent: "a_tsundere", title: "霜海冰冕貓", fur: "#f0f9ff", patch: "#0369a1", acc: "crown", favScene: "snow", rare: true, personality: "冰晶毛尖結霜成盾嘅絕對防禦女王" },
+    er_jade: { stage: 3, parent: "a_lucky", title: "翡翠玉璽財神", fur: "#dcfce7", patch: "#047857", acc: "crown", favScene: "shop", rare: true, personality: "翠玉頸圈託浮空元寶嘅剛猛招財神貓" },
+    er_golddaruma: { stage: 3, parent: "a_lucky", title: "黃金不倒金剛", fur: "#fef08a", patch: "#b45309", acc: "bandana", favScene: "dojo", rare: true, personality: "亮金圓身意外敏捷嘅飛俠不倒金剛" },
+    er_meteor: { stage: 3, parent: "a_lucky", title: "流星夜運貓", fur: "#1e1b4b", patch: "#fde047", acc: "bell", favScene: "night", rare: true, personality: "星斑黑毛掛許願尾鈴嘅厚血福星貓" },
+    er_oolong: { stage: 3, parent: "a_tea", title: "緋葉烏龍茶聖", fur: "#ffedd5", patch: "#c2410c", acc: "leaf", favScene: "garden", rare: true, personality: "紅葉羽織執紅泥茶壺嘅烈火焙茶聖手" },
+    er_mistzen: { stage: 3, parent: "a_tea", title: "白霧石庭貓仙", fur: "#f5f5f4", patch: "#78716c", acc: "leaf", favScene: "garden", rare: true, personality: "灰白靜毛浮空石環嘅飄逸敏捷石庭仙" },
+    er_mirage: { stage: 3, parent: "a_tea", title: "千面茶藝妖貓", fur: "#f3e8ff", patch: "#0284c7", acc: "fan", favScene: "night", rare: true, personality: "藍紫斑紋執摺扇茶盞嘅耐戰吸血妖貓" },
+    er_admiral: { stage: 3, parent: "a_pirate", title: "黃金渦流提督", fur: "#e0f2fe", patch: "#eab308", acc: "pirate", favScene: "beach", rare: true, personality: "深海金肩章指揮渦流航隊嘅福運提督" },
+    er_pearl: { stage: 3, parent: "a_pirate", title: "深淵珠光潛行貓", fur: "#fefce8", patch: "#0f766e", acc: "goggles", favScene: "beach", rare: true, personality: "珠母貝殼背甲配提燈嘅全遊戲最厚龜坦" },
+    er_auroraship: { stage: 3, parent: "a_pirate", title: "極光冥潮船王", fur: "#ecfeff", patch: "#06b6d4", acc: "horn", favScene: "storm", rare: true, personality: "青白幽光閃電船錨嘅極速雷刃船王" }
   };
 
   const CARD_THEMES = [
@@ -2339,6 +2569,55 @@
         return avg >= 82 ? ch[0] : (neg ? ch[2] : ch[1]);
     }
   }
+
+  const V2_ELDER_RARE_MAP = {
+    e_seraph: "er_aurora",
+    e_healing: "er_foxspring",
+    e_fallen: "er_eclipse",
+    e_masterchef: "er_teppan",
+    e_baker: "er_macaron",
+    e_midnight: "er_yatai",
+    e_prof: "er_abacus",
+    e_astronomer: "er_astrolabe",
+    e_hermit_ink: "er_porcelain",
+    e_sumo: "er_sushi",
+    e_gourmet: "er_truffle",
+    e_spicy: "er_hellpot",
+    e_rockstar: "er_metal",
+    e_disco: "er_cyber",
+    e_retro: "er_vinyl",
+    e_shogun: "er_sakura",
+    e_hermit: "er_moss",
+    e_ronin: "er_bloodmoon",
+    e_emperor: "er_sungod",
+    e_duke: "er_rose",
+    e_exile: "er_bard",
+    e_archmage: "er_voidmage",
+    e_oracle: "er_tarot",
+    e_alchemist: "er_emerald",
+    e_phantom: "er_crimson",
+    e_rebel: "er_azuredrag",
+    e_abyss: "er_frostsea",
+    e_maneki: "er_jade",
+    e_daruma: "er_golddaruma",
+    e_kurofuku: "er_meteor",
+    e_tea_master: "er_oolong",
+    e_zen: "er_mistzen",
+    e_tanuki: "er_mirage",
+    e_captain: "er_admiral",
+    e_explorer: "er_pearl",
+    e_ghostship: "er_auroraship"
+  };
+  const _origPickNextElderBase = pickNextElder;
+  pickNextElder = function (adultId) {
+    const baseElder = _origPickNextElderBase(adultId);
+    const rareElder = V2_ELDER_RARE_MAP[baseElder];
+    if (rareElder && Math.random() < 0.30) {
+      if (typeof showToast === "function") setTimeout(() => showToast("✨ 稀有異變！進化成「" + EVO_TREE[rareElder].title + "」！"), 260);
+      return rareElder;
+    }
+    return baseElder;
+  };
 
   function evaluateLocalEvolution() {
     return state.currentFormId || "k_fluffy";
@@ -3087,6 +3366,7 @@
     if (f.stage === 2) { state.currentFormId = pickNextElder(state.currentFormId); unlockForm(state.currentFormId); f = getForm(state.currentFormId); }
 
     const cd = CARE_DIFFS.find((c) => c.id === state.careDiffId) || CARE_DIFFS[0];
+    const v2Snap = (typeof buildV2CatSnapshot === "function") ? buildV2CatSnapshot(state) : null;
     const entry = {
       name: state.name,
       title: f.title,
@@ -3095,7 +3375,8 @@
       equippedHat: state.equippedHat || "",
       days: 2,
       ascendedAt: Date.now(),
-      personality: f.personality || "傳說中的貓神"
+      personality: f.personality || "傳說中的貓神",
+      v2: v2Snap
     };
     hallOfFame.unshift(entry);
     if (hallOfFame.length > 60) hallOfFame.pop();
@@ -3265,7 +3546,7 @@
   // Mini-Game: Catch Falling Fish / Yarn
   let miniGame = null;
   function startMiniGame(diffKey) {
-    if (!requireEnergy(10, "接魚乾")) return;
+    if (!requireEnergy(5, "接魚乾")) return;
     const dk = DIFF_CFG[diffKey] ? diffKey : (state.difficulty || "normal");
     state.difficulty = dk;
     const d = DIFF_CFG[dk];
@@ -3305,7 +3586,7 @@
     actionGrid.style.display = "grid";
     const gainHappy = Math.min(30, 5 + Math.max(0, sc) * 2);
     state.happy = clamp(state.happy + gainHappy);
-    state.energy = clamp(state.energy - 10);
+    state.energy = clamp(state.energy - 5);
     state.hunger = clamp(state.hunger - 6);
     const rawCoins = Math.floor(Math.max(0, sc) * d.coinRate);
     const coinGain = Math.min(d.coinCap, rawCoins);
@@ -4789,7 +5070,7 @@
       const coinGain = Math.min(14, Math.floor(sc * 0.95));
       state.coins = (state.coins || 0) + coinGain;
       state.happy = clamp(state.happy + Math.min(25, 6 + sc * 2));
-      state.energy = clamp(state.energy - 8);
+      state.energy = clamp(state.energy - 5);
       state.xp += 6 + sc;
       state.habits.plays = (state.habits.plays || 0) + 1;
       advanceQuest("play");
@@ -5215,43 +5496,43 @@
     const id = state.currentFormId || "k_fluffy";
     if (f.stage === 1) {
       return [
-        { name: "🍼 溫熱貓奶", cost: 7,  hunger: 18, happy: 6, energy: 8 },
-        { name: "🍚 軟綿魚糊", cost: 10, hunger: 26, happy: 8, energy: 4 },
-        { name: "🍪 迷你魚餅", cost: 12, hunger: 20, happy: 14, energy: 6 }
+        { name: "🍼 溫熱貓奶", cost: 10, hunger: 18, happy: 6, energy: 8 },
+        { name: "🍚 軟綿魚糊", cost: 14, hunger: 26, happy: 8, energy: 4 },
+        { name: "🍪 迷你魚餅", cost: 17, hunger: 20, happy: 14, energy: 6 }
       ];
     }
     if (f.stage === 2) {
       if (["a_angel","a_chef","a_scholar"].includes(id)) {
         return [
-          { name: "🍮 焦糖布丁", cost: 12, hunger: 22, happy: 15, energy: 6 },
-          { name: "🧁 草莓鬆餅", cost: 16, hunger: 28, happy: 14, energy: 8 },
-          { name: "🍣 甜蝦壽司", cost: 22, hunger: 36, happy: 16, energy: 6 }
+          { name: "🍮 焦糖布丁", cost: 16, hunger: 22, happy: 15, energy: 6 },
+          { name: "🧁 草莓鬆餅", cost: 21, hunger: 28, happy: 14, energy: 8 },
+          { name: "🍣 甜蝦壽司", cost: 29, hunger: 36, happy: 16, energy: 6 }
         ];
       }
       if (["a_lucky","a_tea","a_pirate"].includes(id)) {
         return [
-          { name: "🍡 抹茶大福", cost: 12, hunger: 22, happy: 16, energy: 6 },
-          { name: "🐙 章魚燒丸", cost: 18, hunger: 32, happy: 14, energy: 8 },
-          { name: "🐟 招財鯛燒", cost: 24, hunger: 38, happy: 20, energy: 8 }
+          { name: "🍡 抹茶大福", cost: 16, hunger: 22, happy: 16, energy: 6 },
+          { name: "🐙 章魚燒丸", cost: 23, hunger: 32, happy: 14, energy: 8 },
+          { name: "🐟 招財鯛燒", cost: 32, hunger: 38, happy: 20, energy: 8 }
         ];
       }
       if (["a_foodie","a_dj","a_ninja"].includes(id)) {
         return [
-          { name: "🐟 炭烤秋刀", cost: 12, hunger: 26, happy: 8, energy: 8 },
-          { name: "🍗 嫩雞肉罐", cost: 18, hunger: 34, happy: 12, energy: 6 },
-          { name: "🥩 特選牛柳", cost: 26, hunger: 44, happy: 16, energy: 10 }
+          { name: "🐟 炭烤秋刀", cost: 16, hunger: 26, happy: 8, energy: 8 },
+          { name: "🍗 嫩雞肉罐", cost: 23, hunger: 34, happy: 12, energy: 6 },
+          { name: "🥩 特選牛柳", cost: 34, hunger: 44, happy: 16, energy: 10 }
         ];
       }
       return [
-        { name: "🍙 鰹魚飯糰", cost: 12, hunger: 24, happy: 10, energy: 8 },
-        { name: "🍱 和風便當", cost: 18, hunger: 34, happy: 12, energy: 8 },
-        { name: "🍣 炙燒三文", cost: 25, hunger: 40, happy: 18, energy: 8 }
+        { name: "🍙 鰹魚飯糰", cost: 16, hunger: 24, happy: 10, energy: 8 },
+        { name: "🍱 和風便當", cost: 23, hunger: 34, happy: 12, energy: 8 },
+        { name: "🍣 炙燒三文", cost: 33, hunger: 40, happy: 18, energy: 8 }
       ];
     }
     return [
-      { name: "🍵 養生魚湯", cost: 14, hunger: 24, happy: 12, energy: 14 },
-      { name: "🍲 海鮮暖粥", cost: 20, hunger: 36, happy: 14, energy: 12 },
-      { name: "💎 御膳鮑魚", cost: 30, hunger: 48, happy: 24, energy: 14 }
+      { name: "🍵 養生魚湯", cost: 18, hunger: 24, happy: 12, energy: 14 },
+      { name: "🍲 海鮮暖粥", cost: 26, hunger: 36, happy: 14, energy: 12 },
+      { name: "💎 御膳鮑魚", cost: 38, hunger: 48, happy: 24, energy: 14 }
     ];
   }
 
@@ -5440,7 +5721,7 @@
   });
 
   function launchExclusiveGame(spec) {
-    if (!requireEnergy(7, spec.name)) return;
+    if (!requireEnergy(4, spec.name)) return;
     const q = getExclQuota();
     if (q.rem <= 0) {
       sfx("miss");
@@ -5988,7 +6269,7 @@
     return true;
   }
 
-  function finishArcadeCoins(coins, summaryText, bonusXp = 0, isChallenge = false, energyCost = 7) {
+  function finishArcadeCoins(coins, summaryText, bonusXp = 0, isChallenge = false, energyCost = 4) {
     const safeCoins = Math.max(0, Math.min(24, Math.floor(coins)));
     state.coins = (state.coins || 0) + safeCoins;
     state.happy = clamp(state.happy + Math.min(20, 4 + safeCoins * 2));
@@ -6076,7 +6357,7 @@
   function launchMiniGameById(gameId, customName = null, bonusXp = 0) {
     const g = MINI_GAMES.find((x) => x.id === gameId) || MINI_GAMES[0];
     const title = customName || g.name;
-    const gameEnergyCost = g.id === "claw_react" ? 0 : (g.id === "catch_fish" ? 10 : (g.id === "butterfly" ? 8 : 7));
+    const gameEnergyCost = g.id === "claw_react" ? 0 : (g.id === "catch_fish" ? 5 : (g.id === "butterfly" ? 5 : 4));
     if (!requireEnergy(gameEnergyCost, title)) return;
     document.getElementById("gamesModal").classList.remove("open");
     if (state.sleeping) state.sleeping = false;
@@ -7331,7 +7612,7 @@
     });
   });
   document.getElementById("btnButterflyGame").addEventListener("click", () => {
-    if (!requireEnergy(8, "拍蝴蝶")) return;
+    if (!requireEnergy(5, "拍蝴蝶")) return;
     diffPanel.classList.remove("show");
     if (state.sleeping) state.sleeping = false;
     const targets = [];
@@ -7376,7 +7657,7 @@
     foodPanel.classList.remove("show");
     diffPanel.classList.remove("show");
     if (state.dead) return;
-    const cost = 8;
+    const cost = 16;
     if ((state.coins || 0) < cost) {
       const remC = FREE_CARE_COOLDOWN_MS - (Date.now() - (state.lastFreeCleanAt || 0));
       if (remC <= 0) {
@@ -8694,12 +8975,17 @@
   const SHOP_SUB_LABELS = { wall: "牆紙", floor: "地板", rug: "地毯", wallDecor: "牆上", decor: "擺設" };
   let shopTab = "room";
   function renderShopModal() {
-    if (shopTab !== "potion") shopTab = "room";
+    if (shopTab !== "potion" && shopTab !== "skill") shopTab = "room";
     document.querySelectorAll("[data-shop-tab]").forEach((tb) => {
       const active = tb.dataset.shopTab === shopTab;
       tb.style.background = active ? "#facc15" : "";
       tb.style.borderColor = active ? "#b45309" : "";
     });
+    if (shopTab === "skill") {
+      const stEl = document.getElementById("shopRoomSubTabs");
+      if (stEl) stEl.style.display = "none";
+      return;
+    }
     const roomItems = SHOP_ITEMS.filter((x) => x.type === "room");
     const ownedRoom = (state.ownedItems || []).filter((id) => roomItems.some((x) => x.id === id));
     document.getElementById("shopCoinsText").textContent = `🪙 ${state.coins || 0}（已擁有佈置 ${ownedRoom.length}/${roomItems.length}）`;
@@ -9035,7 +9321,7 @@
       });
     } else if (tab === "dex") {
       const unlocked = meta.unlockedForms || [];
-      sum.textContent = `形態圖鑑收集：${unlocked.length} / ${Object.keys(EVO_TREE).length}（幼4 · 成12 · 老36）`;
+      sum.textContent = `形態圖鑑收集：${unlocked.length} / ${Object.keys(EVO_TREE).length}（幼4 · 成12 · 老72）`;
       const allIds = Object.keys(EVO_TREE);
       box.innerHTML = allIds.map((id) => {
         const f = EVO_TREE[id];
@@ -9071,9 +9357,6 @@
       b.style.background = b.dataset.manualTab === tab ? "#fde68a" : "";
     });
     const roomAll = SHOP_ITEMS.filter((x) => x.type === "room");
-    const roomCoinOnly = roomAll.filter((x) => (x.reqForms || 0) === 0).length;
-    const roomGated = roomAll.filter((x) => (x.reqForms || 0) > 0).length;
-    const roomMaxGate = Math.max(0, ...roomAll.map((x) => x.reqForms || 0));
     const roomSlotStats = ["wall", "floor", "rug", "wallDecor", "decor"].map((sl) => `${SHOP_SUB_LABELS[sl]} ${roomAll.filter((x) => x.slot === sl).length}`).join(" / ");
     const card = (title, body, bg = "#fffdf7", border = "#e5dccb") =>
       `<div style="background:${bg};border:1.5px solid ${border};border-radius:10px;padding:9px 10px;margin-bottom:7px;font-size:11.5px;line-height:1.55;">
@@ -9081,42 +9364,54 @@
       </div>`;
     if (tab === "rules") {
       const sw = getSleepWindow();
-      sum.textContent = "新手必讀 · 48 小時養成 52 形態貓咪";
+      sum.textContent = "養成說明 · 48 小時養成 88 種形態貓神";
       box.innerHTML = [
-        card("⏳ 成長與封神流程",
-          `• <b>幼年</b> 0–9.6 小時 → <b>成年</b> 9.6–31.2 小時 → <b>老年</b> 31.2–48 小時<br/>• 滿 <b>48 小時</b>自動封神入榜，開局可自選新幼貓。<br/>• <b>房間佈置永久繼承</b>，新貓金幣會<b>減半保留</b>。`, "#fefce8", "#fde047"),
+        card("⏳ 成長與 70% / 30% 稀有進化",
+          `• <b>幼年</b> 0–9.6h → <b>成年</b> 9.6–31.2h → <b>老年</b> 31.2–48h<br/>• 全遊戲共 <b>88 種形態</b>（幼 4 · 成 12 · 老 <b>72</b>）。<br/>• 成年升老年時，每條路線有 <b>70% 原版</b> / <b>30% 稀有變體（✨）</b>。<br/>• 滿 <b>48 小時</b>自動封神登榜；房間佈置永久繼承，金幣減半保留。`, "#fefce8", "#fde047"),
+        card("⚖️ 7 大培育習慣（全部有正負取捨）",
+          `• <b>餵食</b>：HP+6.5, 防+0.6 ｜ <b>速-0.25</b><br/>• <b>小睡</b>：HP+5.5, 防+1.3, 幸+0.35 ｜ <b>攻-0.35</b><br/>• <b>遊玩</b>：攻+0.9, 速+0.9, HP+1.0 ｜ <b>防-0.35</b><br/>• <b>清潔</b>：防+1.8, 速+0.4, 暴+0.15 ｜ <b>攻-0.35</b><br/>• <b>傾偈</b>：暴+0.45, 幸+0.65, 防+0.3 ｜ <b>HP-1.5</b><br/>• <b>稱讚</b>：攻+0.45, 暴+0.45, 幸+0.45 ｜ <b>防-0.4</b><br/>• <b>責罵</b>：攻+1.5, 暴+0.3 ｜ <b>防-0.7, 幸-0.2</b>`, "#fff7ed", "#fed7aa"),
         card("💢 點樣先算「鬧貓咪」？",
-          `• 喺「傾偈」輸入包含：<b>曳、罰、嬲、鬧、打、笨、唔乖、angry、bad</b> 任何一字。<br/>• 貓咪會炸毛生氣（開心 <b>-8</b>），<b>鬧貓次數 +1</b>，會解鎖傲嬌／深淵／叛逆／浪人等路線！<br/>• <span style="color:#6b5360;">傾偈只影響互動同進化傾向，唔會免費補飽足／精力／清潔／健康。</span>`, "#fff1f2", "#fecdd3"),
-        card("🌙 休息、衰減與離線",
-          `• <b>睡眠保護窗</b>：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減降至 <b>${SLEEP_WINDOW_FACTOR}×</b>、唔會生病，改動冷卻 48h）。<br/>• <b>手動小睡</b>：精力 <b>+3/分</b>、健康 +0.4/分（其餘 0.75×）。<br/>• 關閉程式離線照樣計時（最多結算 24h），期間會回少少精力。`, "#eff6ff", "#bfdbfe"),
-        card("⚠️ 虛弱、生病與免費應急",
-          `• 任一狀態跌到 0 累計 <b>2h</b> 會「虛弱」，累計 <b>3h</b> 會離世。<br/>• 清潔 <b>🪙8</b> · 治療 <b>🪙22</b>（連中 3 次綠區根治）。<br/>• 唔夠金幣每 <b>4h</b> 可領<b>免費應急飯糰／擦拭</b>。`, "#fef2f2", "#fecaca"),
-        card(`🏠 房間佈置與 AR 相簿`,
-          `• 商店共 <b>${roomAll.length} 件</b>（${roomSlotStats}），跨轉生永久保存。<br/>• AR 支援 <b>9:16 直度影相（1080×1920）</b>、<b>錄影</b>、前後鏡切換、焦距縮放同相簿保存。`, "#f0fdf4", "#bbf7d0")
+          `• 喺「傾偈」輸入包含：<b>曳、罰、嬲、鬧、打、笨、唔乖、angry、bad</b> 任何一字。<br/>• 貓咪會炸毛生氣（開心 <b>-8</b>），鬧貓次數 +1，解鎖傲嬌／深淵／叛逆／浪人等路線！`, "#fff1f2", "#fecdd3"),
+        card("🌙 休息、虛弱與免費應急",
+          `• <b>睡眠保護窗</b>：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減 <b>${SLEEP_WINDOW_FACTOR}×</b>、唔生病，改動冷卻 48h）。<br/>• <b>手動小睡</b>：精力 <b>+3/分</b>、健康 +0.4/分。離線最多結算 24h。<br/>• 任一狀態跌至 0 累計 2h 虛弱、3h 離世。唔夠金幣每 <b>4h</b> 可領免費應急飯糰／擦拭。`, "#eff6ff", "#bfdbfe"),
+        card("🏠 房間佈置與 AR 相簿",
+          `• 商店共 <b>${roomAll.length} 件</b>（${roomSlotStats}），跨轉生永久保存。<br/>• AR 支援 9:16 直度影相、錄影、前後鏡切換同相簿保存。`, "#f0fdf4", "#bbf7d0")
+      ].join("");
+    } else if (tab === "battle") {
+      sum.textContent = "貓神對戰 · 3,700 技能 · 配招共鳴";
+      box.innerHTML = [
+        card("🔒 老年期解鎖規則（重要！）",
+          `• <b>實際屬性數值</b>（HP/攻/防/速/暴/幸）：只有 <b>老年期</b> 先可以喺技能頁、藥水頁同對戰預覽查看。<br/>• <b>專屬技能</b>：只有 <b>老年期</b> 先會出現同開放購買嗰隻貓嘅 50 個專屬技能。`, "#fef2f2", "#fca5a5"),
+        card("📚 技能系統（開局 0/4 自買）",
+          `• 遊戲開局<b>唔會隨機派技能</b>（0/4），需要自己用金幣買招。<br/>• <b>基本技能 100 個</b>（五屬性各 20 個，🪙45–75；回復技劃一 🪙65），任何階段都買得。<br/>• <b>專屬技能 3,600 個</b>（僅限 <b>72 隻老年神貓</b> × 每隻 50 個，依定位度身設計，🪙110–160；回復技劃一 🪙135）。<br/>• <b>配招共鳴</b>：帶滿 4 招時，<b>2 基 2 專</b>享攻防 <b>+8%</b>、<b>1 基 3 專 / 3 基 1 專</b>享攻防 <b>+4%</b>！<br/>• 如果無帶任何技能出戰，系統會自動用基礎弱招「<b>貓爪拍拍</b>」頂上。`, "#fefce8", "#fde047"),
+        card("⚔️ 實質對戰機制（無上限回合）",
+          `• <b>無回合上限</b>：真實打到一方 HP 歸 0 為止（<b>26 回合後</b>進入「激戰狀態」，每回合傷害 +6%、回血與護盾漸減防拖局；可切換 <b>1x / 2x / 4x</b> 速度重播）。<br/>• <b>五屬性相剋</b>：🔥火 → 🌿木 → 🪨土 → 💧水 → ⚡雷 → 🔥火（剋制 <b>1.08×</b> / 被剋 <b>0.93×</b>）。<br/>• <b>暴擊上限</b>：每隻貓獨立暴擊上限 <b>60%–90%</b>；暴擊傷害 <b>1.90×</b>。<br/>• <b>貓神真容</b>：對戰場地同貓神榜都會直接用原本嘅 16-bit 像素貓神樣貌出戰！`, "#eff6ff", "#bfdbfe"),
+        card("🔗 朋友離線對戰短碼",
+          `• 撳「貓神榜 → 朋友對戰」或每隻貓神嘅「⚔️ 出戰」複製短碼。<br/>• 互相貼上對方短碼即可即刻對打，相同短碼會重現<b>完全一樣</b>嘅戰況！`, "#f0fdf4", "#bbf7d0")
       ].join("");
     } else if (tab === "games") {
       const basicMeta = {
-        catch_fish:  { en: "10", rw: "簡上限🪙10／普🪙14／困🪙18" },
-        butterfly:   { en: "8",  rw: "上限🪙14" },
-        yarn_bounce: { en: "7",  rw: "上限🪙10" },
-        whack_mouse: { en: "7",  rw: "上限🪙11" },
-        star_catch:  { en: "7",  rw: "依存活秒數及星數計幣" },
-        slice_melon: { en: "7",  rw: "上限🪙12" },
-        pop_balloon: { en: "7",  rw: "上限🪙11" },
-        gem_dig:     { en: "7",  rw: "上限🪙11（超時上限🪙10）" },
-        target_shot: { en: "7",  rw: "上限🪙16" },
-        beat_tap:    { en: "7",  rw: "依命中率及難度計幣" },
-        dodge_rain:  { en: "7",  rw: "每波+🪙1，上限🪙13" },
-        math_quiz:   { en: "7",  rw: "依答對題數及速度計幣" },
-        cup_guess:   { en: "7",  rw: "全通 7 關🪙15，中途錯🪙0" },
+        catch_fish:  { en: "5",  rw: "簡上限🪙10／普🪙14／困🪙18" },
+        butterfly:   { en: "5",  rw: "上限🪙14" },
+        yarn_bounce: { en: "4",  rw: "上限🪙10" },
+        whack_mouse: { en: "4",  rw: "上限🪙11" },
+        star_catch:  { en: "4",  rw: "依存活秒數及星數計幣" },
+        slice_melon: { en: "4",  rw: "上限🪙12" },
+        pop_balloon: { en: "4",  rw: "上限🪙11" },
+        gem_dig:     { en: "4",  rw: "上限🪙11（超時上限🪙10）" },
+        target_shot: { en: "4",  rw: "上限🪙16" },
+        beat_tap:    { en: "4",  rw: "依命中率及難度計幣" },
+        dodge_rain:  { en: "4",  rw: "每波+🪙1，上限🪙13" },
+        math_quiz:   { en: "4",  rw: "依答對題數及速度計幣" },
+        cup_guess:   { en: "4",  rw: "全通 7 關🪙15，中途錯🪙0" },
         claw_react:  { en: "0",  rw: "入場🪙3（限50場/h）· <280ms 🪙9／<320ms 🪙6／<450ms 🪙3／慢咗🪙1" },
-        memory_seq:  { en: "7",  rw: "上限🪙14" }
+        memory_seq:  { en: "4",  rw: "上限🪙14" }
       };
       const adultEntries = Object.entries(ADULT_EXCL_GAMES);
       const elderEntries = Object.entries(ELDER_EXCL_GAMES);
       sum.textContent = `基本 ${MINI_GAMES.length} 款 · 成貓專屬 ${adultEntries.length} 款 · 老年專屬 ${elderEntries.length} 款（專屬每 24h 限 ${EXCL_DAILY_CAP} 次）`;
       const basicHtml = MINI_GAMES.map((g) => {
-        const bm = basicMeta[g.id] || { en: "7", rw: "依得分計幣" };
+        const bm = basicMeta[g.id] || { en: "4", rw: "依得分計幣" };
         const desc = GAME_DESC[g.id] || "";
         return `<div style="padding:5px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.45;"><b>${g.icon} ${escapeHtml(g.name)}</b>（耗 ${bm.en} 精力）<br/>玩法：${escapeHtml(desc)}<br/><span style="color:#b45309;">獎賞：${escapeHtml(bm.rw)}</span></div>`;
       }).join("");
@@ -9130,22 +9425,22 @@
       }).join("");
       box.innerHTML = [
         `<div class="log-item cat"><b>🕹️ 基本小遊戲（${MINI_GAMES.length} 款）</b>${basicHtml}</div>`,
-        `<div class="log-item cat"><b>⭐ 成貓專屬小遊戲（${adultEntries.length} 款 · 耗 7 精力 · 獎賞 🪙4–10）</b>${adultHtml}</div>`,
-        `<div class="log-item cat"><b>👑 老年專屬小遊戲（${elderEntries.length} 款 · 耗 7 精力 · 獎賞 🪙6–13）</b>${elderHtml}</div>`
+        `<div class="log-item cat"><b>⭐ 成貓專屬小遊戲（${adultEntries.length} 款 · 耗 4 精力 · 獎賞 🪙4–10）</b>${adultHtml}</div>`,
+        `<div class="log-item cat"><b>👑 老年專屬小遊戲（${elderEntries.length} 款 · 耗 4 精力 · 獎賞 🪙6–13）</b>${elderHtml}</div>`
       ].join("");
     } else if (tab === "econ") {
-      sum.textContent = "新貓起步 🪙10 · 封神／重生保留一半金幣";
+      sum.textContent = "新貓起步 🪙10 · 屬性藥水無購買上限";
       box.innerHTML = [
+        card("🧪 隨機屬性藥水（無購買上限・無數值上限）",
+          `• 6 款：<b>HP / 攻 / 防 / 速 / 暴擊 / 🍀四葉幸運露</b>。<br/>• 價錢公式：<b>20 + 已購總數 × 7</b>（第 1 枝 🪙20 · 第 10 枝 🪙83 · 第 25 枝 🪙188 · 第 30 枝 🪙223）。<br/>• 每次隨機浮動：<b>35%</b> 微升（0–1，HP 2–8）、<b>45%</b> 穩定（2–4，HP 16–26）、<b>20%</b> 大爆發（5–8，HP 32–46）。<br/>• 只有 <b>暴擊</b> 受每隻貓專屬上限（60%–90%）限制。`, "#f0fdf4", "#bbf7d0"),
         card("💰 每日免費賺幣總覽",
           `• <b>7 日簽到</b>：🪙10 → 15 → 20 → 25 → 30 → 40 → <b>60</b>（第 7 日全狀態 +30）<br/>• <b>每日免費扭蛋</b>：1 次/日（45% 🪙8–15 · 35% 🪙18 · 20% 狀態全滿）<br/>• <b>冷知識問答</b>：0 精力，每日頭 <b>${QUIZ_DAILY_CAP} 題</b>答啱各 +🪙1`, "#fefce8", "#fde047"),
         card("🎯 任務鏈與隨機加碼",
-          `• <b>每日 3 任務</b>：全清可領寶箱 <b>+🪙${QUEST_BONUS_COINS}</b><br/>• <b>隨機高難任務</b>：每次只出 <b>1 個</b>（獎勵 <b>🪙4–6</b>，每日上限 <b>${RANDOM_QUEST_DAILY_CAP} 次</b>）<br/>• 唔想做可按「<b>🔄 刷新 🪙${RANDOM_QUEST_REROLL_COST}</b>」即時換另一題`, "#fff7ed", "#fed7aa"),
-        card("🕹️ 小遊戲門檻與上限",
-          `• 精力門檻：接魚乾 <b>10</b> · 拍蝴蝶 <b>8</b> · 其他及專屬 <b>7</b>（唔夠會擋住）<br/>• <b>猜杯仔</b>：<b>全通 7 關先有 🪙15</b>，失敗 🪙0<br/>• <b>反應貓爪</b>：入場 🪙3（<b>免精力 · 限 50 場/h</b>）<br/>• <b>專屬遊戲</b>：每 24h 限 ${EXCL_DAILY_CAP} 次（成貓 🪙4–10／老年 🪙6–13）`, "#eff6ff", "#bfdbfe"),
-        card("🧪 神速藥劑（每隻貓每款限購 1 次）",
-          `• 成長加速藥 <b>🪙350</b>（+4h）<br/>• 神速進化藥 <b>🪙750</b>（+12h）<br/>• 時光躍遷聖藥 <b>🪙1,500</b>（+24h）`, "#f5f3ff", "#ddd6fe"),
+          `• <b>每日 3 任務</b>：全清可領寶箱 <b>+🪙${QUEST_BONUS_COINS}</b><br/>• <b>隨機高難任務</b>：每次只出 1 個（獎勵 🪙4–6，每日上限 ${RANDOM_QUEST_DAILY_CAP} 次，刷新 🪙${RANDOM_QUEST_REROLL_COST}）`, "#fff7ed", "#fed7aa"),
+        card("⏱️ 神速藥劑（每隻貓每款限購 1 次）",
+          `• 成長加速藥 <b>🪙350</b>（+4h） · 神速進化藥 <b>🪙750</b>（+12h） · 時光躍遷聖藥 <b>🪙1,500</b>（+24h）`, "#f5f3ff", "#ddd6fe"),
         card("🍽️ 日常開銷",
-          `糧食：幼年 <b>🪙7–12</b> · 成年 <b>🪙12–26</b> · 老年 <b>🪙14–30</b><br/>清潔 <b>🪙8</b> · 治療 <b>🪙22</b>`, "#f0fdf4", "#bbf7d0")
+          `糧食：幼年 <b>🪙10–17</b> · 成年 <b>🪙16–34</b> · 老年 <b>🪙18–38</b><br/>清潔 <b>🪙16</b> · 治療 <b>🪙22</b>`, "#eff6ff", "#bfdbfe")
       ].join("");
     } else {
       const got = meta.unlockedAch || [];
@@ -9157,9 +9452,9 @@
       }).join("");
       box.innerHTML = [
         card("💾 備份與換手機",
-          `1. 去「設定 → 匯出備份」複製存檔碼。<br/>2. 換機後貼上匯入，即可完整還原<b>貓神榜、圖鑑、成就、佈置</b>同所有紀錄。<br/>• <span style="color:#6b5360;">為保私隱，備份碼唔會包含任何個人 API Key。</span>`, "#eff6ff", "#bfdbfe"),
+          `1. 去「設定 → 匯出備份」複製存檔碼。<br/>2. 換機後貼上匯入，即可完整還原<b>貓神榜、圖鑑、成就、佈置、已購技能</b>同所有紀錄。<br/>• <span style="color:#6b5360;">備份碼唔會包含任何個人 API Key。</span>`, "#eff6ff", "#bfdbfe"),
         card("📱 手機遊玩小貼士",
-          `• 離開前撳「<b>⏰ 倒數</b>」睇各數值歸零時間，低過 70 精力記得小睡。<br/>• 記得將網頁加入手機主畫面，開關全螢幕更好撳！`, "#f0fdf4", "#bbf7d0"),
+          `• 離開前撳「<b>⏰ 倒數</b>」睇各數值歸零時間，低過 70 精力記得小睡。<br/>• 將網頁加入手機主畫面，開關全螢幕更好撳！`, "#f0fdf4", "#bbf7d0"),
         card(`🪪 名片卡面解鎖（${unlockedThemes.length}/${CARD_THEMES.length}）`, thHtml, "#fffdf7", "#e5dccb")
       ].join("");
     }
@@ -9612,6 +9907,7 @@
       const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
       const mig = migrateSavePayload(parsed);
       state = mig.nextState;
+      ensureV2State(state);
       if (mig.nextHall) { hallOfFame = mig.nextHall; saveJSON(HALL_KEY, hallOfFame); }
       if (mig.nextMeta) {
         const mergedFC = Object.assign({}, meta.rhythmFC || {}, mig.nextMeta.rhythmFC || {});
@@ -9956,8 +10252,8 @@
         happy:  `<div class="cd-tile wide ${clsFor(happyEta)}"><div class="cd-label">💖 開心現值 ${Math.round(state.happy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(happyEta)}</div><div class="cd-sub">每分鐘衰減 ${pRate.toFixed(2)} · 摸摸、小遊戲或答冷知識都可加開心</div></div>`,
         energy: state.sleeping
           ? `<div class="cd-tile wide safe"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 回滿倒數</div><div class="cd-val">${state.energy >= 100 ? "已回滿！" : fmtMins(energyFullEta)}</div><div class="cd-sub">小睡中 +3.0/分（留意飽足/開心/清潔會按 0.75× 消耗）</div></div>`
-          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">在線每分鐘衰減 ${eRate.toFixed(2)} · 小遊戲每次耗 7–10 精力（視遊戲）· 離線自動回精</div></div>`,
-        clean:  `<div class="cd-tile wide ${clsFor(cleanEta)}"><div class="cd-label">🫧 清潔現值 ${Math.round(state.clean)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(cleanEta)}</div><div class="cd-sub">每分鐘衰減 ${cRate.toFixed(2)} · 清潔費 🪙8 · 免費擦拭冷卻：${fmtMsLeft(freeCleanLeft)}</div></div>`,
+          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">在線每分鐘衰減 ${eRate.toFixed(2)} · 小遊戲每次耗 4–5 精力（視遊戲）· 離線自動回精</div></div>`,
+        clean:  `<div class="cd-tile wide ${clsFor(cleanEta)}"><div class="cd-label">🫧 清潔現值 ${Math.round(state.clean)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(cleanEta)}</div><div class="cd-sub">每分鐘衰減 ${cRate.toFixed(2)} · 清潔費 🪙16 · 免費擦拭冷卻：${fmtMsLeft(freeCleanLeft)}</div></div>`,
         health: `<div class="cd-tile wide ${state.sick || state.health < 50 || anyZero ? "danger" : "safe"}"><div class="cd-label">💊 健康現值 ${Math.round(state.health)} / 100${anyZero ? " · 歸零倒數" : ""}</div><div class="cd-val">${healthEta !== null ? fmtMins(healthEta) : (state.sick ? "生病中（需治療 🪙22）" : "不會扣減（良好）")}</div><div class="cd-sub">${anyZero ? "有其他數值歸零！正以 -0.55/分 下降，請盡快照顧" : "只要飽足/開心/清潔/精力高於 0 就不會扣健康"}</div></div>`
       };
       grid.innerHTML = focusCards[focusStat] || focusCards.hunger;
@@ -10250,6 +10546,1829 @@
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
   }
+
+  /* =====================================================================
+     V2 貓神對戰・專屬技能庫（72×50+100 = 3,700 招）・屬性培育・隨機藥水
+     無伺服器 Base62 v5 短碼編解碼 + 確定性亂數實質對戰（無回合上限，20 回合後激戰狀態）
+     ===================================================================== */
+  const V2_ELEMENTS = {
+    fire:    { id: "fire",    label: "火焰", icon: "🔥", beats: "wood",    color: "#ef4444" },
+    wood:    { id: "wood",    label: "草木", icon: "🌿", beats: "earth",   color: "#16a34a" },
+    earth:   { id: "earth",   label: "岩石", icon: "⛰️", beats: "water",   color: "#b45309" },
+    water:   { id: "water",   label: "潮汐", icon: "💧", beats: "thunder", color: "#0284c7" },
+    thunder: { id: "thunder", label: "雷電", icon: "⚡", beats: "fire",    color: "#7c3aed" }
+  };
+  const V2_ELEM_KEYS = ["fire", "wood", "earth", "water", "thunder"];
+  const V2_FORM_IDS = Object.keys(EVO_TREE);
+
+  // 88 形態各自專屬屬性（依角色主題平衡分配）
+  const V2_FORM_ELEMENTS = {
+    k_fluffy: "water", k_ginger: "fire", k_tuxedo: "thunder", k_calico: "wood",
+    a_angel: "water", a_chef: "fire", a_scholar: "earth", a_foodie: "earth",
+    a_dj: "thunder", a_ninja: "wood", a_prince: "earth", a_mage: "thunder",
+    a_tsundere: "thunder", a_lucky: "wood", a_tea: "wood", a_pirate: "water",
+    e_seraph: "water", e_healing: "water", e_fallen: "thunder",
+    e_masterchef: "fire", e_baker: "fire", e_midnight: "fire",
+    e_prof: "earth", e_astronomer: "thunder", e_hermit_ink: "earth",
+    e_sumo: "earth", e_gourmet: "fire", e_spicy: "fire",
+    e_rockstar: "thunder", e_disco: "thunder", e_retro: "earth",
+    e_shogun: "wood", e_hermit: "wood", e_ronin: "water",
+    e_emperor: "earth", e_duke: "earth", e_exile: "wood",
+    e_archmage: "thunder", e_oracle: "water", e_alchemist: "fire",
+    e_phantom: "thunder", e_rebel: "thunder", e_abyss: "water",
+    e_maneki: "earth", e_daruma: "fire", e_kurofuku: "thunder",
+    e_tea_master: "wood", e_zen: "wood", e_tanuki: "wood",
+    e_captain: "water", e_explorer: "water", e_ghostship: "water",
+    er_aurora: "water",
+    er_foxspring: "wood",
+    er_eclipse: "thunder",
+    er_teppan: "fire",
+    er_macaron: "water",
+    er_yatai: "thunder",
+    er_abacus: "thunder",
+    er_astrolabe: "water",
+    er_porcelain: "wood",
+    er_sushi: "earth",
+    er_truffle: "earth",
+    er_hellpot: "fire",
+    er_metal: "thunder",
+    er_cyber: "thunder",
+    er_vinyl: "earth",
+    er_sakura: "wood",
+    er_moss: "wood",
+    er_bloodmoon: "fire",
+    er_sungod: "fire",
+    er_rose: "wood",
+    er_bard: "water",
+    er_voidmage: "thunder",
+    er_tarot: "fire",
+    er_emerald: "wood",
+    er_crimson: "fire",
+    er_azuredrag: "thunder",
+    er_frostsea: "water",
+    er_jade: "wood",
+    er_golddaruma: "earth",
+    er_meteor: "thunder",
+    er_oolong: "fire",
+    er_mistzen: "earth",
+    er_mirage: "water",
+    er_admiral: "water",
+    er_pearl: "earth",
+    er_auroraship: "thunder"
+  };
+
+  // 每隻貓專屬技能詞庫（專屬技能名稱完全根據貓咪主題度身訂造）
+  const V2_FORM_THEMES = {
+    k_fluffy:     ["奶泡","棉花","軟雲","小白爪","絨毛","甜夢","暖奶","純白"],
+    k_ginger:     ["橘光","元氣","小虎爪","橙香","跳跳","陽光","暖絨","活力"],
+    k_tuxedo:     ["燕尾","小紳士","黑領","斯文爪","禮帽","夜步","輕傲","巧閃"],
+    k_calico:     ["三花","福印","花影","Lucky爪","小幸運","彩斑","彩尾","招福"],
+    a_angel:      ["羽翼","聖光","祈願","白羽","暖風","天使環","療羽","守護"],
+    a_chef:       ["糖霜","打蛋","焦糖","奶油","烤箱","甜品","火候","香草"],
+    a_scholar:    ["墨筆","書卷","棋局","論語","眼鏡","批註","研讀","學理"],
+    a_foodie:     ["飽餐","乾飯","大口","罐罐","肉肉","吞食","滿腹","圓肚"],
+    a_dj:         ["混音","重低音","電音","節拍","刷碟","派對","音響","音波"],
+    a_ninja:      ["手裏劍","疾風","影分身","煙幕","忍步","苦無","瞬身","藏鋒"],
+    a_prince:     ["皇冠","禮儀","劍舞","爵士","貴族","披風","尊嚴","榮耀"],
+    a_mage:       ["星光","魔杖","奧術","法陣","星屑","秘法","幻咒","詠唱"],
+    a_tsundere:   ["炸毛","哼聲","傲嬌爪","別理我","電花","甩尾","嘟嘴","逆毛"],
+    a_lucky:      ["招財","福氣","金鈴","旺貓","彩運","喜門","好意頭","聚寶"],
+    a_tea:        ["焙茶","回甘","茶煙","茶筅","和風","靜心","青茶","落葉"],
+    a_pirate:     ["錨鏈","海風","帆影","羅盤","彎刀","浪花","尋寶","甲板"],
+    e_seraph:     ["六翼","天輝","聖咏","純白罰","神佑","熾羽","光柱","救贖"],
+    e_healing:    ["溫泉","泡泡","蒸氣","癒霧","清泉","舒緩","暖湯","淨泉"],
+    e_fallen:     ["墮羽","暗翼","審判","黑霧","冷眼","折翼","孤守","霜羽"],
+    e_masterchef: ["猛火","鐵鑊","爆炒","金湯","御膳","刀工","焦香","秘醬"],
+    e_baker:      ["牛角酥","發酵","麥香","脆皮","烘焙","暖爐","金黃","麵團"],
+    e_midnight:   ["深夜","濃湯","炙燒","叉燒","拉麵","熱氣","夜宵","鍋底"],
+    e_prof:       ["博學","定理","講堂","粉筆","邏輯","真知","推演","辯證"],
+    e_astronomer: ["星軌","彗星","銀河","天象","望遠","北辰","星座","夜穹"],
+    e_hermit_ink: ["水墨","飛白","竹筆","韻詩","松煙","留白","硯墨","隱意"],
+    e_sumo:       ["橫綱","推掌","踏腳","巨福","泰山","重壓","土俵","力士"],
+    e_gourmet:    ["御品","金罐","鮮味","品鑑","珍饈","絕品","舌尖","盛宴"],
+    e_spicy:      ["麻辣","紅油","爆辣","沸鍋","花椒","火辣","滾燙","重口"],
+    e_rockstar:   ["電結他","音爆","安可","狂飆","搖滾","鼓點","尖叫","舞台"],
+    e_disco:      ["霓虹","鏡球","舞步","閃爍","節奏","夜舞","炫光","滑步"],
+    e_retro:      ["卡帶","倒帶","磁軌","復古","老歌","錄音","懷舊","八零"],
+    e_shogun:     ["疾風斬","軍令","鐵扇","兵法","將旗","奔襲","護園","虎威"],
+    e_hermit:     ["青竹","林風","靜影","禪步","曬陽","枯葉","自在","隱爪"],
+    e_ronin:      ["孤月","拔刀","浪客","寒光","夜風","殘影","獨行","劍意"],
+    e_emperor:    ["萬貓朝","帝威","龍爪","玉璽","金殿","勅令","皇氣","統御"],
+    e_duke:       ["紫金","紋章","細劍","爵印","紅茶","禮讚","絲絨","高雅"],
+    e_exile:      ["流雲","微服","遠行","長風","街角","遊歷","灑脫","野性"],
+    e_archmage:   ["無限魚","大奧術","天星","魔源","禁咒","秘典","法印","蒼穹"],
+    e_oracle:     ["預言","夢兆","月諭","命輪","幸運星","靈視","占卜","新月"],
+    e_alchemist:  ["試管","爆沸","秘藥","點金","催化","煙瓶","配方","結晶"],
+    e_phantom:    ["怪盜","預告函","黑披風","偷心","月影","戲法","閃遁","謎蹤"],
+    e_rebel:      ["驚雷","暴怒","電弧","高壓","雷雲","炸裂","霸雷","震耳"],
+    e_abyss:      ["深淵","潮暗","冷拒","凝視","暗流","傲影","吞噬","心鎖"],
+    e_maneki:     ["千萬","左手招","金幣雨","滿貫","黃金福","財氣","聚財","旺鋪"],
+    e_daruma:     ["必勝","不倒","紅運","祈願","反彈","堅韌","開眼","強運"],
+    e_kurofuku:   ["暗福","轉機","黑曜","逆轉","夜星","護佑","隱運","福影"],
+    e_tea_master: ["抹茶","點茶","極致","茶道","一服","甘露","茶魂","靜寂"],
+    e_zen:        ["枯山水","冥想","空性","定心","石庭","微悟","無念","平靜"],
+    e_tanuki:     ["醉茶","冷笑話","圓臉","變幻","狸影","微醺","調皮","戲言"],
+    e_captain:    ["寶藏","艦隊","砲火","黃金魚","航線","船舵","大浪","征途"],
+    e_explorer:   ["珊瑚","海圖","深潛","秘境","海潮","探針","洋流","奇遇"],
+    e_ghostship:  ["幽帆","迷霧","鬼錨","寒浪","船鐘","靈火","幻海","冥航"],
+    er_aurora: ["極光", "聖歌", "冰羽", "虹環", "輝光", "凌波", "澈星", "天籟"],
+    er_foxspring: ["狐面", "藥霧", "草泉", "青煙", "靈香", "微毒", "癒露", "幽泉"],
+    er_eclipse: ["月蝕", "黑翼", "新月", "金審", "雷壁", "暗耀", "沉靜", "逆罰"],
+    er_teppan: ["鐵板", "鑊氣", "烈炙", "火焰", "香煎", "赤鏟", "爆油", "燙盾"],
+    er_macaron: ["糖霜", "馬卡龍", "輕舞", "奶霜", "甜旋", "彩斑", "酥風", "連切"],
+    er_yatai: ["屋台", "霓虹", "夜閃", "電湯", "福麺", "豪賭", "熱氣", "紫燈"],
+    er_abacus: ["量子", "金算", "精算", "破式", "電演", "定理", "閃解", "歸零"],
+    er_astrolabe: ["星圖", "潮曆", "深靛", "天儀", "北極", "靜海", "護穹", "星海"],
+    er_porcelain: ["青花", "瓷韻", "竹詩", "淡墨", "輕袖", "雅影", "清風", "飄逸"],
+    er_sushi: ["金箔", "壽司", "鮪刃", "醋勁", "重握", "鮮切", "霸卷", "玉子"],
+    er_truffle: ["松露", "金叉", "品鑑", "馥郁", "厚味", "絕響", "爵味", "挑嘴"],
+    er_hellpot: ["鬼火", "沸椒", "紅湯", "炙血", "辣魂", "濃醬", "吞焰", "滾血"],
+    er_metal: ["重金", "音壁", "雷鼓", "鐵弦", "爆音", "狂震", "低音", "紫雷"],
+    er_cyber: ["賽博", "電脈", "超頻", "像素", "光束", "雷節", "閃電", "斬拍"],
+    er_vinyl: ["黑膠", "爵士", "唱針", "慢拍", "銅管", "回響", "暖調", "安可"],
+    er_sakura: ["櫻吹", "花幕", "落瓣", "粉影", "柔刃", "春盾", "花霧", "靜櫻"],
+    er_moss: ["苔影", "藥針", "青瘴", "毒露", "疾藤", "竹筒", "草毒", "瞬影"],
+    er_bloodmoon: ["血月", "鬼斬", "緋笠", "赤潮", "孤星", "轉運", "殘月", "宿命"],
+    er_sungod: ["烈陽", "神冕", "金炎", "王權", "日輪", "灼威", "熾帝", "天輝"],
+    er_rose: ["玫瑰", "細劍", "刺花", "紅袖", "華步", "決鬥", "荊鋒", "花影"],
+    er_bard: ["風琴", "吟遊", "羽盾", "海詩", "藍翎", "守歌", "微風", "和聲"],
+    er_voidmage: ["虛空", "星界", "法壁", "穹幕", "紫晶", "重力", "魔盾", "永星"],
+    er_tarot: ["日冕", "塔羅", "赤牌", "炎諭", "烈占", "焦星", "火輪", "天啟"],
+    er_emerald: ["翡翠", "爆瓶", "綠煙", "酸霧", "厚瓶", "催毒", "晶甲", "配方"],
+    er_crimson: ["紅蓮", "面具", "赤盜", "竊血", "焰影", "羽掠", "燃心", "夜盜"],
+    er_azuredrag: ["蒼雷", "龍爪", "電龍", "閃翼", "穹雷", "疾電", "雲龍", "逆鱗"],
+    er_frostsea: ["霜海", "冰冕", "雪壁", "凍潮", "寒霜", "晶反", "冰鎖", "極寒"],
+    er_jade: ["玉璽", "翡翠", "元寶", "金翠", "鎮財", "重福", "寶擊", "碧運"],
+    er_golddaruma: ["金剛", "疾金", "閃達摩", "赤金", "飛丸", "破陣", "金旋", "重躍"],
+    er_meteor: ["流星", "許願", "星斑", "夜鈴", "守運", "銀光", "長願", "安眠"],
+    er_oolong: ["緋葉", "焙火", "烏龍", "滾茶", "赤壺", "烈甘", "茶焰", "沸香"],
+    er_mistzen: ["白霧", "石庭", "飄石", "輕禪", "沙影", "岩步", "疾悟", "空雲"],
+    er_mirage: ["千面", "幻茶", "摺扇", "紫霧", "醉影", "吸露", "妖波", "茶簾"],
+    er_admiral: ["渦流", "提督", "金艦", "海運", "潮策", "金錨", "舵令", "鴻運"],
+    er_pearl: ["珠光", "貝甲", "深潛", "岩礁", "母殼", "厚壁", "燈影", "海底"],
+    er_auroraship: ["冥潮", "極光船", "雷錨", "幽閃", "電浪", "連斬", "霧雷", "狂帆"]
+  };
+
+  // 20 種獨立技能效果模板（令 3,700 招招招有實質戰術差異）
+  const V2_ARCHETYPES = [
+    { key: "strike",       label: "穩定直擊",   pow: 102, eff: "strike",       desc: "穩健輸出" },
+    { key: "heavy",        label: "重擊猛攻",   pow: 116, eff: "heavy",        desc: "高傷＋15%破防" },
+    { key: "multi2",       label: "二連爪擊",   pow: 52,  eff: "multi2",       desc: "連打 2 下" },
+    { key: "multi3",       label: "三連速抓",   pow: 37,  eff: "multi3",       desc: "連打 3 下" },
+    { key: "shield",       label: "護盾防守",   pow: 36,  eff: "shield",       desc: "產生護盾（9.2% HP）" },
+    { key: "heal",         label: "自我療癒",   pow: 0,   eff: "heal",         desc: "回復 13.2% 最大HP" },
+    { key: "lifesteal",    label: "吸血爪擊",   pow: 86,  eff: "lifesteal",    desc: "傷害 40% 轉為回血" },
+    { key: "burn",         label: "灼燒印記",   pow: 56,  eff: "burn",         desc: "附加灼燒 2 回合（每回 3% HP）" },
+    { key: "poison",       label: "劇毒爪痕",   pow: 52,  eff: "poison",       desc: "附加中毒 2 回合（每回 2.7% HP）" },
+    { key: "stun",         label: "震撼一擊",   pow: 80,  eff: "stun",         desc: "20% 令對手停手 1 回合" },
+    { key: "buff_atk",     label: "鬥志昂揚",   pow: 84,  eff: "buff_atk",     desc: "自身攻擊 +24%（3 回合）" },
+    { key: "buff_def",     label: "鐵壁姿態",   pow: 82,  eff: "buff_def",     desc: "自身防禦 +28%（3 回合）" },
+    { key: "buff_spd",     label: "疾風步伐",   pow: 74,  eff: "buff_spd",     desc: "自身閃避 +14%（3 回合）" },
+    { key: "buff_crit",    label: "銳眼專注",   pow: 85,  eff: "buff_crit",    desc: "自身暴擊 +20%（3 回合）" },
+    { key: "break_def",    label: "破甲裂爪",   pow: 90,  eff: "break_def",    desc: "對手防禦 -24%（3 回合）" },
+    { key: "debuff_atk",   label: "威嚇壓制",   pow: 80,  eff: "debuff_atk",   desc: "對手攻擊 -22%（3 回合）" },
+    { key: "counter",      label: "反擊架勢",   pow: 76,  eff: "counter",      desc: "受擊反彈 56% 傷害（可反擊連擊）" },
+    { key: "cleanse_heal", label: "淨化回春",   pow: 0,   eff: "cleanse_heal", desc: "清除異常並回 13% HP" },
+    { key: "execute",      label: "殘血斬殺",   pow: 102, eff: "execute",      desc: "對方 <42% HP 傷害 ×1.55" },
+    { key: "dodge_strike", label: "閃影奇襲",   pow: 74,  eff: "dodge_strike", desc: "下次受擊閃避率 +18%" }
+  ];
+
+  // 技能後綴（配搭貓咪專屬詞彙）
+  const V2_SUFFIXES = [
+    "一擊","重壓","雙連爪","三連閃","護幕","暖息","噬血","炙印","毒痕","震波",
+    "怒吼","鐵壁","疾影","鷹眼","破甲","威壓","逆襲","淨波","終結","奇襲"
+  ];
+
+  // 建立 100 個基本技能 + 72×50 = 3,600 個老年專屬技能（共 3,700 招）
+  const V2_BASIC_SKILLS = [];
+  const V2_EXCL_SKILLS_BY_FORM = {};
+  const V2_ALL_SKILLS = [];
+  const V2_SKILL_BY_ID = {};
+
+  const V2_EXT_SUFFIXES = [
+    "一擊","重壓","雙連爪","三連閃","護幕","暖息","噬血","炙印","毒痕","震波",
+    "怒吼","鐵壁","疾影","鷹眼","破甲","威壓","逆襲","淨波","終結","奇襲",
+    "裂空","旋爪","崩山","流光","蒼穹","煌耀","極刃","霜牙","星落","雷鳴",
+    "碎甲","狂嵐","御盾","回春","瞬步","弧光","曜炎","暗湧","翠刃","金鐘",
+    "嘯月","破浪","焚天","鎮魂","亂舞","歸元","逆麟","幻牙","絕影","奧義"
+  ];
+
+  // 36 隻老年貓神各自獨立基礎屬性與專屬流派定位（依角色性格度身設計）
+  const V2_ELDER_PROFILES = {
+    // 🛡️ 重裝坦型／療癒守護
+    e_seraph:     { role: "聖癒守護", hp: 820, atk: 76,  def: 80, spd: 60, crit: 9,  lck: 14 },
+    e_healing:    { role: "溫泉續航", hp: 840, atk: 72,  def: 78, spd: 58, crit: 8,  lck: 15 },
+    e_sumo:       { role: "橫綱巨坦", hp: 900, atk: 84,  def: 86, spd: 44, crit: 8,  lck: 11 },
+    e_daruma:     { role: "不倒鐵壁", hp: 860, atk: 78,  def: 88, spd: 48, crit: 10, lck: 16 },
+    e_zen:        { role: "禪心不動", hp: 830, atk: 74,  def: 84, spd: 54, crit: 9,  lck: 16 },
+    e_emperor:    { role: "帝王統御", hp: 810, atk: 88,  def: 78, spd: 62, crit: 11, lck: 13 },
+
+    // ⚔️ 狂暴輸出／破甲猛攻
+    e_rebel:      { role: "雷暴狂攻", hp: 700, atk: 106, def: 52, spd: 74, crit: 16, lck: 8  },
+    e_spicy:      { role: "烈焰重砲", hp: 730, atk: 104, def: 54, spd: 66, crit: 15, lck: 9  },
+    e_ronin:      { role: "拔刀一閃", hp: 690, atk: 108, def: 50, spd: 78, crit: 17, lck: 8  },
+    e_masterchef: { role: "爆炒強襲", hp: 740, atk: 100, def: 58, spd: 68, crit: 14, lck: 10 },
+    e_rockstar:   { role: "音爆狂飆", hp: 710, atk: 102, def: 52, spd: 76, crit: 15, lck: 10 },
+    e_fallen:     { role: "暗翼處刑", hp: 710, atk: 105, def: 56, spd: 70, crit: 16, lck: 9  },
+
+    // 💨 疾風刺客／高速連擊
+    e_phantom:    { role: "怪盜奇襲", hp: 660, atk: 96,  def: 52, spd: 88, crit: 18, lck: 14 },
+    e_shogun:     { role: "疾風先鋒", hp: 700, atk: 98,  def: 58, spd: 84, crit: 15, lck: 11 },
+    e_disco:      { role: "霓虹閃避", hp: 680, atk: 88,  def: 56, spd: 86, crit: 14, lck: 15 },
+    e_exile:      { role: "流雲游擊", hp: 720, atk: 92,  def: 60, spd: 80, crit: 13, lck: 13 },
+    e_abyss:      { role: "傲嬌突刺", hp: 670, atk: 98,  def: 54, spd: 82, crit: 17, lck: 10 },
+
+    // 🍀 幸運奇謀／暴擊控場
+    e_maneki:     { role: "招財福運", hp: 780, atk: 78,  def: 68, spd: 62, crit: 13, lck: 22 },
+    e_oracle:     { role: "預言閃運", hp: 720, atk: 80,  def: 62, spd: 72, crit: 15, lck: 22 },
+    e_kurofuku:   { role: "逆轉奇蹟", hp: 740, atk: 84,  def: 64, spd: 68, crit: 14, lck: 20 },
+    e_astronomer: { role: "星軌推演", hp: 720, atk: 86,  def: 60, spd: 70, crit: 16, lck: 18 },
+    e_tanuki:     { role: "戲法幻影", hp: 760, atk: 82,  def: 66, spd: 66, crit: 13, lck: 19 },
+    e_alchemist:  { role: "煉金賭徒", hp: 710, atk: 92,  def: 56, spd: 68, crit: 18, lck: 17 },
+
+    // 🧠 宗師均衡／全方位戰術
+    e_tea_master: { role: "茶道均衡", hp: 760, atk: 86,  def: 70, spd: 66, crit: 12, lck: 14 },
+    e_prof:       { role: "博學戰術", hp: 750, atk: 84,  def: 72, spd: 64, crit: 13, lck: 14 },
+    e_hermit_ink: { role: "水墨韻律", hp: 740, atk: 86,  def: 66, spd: 68, crit: 14, lck: 14 },
+    e_duke:       { role: "爵士禮劍", hp: 750, atk: 90,  def: 68, spd: 68, crit: 12, lck: 12 },
+    e_baker:      { role: "暖爐守望", hp: 790, atk: 84,  def: 70, spd: 60, crit: 10, lck: 13 },
+    e_gourmet:    { role: "珍饈霸者", hp: 800, atk: 88,  def: 68, spd: 58, crit: 11, lck: 12 },
+    e_retro:      { role: "懷舊節拍", hp: 760, atk: 88,  def: 66, spd: 68, crit: 12, lck: 13 },
+    e_hermit:     { role: "自在隱士", hp: 770, atk: 82,  def: 70, spd: 66, crit: 11, lck: 15 },
+
+    // 🌊 遠洋突擊／重裝戰士
+    e_captain:    { role: "艦隊重擊", hp: 790, atk: 96,  def: 66, spd: 60, crit: 12, lck: 9  },
+    e_midnight:   { role: "深夜大將", hp: 800, atk: 94,  def: 68, spd: 58, crit: 11, lck: 10 },
+    e_explorer:   { role: "珊瑚尖兵", hp: 760, atk: 92,  def: 64, spd: 72, crit: 13, lck: 11 },
+    e_ghostship:  { role: "幽霧魔艦", hp: 750, atk: 96,  def: 60, spd: 70, crit: 15, lck: 12 },
+    e_archmage:   { role: "奧術法皇", hp: 700, atk: 102, def: 56, spd: 68, crit: 17, lck: 14 },
+    er_aurora: { role: "光爆刺客", hp: 700, atk: 106, def: 57, spd: 84, crit: 18, critCap: 78, lck: 12, rare: true },
+    er_foxspring: { role: "毒霧耗血", hp: 790, atk: 86, def: 71, spd: 66, crit: 14, critCap: 72, lck: 18, rare: true },
+    er_eclipse: { role: "鐵壁反傷", hp: 890, atk: 80, def: 89, spd: 52, crit: 11, critCap: 84, lck: 15, rare: true },
+    er_teppan: { role: "護盾灼燒", hp: 860, atk: 88, def: 81, spd: 54, crit: 11, critCap: 78, lck: 12, rare: true },
+    er_macaron: { role: "疾風連打", hp: 720, atk: 96, def: 59, spd: 86, crit: 16, critCap: 74, lck: 15, rare: true },
+    er_yatai: { role: "幸運賭徒", hp: 750, atk: 92, def: 61, spd: 72, crit: 17, critCap: 82, lck: 23, rare: true },
+    er_abacus: { role: "純粹破甲砲", hp: 710, atk: 112, def: 51, spd: 76, crit: 19, critCap: 86, lck: 10, rare: true },
+    er_astrolabe: { role: "血牛護佑", hp: 910, atk: 76, def: 83, spd: 50, crit: 9, critCap: 66, lck: 16, rare: true },
+    er_porcelain: { role: "閃影控場", hp: 720, atk: 90, def: 65, spd: 84, crit: 15, critCap: 76, lck: 20, rare: true },
+    er_sushi: { role: "重砲突擊", hp: 770, atk: 108, def: 61, spd: 68, crit: 14, critCap: 68, lck: 10, rare: true },
+    er_truffle: { role: "高幸爆擊", hp: 750, atk: 88, def: 67, spd: 70, crit: 18, critCap: 68, lck: 22, rare: true },
+    er_hellpot: { role: "吸血不死", hp: 870, atk: 86, def: 79, spd: 54, crit: 12, critCap: 80, lck: 12, rare: true },
+    er_metal: { role: "重裝震波", hp: 880, atk: 92, def: 85, spd: 48, crit: 12, critCap: 86, lck: 10, rare: true },
+    er_cyber: { role: "高攻斬殺", hp: 710, atk: 110, def: 53, spd: 76, crit: 18, critCap: 88, lck: 11, rare: true },
+    er_vinyl: { role: "治療反制", hp: 870, atk: 76, def: 87, spd: 50, crit: 9, critCap: 64, lck: 19, rare: true },
+    er_sakura: { role: "血盾守園", hp: 850, atk: 82, def: 83, spd: 58, crit: 12, critCap: 76, lck: 15, rare: true },
+    er_moss: { role: "劇毒快攻", hp: 720, atk: 98, def: 57, spd: 84, crit: 16, critCap: 74, lck: 14, rare: true },
+    er_bloodmoon: { role: "幸運逆轉", hp: 790, atk: 90, def: 67, spd: 66, crit: 16, critCap: 86, lck: 21, rare: true },
+    er_sungod: { role: "極限狂戰", hp: 720, atk: 114, def: 49, spd: 74, crit: 19, critCap: 78, lck: 9, rare: true },
+    er_rose: { role: "高閃刺客", hp: 690, atk: 100, def: 53, spd: 89, crit: 18, critCap: 78, lck: 16, rare: true },
+    er_bard: { role: "巨盾守護", hp: 890, atk: 78, def: 85, spd: 52, crit: 10, critCap: 68, lck: 17, rare: true },
+    er_voidmage: { role: "不屈巨坦", hp: 910, atk: 80, def: 87, spd: 48, crit: 10, critCap: 84, lck: 14, rare: true },
+    er_tarot: { role: "灼炎狂砲", hp: 730, atk: 108, def: 55, spd: 72, crit: 17, critCap: 80, lck: 11, rare: true },
+    er_emerald: { role: "穩防毒師", hp: 850, atk: 84, def: 81, spd: 56, crit: 12, critCap: 78, lck: 14, rare: true },
+    er_crimson: { role: "吸血重戰", hp: 840, atk: 96, def: 75, spd: 58, crit: 13, critCap: 84, lck: 11, rare: true },
+    er_azuredrag: { role: "極速閃運", hp: 710, atk: 90, def: 59, spd: 88, crit: 16, critCap: 90, lck: 22, rare: true },
+    er_frostsea: { role: "冰壁反擊", hp: 900, atk: 76, def: 89, spd: 46, crit: 9, critCap: 70, lck: 15, rare: true },
+    er_jade: { role: "重裝暴擊", hp: 790, atk: 104, def: 67, spd: 62, crit: 18, critCap: 69, lck: 10, rare: true },
+    er_golddaruma: { role: "疾風突襲", hp: 710, atk: 102, def: 57, spd: 84, crit: 16, critCap: 64, lck: 12, rare: true },
+    er_meteor: { role: "高血穩守", hp: 880, atk: 78, def: 81, spd: 54, crit: 11, critCap: 80, lck: 16, rare: true },
+    er_oolong: { role: "極致暴攻", hp: 720, atk: 110, def: 51, spd: 74, crit: 18, critCap: 75, lck: 9, rare: true },
+    er_mistzen: { role: "敏捷遊俠", hp: 710, atk: 94, def: 59, spd: 86, crit: 15, critCap: 66, lck: 17, rare: true },
+    er_mirage: { role: "吸血重盾", hp: 860, atk: 84, def: 81, spd: 54, crit: 12, critCap: 76, lck: 13, rare: true },
+    er_admiral: { role: "福運指揮", hp: 770, atk: 84, def: 67, spd: 68, crit: 15, critCap: 74, lck: 23, rare: true },
+    er_pearl: { role: "超厚龜坦", hp: 940, atk: 76, def: 91, spd: 42, crit: 8, critCap: 62, lck: 13, rare: true },
+    er_auroraship: { role: "疾風連斬", hp: 700, atk: 102, def: 51, spd: 88, crit: 18, critCap: 86, lck: 14, rare: true }
+  };
+
+  (function buildV2Skills() {
+    const basicPrefix = {
+      fire:    ["赤焰","火球","餘燼","熱爪","焦炎","烈火","火星","燃尾","熾風","焚爪","赤蓮","爆燃","熔核","焰波","火羽","焦雷","赤芒","暖炎","熾牙","煌火"],
+      wood:    ["青藤","葉刃","貓草","露芽","木盾","荊棘","森息","花瓣","根縛","新芽","翠竹","落葉","青苔","藤鞭","森嵐","草針","綠光","芽息","花雨","林影"],
+      earth:   ["碎石","沙塵","岩甲","重踏","土壁","卵石","地鳴","砂暴","磐石","震爪","荒岩","金沙","玄武","厚土","地裂","峰影","石鋒","黃沙","礫雨","重嶽"],
+      water:   ["水花","潮汐","泡泡","浪爪","冰露","細雨","泉息","渦流","清波","霜牙","碧浪","寒霧","冰晶","雨簾","海湧","清泉","潮音","銀濤","浮冰","深波"],
+      thunder: ["電光","靜電","雷鳴","火花","麻痺","閃電","雷雲","電弧","霹靂","雷爪","紫電","蒼雷","高壓","磁暴","閃鳴","雷光","電脈","奔雷","驚電","霆牙"]
+    };
+    let idx = 0;
+    const ARCH_BY_KEY = {};
+    V2_ARCHETYPES.forEach((a) => { ARCH_BY_KEY[a.key] = a; });
+
+    // 依貓咪定位與屬性特徵產生專屬 70% 主軸 + 30% 反制技能池（令 88 隻貓各有特色，唔再千篇一律！）
+    function getFormSkillPool(fid) {
+      const p = V2_ELDER_PROFILES[fid] || null;
+      const roleTxt = p ? String(p.role || "") : "";
+      const el = V2_FORM_ELEMENTS[fid] || "earth";
+      const pick = (...keys) => keys.filter((k) => ARCH_BY_KEY[k]);
+
+      let primary = [];
+      let secondary = [];
+
+      // 依角色名稱定位細分專屬技軸
+      if (/聖癒|溫泉|治療|淨化|血牛|護佑/.test(roleTxt)) {
+        primary = pick("heal", "cleanse_heal", "shield", "buff_def", "debuff_atk", "counter");
+        secondary = pick("burn", "poison", "strike", "stun", "lifesteal");
+      } else if (/巨坦|龜坦|鐵壁|不倒|禪心|巨盾|不屈|冰壁|守園|高血/.test(roleTxt)) {
+        primary = pick("shield", "buff_def", "counter", "debuff_atk", "heal", "heavy");
+        secondary = pick("break_def", "stun", "cleanse_heal", "lifesteal", "strike");
+      } else if (/吸血|不死|重盾/.test(roleTxt)) {
+        primary = pick("lifesteal", "shield", "heal", "buff_def", "counter", "debuff_atk");
+        secondary = pick("heavy", "cleanse_heal", "poison", "burn", "execute");
+      } else if (/毒霧|劇毒|毒師|耗血/.test(roleTxt)) {
+        primary = pick("poison", "burn", "debuff_atk", "cleanse_heal", "shield", "lifesteal");
+        secondary = pick("execute", "stun", "dodge_strike", "heal", "break_def");
+      } else if (/灼燒|灼炎|烈焰|護盾灼/.test(roleTxt)) {
+        primary = pick("burn", "heavy", "break_def", "shield", "buff_atk", "execute");
+        secondary = pick("poison", "stun", "debuff_atk", "cleanse_heal", "strike");
+      } else if (/斬殺|處刑|拔刀|狂戰|狂攻|重砲|破甲|暴攻|暴擊|強襲|音爆/.test(roleTxt)) {
+        primary = pick("heavy", "execute", "break_def", "buff_atk", "buff_crit", "strike");
+        secondary = pick("multi2", "burn", "lifesteal", "stun", "dodge_strike");
+      } else if (/刺客|奇襲|疾風|閃避|閃影|游擊|遊俠|連打|連斬|突刺|突襲|極速/.test(roleTxt)) {
+        primary = pick("multi3", "multi2", "buff_spd", "dodge_strike", "buff_crit", "execute");
+        secondary = pick("poison", "stun", "break_def", "lifesteal", "strike");
+      } else if (/幸運|福運|賭徒|逆轉|預言|戲法|星軌|高幸/.test(roleTxt)) {
+        primary = pick("dodge_strike", "shield", "execute", "lifesteal", "buff_crit", "multi2");
+        secondary = pick("heavy", "break_def", "stun", "cleanse_heal", "counter");
+      } else if (/重裝|重戰|震波|艦隊|大將|尖兵|魔艦|法皇|統御/.test(roleTxt)) {
+        primary = pick("heavy", "break_def", "shield", "stun", "buff_atk", "counter");
+        secondary = pick("burn", "debuff_atk", "lifesteal", "strike", "multi2");
+      } else {
+        // 宗師／均衡／幼貓與成貓：依自身五行組合「攻守兼備」主軸，確保均衡流唔會缺輸出或續航
+        const elCore = {
+          fire:    pick("heavy", "execute", "shield", "lifesteal", "burn", "break_def"),
+          wood:    pick("shield", "lifesteal", "heal", "heavy", "poison", "counter"),
+          earth:   pick("shield", "heavy", "counter", "lifesteal", "debuff_atk", "execute"),
+          water:   pick("shield", "heal", "dodge_strike", "lifesteal", "heavy", "debuff_atk"),
+          thunder: pick("dodge_strike", "multi3", "shield", "execute", "lifesteal", "heavy")
+        }[el] || pick("shield", "heavy", "lifesteal", "execute", "counter", "debuff_atk");
+        primary = elCore;
+        secondary = pick("break_def", "buff_atk", "multi2", "cleanse_heal", "burn", "stun");
+      }
+      // 依形態序號輕微旋轉主軸起始順序，確保同定位嘅唔同貓咪亦有差異
+      const fidNum = V2_FORM_IDS.indexOf(fid) >= 0 ? V2_FORM_IDS.indexOf(fid) : 0;
+      const rotP = primary.map((_, k) => primary[(k + (fidNum % primary.length)) % primary.length]);
+      const rotS = secondary.map((_, k) => secondary[(k + (fidNum % secondary.length)) % secondary.length]);
+      return { primary: rotP, secondary: rotS };
+    }
+
+    // 100 個基本技能（每屬性 20 招）— 定價依實際威力 3 檔對齊，回復技劃一 65 金幣
+    for (const el of V2_ELEM_KEYS) {
+      for (let i = 0; i < 20; i++) {
+        const archIdx = (i + V2_ELEM_KEYS.indexOf(el) * 3) % V2_ARCHETYPES.length;
+        const arch = V2_ARCHETYPES[archIdx];
+        const tierMod = i % 5; // 0..4 => 0.92, 0.95, 0.98, 1.01, 1.04
+        const isFlatHeal = (arch.eff === "heal" || arch.eff === "cleanse_heal");
+        const basicCost = isFlatHeal ? 65 : (tierMod <= 1 ? 45 : (tierMod === 2 ? 60 : 75));
+        const sk = {
+          id: `b_${String(idx + 1).padStart(3, "0")}`,
+          idx,
+          name: `${basicPrefix[el][i]}${V2_EXT_SUFFIXES[(i + archIdx) % V2_EXT_SUFFIXES.length]}`,
+          element: el,
+          arch: arch.eff,
+          pow: Math.round(arch.pow * (0.92 + tierMod * 0.03)),
+          desc: arch.desc,
+          cost: basicCost,
+          owner: null
+        };
+        V2_BASIC_SKILLS.push(sk);
+        V2_ALL_SKILLS.push(sk);
+        V2_SKILL_BY_ID[sk.id] = sk;
+        idx++;
+      }
+    }
+    // 專屬技能僅限老年期貓神（72 隻 × 50 招 = 3,600 招，連同基本 100 招總計 3,700 招！）
+    // 幼年／成年期不再配置專屬技能；老年專屬技能依定位與特徵命名，定價對齊威力 3 檔（110/135/160，回復技劃一 135）
+    const ARCH_NAME_TAG = {
+      strike: "直擊", heavy: "重撃", multi2: "雙連", multi3: "三閃", shield: "護盾",
+      heal: "聖癒", lifesteal: "噬血", burn: "灼印", poison: "劇毒", stun: "震懾",
+      buff_atk: "鬥志", buff_def: "鐵壁", buff_spd: "疾風", buff_crit: "銳眼", break_def: "破甲",
+      debuff_atk: "威嚇", counter: "反撃", cleanse_heal: "淨化", execute: "斬殺", dodge_strike: "閃影"
+    };
+    for (const fid of V2_FORM_IDS) {
+      const fObj = EVO_TREE[fid] || {};
+      if (fObj.stage !== 3) {
+        V2_EXCL_SKILLS_BY_FORM[fid] = [];
+        continue;
+      }
+      const p = V2_ELDER_PROFILES[fid] || {};
+      const el = V2_FORM_ELEMENTS[fid] || "earth";
+      const baseWords = V2_FORM_THEMES[fid] || ["神貓","星芒","奧義","靈爪"];
+      const roleShort = String(p.role || "").replace(/^[✨]/, "").slice(0, 2);
+      const elderTitle = String(fObj.title || "").replace(/神貓|貓神|貓|皇|帝|王|大師/g, "").slice(0, 2);
+      const words = Array.from(new Set([...baseWords, roleShort, elderTitle].filter((x) => x && x.length >= 2)));
+      const stageBonus = 1.08;
+      const pool = getFormSkillPool(fid);
+      const list = [];
+      for (let j = 0; j < 50; j++) {
+        // 前 35 招為主軸專屬核心（70%），後 15 招為戰術反制配招（30%）
+        const archKey = (j < 35) ? pool.primary[j % pool.primary.length] : pool.secondary[(j - 35) % pool.secondary.length];
+        const arch = ARCH_BY_KEY[archKey] || V2_ARCHETYPES[j % V2_ARCHETYPES.length];
+        const w = words[j % words.length] || "神貓";
+        const aTag = ARCH_NAME_TAG[arch.eff] || "";
+        const ELDER_SFX = ["奧義","秘傳","真意","神威","星落","流光","蒼穹","煌耀","歸元","絕影","鎮魂","嘯月","破浪","極刃","金鐘","霜牙","雷鳴","穹嵐","逆麟","幻牙"];
+        const sfxWord = ELDER_SFX[(j * 3 + (V2_FORM_IDS.indexOf(fid) % 7)) % ELDER_SFX.length];
+        const skName = (j % 2 === 0) ? `${w}${aTag}·${sfxWord}` : `${w}${aTag}${sfxWord}`;
+        const elUse = (j % 17 === 16) ? V2_ELEM_KEYS[(V2_ELEM_KEYS.indexOf(el) + (j % 4) + 1) % 5] : el;
+        const pTier = Math.floor(j / 20); // 0 => 0.96x, 1 => 1.00x, 2 => 1.04x
+        const isFlatHeal = (arch.eff === "heal" || arch.eff === "cleanse_heal");
+        const exclCost = isFlatHeal ? 135 : (pTier === 0 ? 110 : (pTier === 1 ? 135 : 160));
+        const sk = {
+          id: `x_${fid}_${String(j + 1).padStart(2, "0")}`,
+          idx,
+          name: skName,
+          element: elUse,
+          arch: arch.eff,
+          pow: Math.round(arch.pow * stageBonus * (0.96 + pTier * 0.04)),
+          desc: arch.desc,
+          cost: exclCost,
+          owner: fid
+        };
+        list.push(sk);
+        V2_ALL_SKILLS.push(sk);
+        V2_SKILL_BY_ID[sk.id] = sk;
+        idx++;
+      }
+      V2_EXCL_SKILLS_BY_FORM[fid] = list;
+    }
+  })();
+
+  // 確保 V2 欄位存在（100% 向下兼容 V1 存檔）
+  function ensureV2State(st) {
+    if (!st) return;
+    if (!st.statPotions || typeof st.statPotions !== "object") {
+      st.statPotions = { hp: 0, atk: 0, def: 0, spd: 0, crit: 0, lck: 0 };
+    }
+    if (!st.statPotionBonus || typeof st.statPotionBonus !== "object") {
+      st.statPotionBonus = { hp: 0, atk: 0, def: 0, spd: 0, crit: 0, lck: 0 };
+    }
+    // 開局 0/4 技能，唔會隨機塞技能，由玩家自己揀嚟買與裝備
+    if (!Array.isArray(st.ownedSkills)) st.ownedSkills = [];
+    if (!Array.isArray(st.equippedSkills)) st.equippedSkills = [];
+  }
+
+  // 培育習慣 → 貓咪戰鬥屬性（不同養法養出唔同流派！）
+
+
+  function getV2FormRole(formId) {
+    if (V2_ELDER_PROFILES[formId]) return (V2_ELDER_PROFILES[formId].rare ? "✨" : "") + V2_ELDER_PROFILES[formId].role;
+    const f = EVO_TREE[formId] || {};
+    return f.stage === 2 ? "成長進階" : "萌新幼貓";
+  }
+
+  // 每隻貓專屬 CRIT 上限（60%–90%，依屬性、性格與形態個性而異）
+  function getV2CritCap(formId) {
+    if (V2_ELDER_PROFILES[formId]?.critCap) return V2_ELDER_PROFILES[formId].critCap;
+    const f = EVO_TREE[formId] || {};
+    const el = V2_FORM_ELEMENTS[formId] || "earth";
+    const elBase = { thunder: 80, fire: 76, wood: 72, water: 68, earth: 64 }[el] || 70;
+    const pTxt = String((f.personality || "") + (f.title || ""));
+    let mod = 0;
+    if (/暴躁|傲嬌|怪盜|忍者|浪客|刺|狂|辣|搖滾|驚雷|墮|霸|魔/.test(pTxt)) mod += 6;
+    else if (/溫柔|療癒|佛系|軟|懶|平靜|靜|禪|暖|睡|圓|甜/.test(pTxt)) mod -= 4;
+    const hVal = V2_FORM_IDS.indexOf(formId) >= 0 ? V2_FORM_IDS.indexOf(formId) : 0;
+    const jitter = ((hVal * 7) % 9) - 4; // -4..+4
+    return Math.max(60, Math.min(90, elBase + mod + jitter));
+  }
+
+  function computeV2Stats(formId, habits, potionBonus) {
+    const f = EVO_TREE[formId] || { stage: 3 };
+    const hb = habits || {};
+    const feeds = hb.feeds || 0, plays = hb.plays || 0, baths = hb.baths || 0;
+    const chats = hb.chats || 0, praises = hb.praises || 0, scolds = hb.scolds || 0, sleeps = hb.sleeps || 0;
+    const ep = V2_ELDER_PROFILES[formId];
+    const hVal = V2_FORM_IDS.indexOf(formId) >= 0 ? V2_FORM_IDS.indexOf(formId) : 0;
+    const baseHP   = ep ? ep.hp  : ((f.stage === 2 ? 660 : 540) + ((hVal * 13) % 50));
+    const baseATK  = ep ? ep.atk : ((f.stage === 2 ? 78  : 64)  + ((hVal * 7)  % 14));
+    const baseDEF  = ep ? ep.def : ((f.stage === 2 ? 56  : 46)  + ((hVal * 11) % 12));
+    const baseSPD  = ep ? ep.spd  : ((f.stage === 2 ? 58  : 50)  + ((hVal * 5)  % 12));
+    const baseCRIT = ep ? ep.crit : (10 + ((hVal * 3) % 5));
+    const baseLCK  = ep ? ep.lck  : 8;
+    const pb = potionBonus || {};
+
+    // 培育習慣 7 項全部具雙向取捨（高自由度無上限，每種養法都有優缺點）
+    const hp   = Math.round(Math.max(460, baseHP   + feeds * 6.5 + sleeps * 5.5 + plays * 1.0 - chats * 1.5 + (pb.hp || 0)));
+    const atk  = Math.round(Math.max(48,  baseATK  + plays * 0.9 + praises * 0.45 + scolds * 1.5 - sleeps * 0.35 - baths * 0.35 + (pb.atk || 0)));
+    const def  = Math.round(Math.max(36,  baseDEF  + baths * 1.8 + sleeps * 1.3 + feeds * 0.6 + chats * 0.3 - plays * 0.35 - praises * 0.4 - scolds * 0.7 + (pb.def || 0)));
+    const spd  = Math.round(Math.max(38,  baseSPD  + plays * 0.9 + baths * 0.4 - feeds * 0.25 + (pb.spd || 0)));
+    const critCap = getV2CritCap(formId);
+    const crit = Math.round(Math.min(critCap, Math.max(8, baseCRIT + chats * 0.45 + praises * 0.45 + scolds * 0.3 + baths * 0.15 + (pb.crit || 0))));
+    const lck  = Math.round(Math.max(6,   baseLCK  + chats * 0.65 + praises * 0.45 + sleeps * 0.35 - scolds * 0.2 + (pb.lck || 0)));
+    return { hp, atk, def, spd, crit, lck };
+  }
+
+  function buildV2CatSnapshot(st) {
+    ensureV2State(st);
+    const formId = st.currentFormId || "k_fluffy";
+    const element = V2_FORM_ELEMENTS[formId] || "earth";
+    const stats = computeV2Stats(formId, st.habits, st.statPotionBonus);
+    const eq = (st.equippedSkills || []).filter((id) => V2_SKILL_BY_ID[id]).slice(0, 4);
+    const potionsTotal = Object.values(st.statPotions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    return { formId, element, stats, equippedSkills: eq, potionsTotal, statPotions: Object.assign({}, st.statPotions) };
+  }
+
+  function getHallFighterSnapshot(entry) {
+    if (entry && entry.v2 && entry.v2.stats) {
+      return {
+        name: entry.name || entry.title || "貓神",
+        formId: entry.v2.formId || entry.evoForm || "e_emperor",
+        element: entry.v2.element || V2_FORM_ELEMENTS[entry.evoForm] || "earth",
+        stats: entry.v2.stats,
+        equippedSkills: (entry.v2.equippedSkills || []).filter((id) => V2_SKILL_BY_ID[id]).slice(0, 4),
+        potionsTotal: entry.v2.potionsTotal || 0,
+        equippedHat: entry.equippedHat || ""
+      };
+    }
+    // 兼容舊 V1 貓神榜紀錄
+    const fid = entry?.evoForm && EVO_TREE[entry.evoForm] ? entry.evoForm : "e_emperor";
+    const el = V2_FORM_ELEMENTS[fid] || "earth";
+    const baseEq = [
+      (V2_EXCL_SKILLS_BY_FORM[fid]?.[0]?.id || "b_001"),
+      (V2_EXCL_SKILLS_BY_FORM[fid]?.[4]?.id || "b_011"),
+      (V2_EXCL_SKILLS_BY_FORM[fid]?.[7]?.id || "b_021"),
+      (V2_EXCL_SKILLS_BY_FORM[fid]?.[14]?.id || "b_031")
+    ];
+    return {
+      name: entry?.name || entry?.title || EVO_TREE[fid].title,
+      formId: fid,
+      element: el,
+      stats: computeV2Stats(fid, { feeds: 6, plays: 6, baths: 5, chats: 4, praises: 4, sleeps: 2, scolds: 0 }, {}),
+      equippedSkills: baseEq,
+      potionsTotal: 0
+    };
+  }
+
+  // ------------------------------------------------------------------
+  // 隨機屬性藥水（一兩支藥水可能唔會有對戰實質影響）
+  // ------------------------------------------------------------------
+  const V2_STAT_POTIONS = [
+    { key: "hp",   icon: "❤️", name: "體魄精華液",   desc: "隨機提升 HP（+2~8／+16~26／+32~46）" },
+    { key: "atk",  icon: "⚔️", name: "猛爪催化劑",   desc: "隨機提升 攻擊（+0~1／+2~4／+5~8）" },
+    { key: "def",  icon: "🛡️", name: "玄甲鍛骨水",   desc: "隨機提升 防禦（+0~1／+2~4／+5~8）" },
+    { key: "spd",  icon: "💨", name: "疾影輕身露",   desc: "隨機提升 速度（+0~1／+2~4／+5~8）" },
+    { key: "crit", icon: "🎯", name: "銳眼秘藥",     desc: "隨機提升 暴擊（+0~1／+2~3／+4~6）" },
+    { key: "lck",  icon: "🍀", name: "四葉幸運露",   desc: "隨機提升 幸運（+0~1／+2~3／+4~6）" }
+  ];
+  // V2：屬性藥水與培育屬性均不設上限；48h 重度玩家預算可購 25–30 枝（20 + 已購數 × 7）
+
+  function getV2PotionPrice(totalBought) {
+    return 20 + totalBought * 7;
+  }
+
+  function rollV2PotionGain(statKey) {
+    const r = Math.random();
+    if (statKey === "hp") {
+      if (r < 0.35) return { tier: "微量吸收", delta: 2 + Math.floor(Math.random() * 7) };    // 2..8
+      if (r < 0.80) return { tier: "穩定吸收", delta: 16 + Math.floor(Math.random() * 11) };  // 16..26
+      return { tier: "神效暴走！", delta: 32 + Math.floor(Math.random() * 15) };              // 32..46
+    }
+    if (statKey === "crit" || statKey === "lck") {
+      if (r < 0.35) return { tier: "微量吸收", delta: Math.random() < 0.55 ? 0 : 1 };        // 0..1
+      if (r < 0.80) return { tier: "穩定吸收", delta: 2 + Math.floor(Math.random() * 2) };   // 2..3
+      return { tier: "神效暴走！", delta: 4 + Math.floor(Math.random() * 3) };               // 4..6
+    }
+    if (r < 0.35) return { tier: "微量吸收", delta: Math.random() < 0.5 ? 0 : 1 };          // 0..1
+    if (r < 0.80) return { tier: "穩定吸收", delta: 2 + Math.floor(Math.random() * 3) };     // 2..4
+    return { tier: "神效暴走！", delta: 5 + Math.floor(Math.random() * 4) };                 // 5..8
+  }
+
+  // ------------------------------------------------------------------
+  // No-Server Base62 短碼編解碼（含校驗碼＋合理上限檢查）
+  // ------------------------------------------------------------------
+  const B62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  function bytesToBase62(bytes) {
+    let n = 0n;
+    for (const b of bytes) n = (n << 8n) | BigInt(b);
+    if (n === 0n) return "0";
+    let out = "";
+    while (n > 0n) { out = B62[Number(n % 62n)] + out; n /= 62n; }
+    return out;
+  }
+  function base62ToBytes(str, expectedLen) {
+    let n = 0n;
+    for (const ch of str) {
+      const i = B62.indexOf(ch);
+      if (i < 0) return null;
+      n = n * 62n + BigInt(i);
+    }
+    const bytes = new Uint8Array(expectedLen);
+    for (let i = expectedLen - 1; i >= 0; i--) {
+      bytes[i] = Number(n & 255n);
+      n >>= 8n;
+    }
+    return n === 0n ? bytes : null;
+  }
+  function calcV2Checksum(bitsArr) {
+    let sum = 23;
+    for (let i = 0; i < bitsArr.length; i++) sum = (sum * 31 + bitsArr[i] + i) & 255;
+    return sum;
+  }
+  function encodeBattleCode(snap) {
+    const fIdx = Math.max(0, V2_FORM_IDS.indexOf(snap.formId));
+    const eIdx = Math.max(0, V2_ELEM_KEYS.indexOf(snap.element));
+    const s = snap.stats || {};
+    const eq = (snap.equippedSkills || []).slice(0, 4);
+    // 13-bit 技能索引（8191 代表「空位」）
+    const sIdx = [0, 1, 2, 3].map((k) => (eq[k] && V2_SKILL_BY_ID[eq[k]]) ? V2_SKILL_BY_ID[eq[k]].idx : 8191);
+    const u16 = (v) => { const n = Math.max(0, Math.min(65535, Math.round(Number(v) || 0))); return [(n >> 8) & 255, n & 255]; };
+    // pack 4 x 13-bit = 52 bits into 7 bytes
+    let bits = 0n;
+    for (let k = 0; k < 4; k++) bits = (bits << 13n) | BigInt(sIdx[k] & 8191);
+    bits <<= 4n; // align to 56 bits (7 bytes)
+    const skBytes = [];
+    for (let i = 6; i >= 0; i--) skBytes[i] = Number((bits >> BigInt((6 - i) * 8)) & 255n);
+    const bytes = [
+      5,                                              // version = 5（8-bit 形態 + uint8 藥水數 0-255 + uint16 屬性 + 13-bit 技能）
+      fIdx & 255,
+      eIdx & 7,
+      ...u16(s.hp || 760),
+      ...u16(s.atk || 88),
+      ...u16(s.def || 66),
+      ...u16(s.spd || 64),
+      ...u16(s.crit || 10),
+      ...u16(s.lck || 8),
+      ...skBytes,
+      Math.max(0, Math.min(255, Math.round(snap.potionsTotal || 0)))
+    ];
+    bytes.push(calcV2Checksum(bytes));
+    return "NP2-" + bytesToBase62(bytes);
+  }
+  function decodeBattleCode(raw) {
+    const clean = String(raw || "").trim().replace(/\s+/g, "");
+    if (!clean.startsWith("NP2-")) return { ok: false, err: "短碼須以 NP2- 開頭" };
+    const body = clean.slice(4);
+
+    // 優先解碼最新版 24 bytes（v5：88 形態 + uint8 藥水數 0-255 + uint16 無上限屬性 + 3,700 招技能 + 空位支援）
+    const bytes24 = base62ToBytes(body, 24);
+    if (bytes24 && bytes24[0] === 5) {
+      const payload = Array.from(bytes24.slice(0, 23));
+      if (calcV2Checksum(payload) !== bytes24[23]) return { ok: false, err: "校驗碼錯誤（可能有打錯字）" };
+      const fIdx = payload[1];
+      if (fIdx >= V2_FORM_IDS.length) return { ok: false, err: "形態編號異常" };
+      const eIdx = payload[2] & 7;
+      if (eIdx >= V2_ELEM_KEYS.length) return { ok: false, err: "屬性編號異常" };
+      const r16 = (i) => (payload[i] << 8) | payload[i + 1];
+      const hp = r16(3), atk = r16(5), def = r16(7), spd = r16(9), crit = r16(11), lck = r16(13);
+      if (hp < 100) return { ok: false, err: "數值異常" };
+      let bits = 0n;
+      for (let i = 15; i <= 21; i++) bits = (bits << 8n) | BigInt(payload[i]);
+      bits >>= 4n;
+      const eq = [];
+      for (let k = 3; k >= 0; k--) {
+        const sVal = Number(bits & 8191n);
+        bits >>= 13n;
+        if (sVal !== 8191 && V2_ALL_SKILLS[sVal]) eq.unshift(V2_ALL_SKILLS[sVal].id);
+      }
+      const potionsTotal = payload[22];
+      const formId = V2_FORM_IDS[fIdx];
+      return {
+        ok: true,
+        cat: { name: EVO_TREE[formId].title, formId, element: V2_ELEM_KEYS[eIdx], stats: { hp, atk, def, spd, crit, lck }, equippedSkills: eq, potionsTotal }
+      };
+    }
+
+    // 兼容舊版 23 bytes（v4）
+    const bytes23 = base62ToBytes(body, 23);
+    if (bytes23 && bytes23[0] === 4) {
+      const payload = Array.from(bytes23.slice(0, 22));
+      if (calcV2Checksum(payload) !== bytes23[22]) return { ok: false, err: "校驗碼錯誤（可能有打錯字）" };
+      const fIdx = payload[1];
+      if (fIdx >= V2_FORM_IDS.length) return { ok: false, err: "形態編號異常" };
+      const eIdx = (payload[2] >> 4) & 7;
+      const potionsTotal = payload[2] & 15;
+      if (eIdx >= V2_ELEM_KEYS.length) return { ok: false, err: "屬性編號異常" };
+      const r16 = (i) => (payload[i] << 8) | payload[i + 1];
+      const hp = r16(3), atk = r16(5), def = r16(7), spd = r16(9), crit = r16(11), lck = r16(13);
+      if (hp < 100) return { ok: false, err: "數值異常" };
+      let bits = 0n;
+      for (let i = 15; i <= 21; i++) bits = (bits << 8n) | BigInt(payload[i]);
+      bits >>= 4n;
+      const eq = [];
+      for (let k = 3; k >= 0; k--) {
+        const sVal = Number(bits & 8191n);
+        bits >>= 13n;
+        if (sVal !== 8191 && V2_ALL_SKILLS[sVal]) eq.unshift(V2_ALL_SKILLS[sVal].id);
+      }
+      const formId = V2_FORM_IDS[fIdx];
+      return {
+        ok: true,
+        cat: { name: EVO_TREE[formId].title, formId, element: V2_ELEM_KEYS[eIdx], stats: { hp, atk, def, spd, crit, lck }, equippedSkills: eq, potionsTotal }
+      };
+    }
+
+    // 兼容舊版 22 bytes（v3）
+    const bytes22 = base62ToBytes(body, 22);
+    if (bytes22 && bytes22[0] === 3) {
+      const payload = Array.from(bytes22.slice(0, 21));
+      if (calcV2Checksum(payload) !== bytes22[21]) return { ok: false, err: "校驗碼錯誤" };
+      const fIdx = payload[1];
+      if (fIdx >= V2_FORM_IDS.length) return { ok: false, err: "形態編號異常" };
+      const eIdx = (payload[2] >> 4) & 7;
+      const potionsTotal = payload[2] & 15;
+      const r16 = (i) => (payload[i] << 8) | payload[i + 1];
+      const hp = r16(3), atk = r16(5), def = r16(7), spd = r16(9), crit = r16(11), lck = r16(13);
+      const i0 = (payload[15] << 3) | (payload[16] >> 5);
+      const i1 = ((payload[16] & 31) << 6) | (payload[17] >> 2);
+      const i2 = ((payload[17] & 3) << 9) | (payload[18] << 1) | (payload[19] >> 7);
+      const i3 = ((payload[19] & 127) << 4) | (payload[20] >> 4);
+      const eq = [i0, i1, i2, i3].map((k) => V2_ALL_SKILLS[k]?.id).filter(Boolean);
+      const formId = V2_FORM_IDS[fIdx];
+      return {
+        ok: true,
+        cat: { name: EVO_TREE[formId].title, formId, element: V2_ELEM_KEYS[eIdx], stats: { hp, atk, def, spd, crit, lck }, equippedSkills: eq, potionsTotal }
+      };
+    }
+
+    // 兼容舊版 16 bytes（v2）
+    const bytes = base62ToBytes(body, 16);
+    if (!bytes) return { ok: false, err: "短碼格式無效" };
+    const payload = Array.from(bytes.slice(0, 15));
+    if (calcV2Checksum(payload) !== bytes[15]) return { ok: false, err: "校驗碼錯誤" };
+    if (payload[0] !== 2) return { ok: false, err: "版本唔相容" };
+    const fIdx = payload[1];
+    if (fIdx >= V2_FORM_IDS.length) return { ok: false, err: "形態編號異常" };
+    const eIdx = (payload[2] >> 4) & 7;
+    const potionsTotal = payload[2] & 15;
+    const hp = payload[3] * 10, atk = payload[4], def = payload[5], spd = payload[6], crit = payload[7], lck = payload[8];
+    const i0 = (payload[9] << 3) | (payload[10] >> 5);
+    const i1 = ((payload[10] & 31) << 6) | (payload[11] >> 2);
+    const i2 = ((payload[11] & 3) << 9) | (payload[12] << 1) | (payload[13] >> 7);
+    const i3 = ((payload[13] & 127) << 4) | (payload[14] >> 4);
+    const eq = [i0, i1, i2, i3].map((k) => V2_ALL_SKILLS[k]?.id).filter(Boolean);
+    const formId = V2_FORM_IDS[fIdx];
+    return {
+      ok: true,
+      cat: { name: EVO_TREE[formId].title, formId, element: V2_ELEM_KEYS[eIdx], stats: { hp, atk, def, spd, crit, lck }, equippedSkills: eq, potionsTotal }
+    };
+  }
+
+  // 確定性亂數（Mulberry32）
+  function hashSeedStr(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function makeRng(seed) {
+    let t = seed >>> 0;
+    return () => {
+      t = (t + 0x6D2B79F5) >>> 0;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ------------------------------------------------------------------
+  // 戰鬥模擬引擎（無回合上限＋20回合後激戰衰減、屬性相剋＋策略效果＋低數值爆冷空間）
+  // ------------------------------------------------------------------
+  function v2PowerScore(s) {
+    return (s.hp || 760) / 9 + (s.atk || 88) * 0.72 + (s.def || 66) * 1.15 + (s.spd || 64) * 0.90 + (s.crit || 10) * 1.25 + (s.lck || 10) * 1.05;
+  }
+
+  function simulateV2Battle(rawA, rawB, seedStr = "") {
+    const rng = makeRng(hashSeedStr(seedStr || (rawA.formId + ":" + rawB.formId + ":" + rawA.stats.hp + ":" + rawB.stats.hp)));
+    const initF = (src, side) => ({
+      side,
+      name: src.name || EVO_TREE[src.formId]?.title || "貓神",
+      formId: src.formId,
+      element: src.element || V2_FORM_ELEMENTS[src.formId] || "earth",
+      maxHp: src.stats.hp,
+      hp: src.stats.hp,
+      atk: src.stats.atk,
+      def: src.stats.def,
+      spd: src.stats.spd,
+      crit: src.stats.crit,
+      lck: src.stats.lck,
+      shield: 0,
+      burn: 0, poison: 0, stun: 0,
+      atkBuff: 0, defBuff: 0, spdBuff: 0, critBuff: 0,
+      defBreak: 0, atkDown: 0, counter: 0, dodgeUp: 0,
+      skills: (src.equippedSkills || []).map((id) => V2_SKILL_BY_ID[id]).filter(Boolean)
+    });
+    const A = initF(rawA, "A");
+    const B = initF(rawB, "B");
+    const bareClaw = (el) => ({ id: "bare_claw", name: "貓爪拍拍", element: el, arch: "strike", pow: 55, desc: "未裝技能時嘅基礎拍擊" });
+    if (!A.skills.length) A.skills = [bareClaw(A.element)];
+    if (!B.skills.length) B.skills = [bareClaw(B.element)];
+
+    // 配招共鳴：鼓勵「基本＋專屬」混搭（減少純 4 基或純 4 專）
+    const calcMixSyn = (skills) => {
+      if (skills.length !== 4) return { mult: 1.0, label: "" };
+      const exclCnt = skills.filter((s) => !!s.owner).length;
+      if (exclCnt === 2) return { mult: 1.08, label: "⚖️完美共鳴(2基2專 攻防+8%)" };
+      if (exclCnt === 1 || exclCnt === 3) return { mult: 1.04, label: `✨混搭共鳴(${4 - exclCnt}基${exclCnt}專 攻防+4%)` };
+      return { mult: 1.0, label: "" };
+    };
+    const synA = calcMixSyn(A.skills);
+    const synB = calcMixSyn(B.skills);
+    A.synMult = synA.mult; A.synLabel = synA.label;
+    B.synMult = synB.mult; B.synLabel = synB.label;
+
+    // 取消重複放大的數值加成（edge=1.0），令真實六維屬性與技能流派同樣重要！
+    const edgeA = 1.0;
+    const edgeB = 1.0;
+
+    const log = [];
+    const SAFETY_MAX_TURNS = 500;
+    let turn = 0;
+
+    function snapStatus(f) {
+      const s = [];
+      if (f.shield > 0) s.push({ k: "shield", t: `🛡${f.shield}` });
+      if (f.burn > 0) s.push({ k: "burn", t: `🔥灼` });
+      if (f.poison > 0) s.push({ k: "poison", t: `☠毒` });
+      if (f.stun > 0) s.push({ k: "stun", t: `💫暈` });
+      if (f.atkBuff > 0) s.push({ k: "buff", t: `攻↑` });
+      if (f.defBuff > 0) s.push({ k: "buff", t: `防↑` });
+      if (f.spdBuff > 0) s.push({ k: "buff", t: `速↑` });
+      if (f.critBuff > 0) s.push({ k: "buff", t: `暴↑` });
+      if (f.defBreak > 0) s.push({ k: "debuff", t: `破防` });
+      if (f.atkDown > 0) s.push({ k: "debuff", t: `壓制` });
+      return s;
+    }
+
+    function pushEv(ev) {
+      log.push({
+        turn,
+        hpA: A.hp, hpB: B.hp, shA: A.shield, shB: B.shield,
+        stA: snapStatus(A), stB: snapStatus(B),
+        ...ev
+      });
+    }
+
+    function elemMult(skEl, defEl) {
+      if (V2_ELEMENTS[skEl]?.beats === defEl) return 1.08;
+      if (V2_ELEMENTS[defEl]?.beats === skEl) return 0.93;
+      return 1.0;
+    }
+
+    function takeDot(f) {
+      if (f.burn > 0) {
+        const d = Math.max(12, Math.round(f.maxHp * 0.030));
+        f.hp = Math.max(0, f.hp - d); f.burn--;
+        pushEv({ side: f.side, hit: f.side, skEl: "fire", dmg: d, kind: "dot", text: `🔥 ${f.name} 受到灼燒傷害 -${d}！` });
+      }
+      if (f.poison > 0 && f.hp > 0) {
+        const d = Math.max(10, Math.round(f.maxHp * 0.027));
+        f.hp = Math.max(0, f.hp - d); f.poison--;
+        pushEv({ side: f.side, hit: f.side, skEl: "thunder", dmg: d, kind: "dot", text: `☠️ ${f.name} 劇毒發作 -${d}！` });
+      }
+    }
+
+    function dealDmg(atkF, defF, mult, skEl, isMulti = false) {
+      const dodgeChance = Math.min(0.42, 0.02 + Math.max(0, defF.spd - atkF.spd) * 0.0032 + (defF.spdBuff > 0 ? 0.14 : 0) + (defF.dodgeUp > 0 ? 0.18 : 0) + defF.lck * 0.0028);
+      if (rng() < dodgeChance) {
+        if (defF.dodgeUp > 0) defF.dodgeUp = 0;
+        return { dodged: true, dmg: 0, absorbed: 0, crit: false, em: 1 };
+      }
+      const effAtk = atkF.atk * (atkF.synMult || 1) * (atkF.atkBuff > 0 ? 1.24 : 1) * (atkF.atkDown > 0 ? 0.78 : 1);
+      const effDef = defF.def * (defF.synMult || 1) * (defF.defBuff > 0 ? 1.28 : 1) * (defF.defBreak > 0 ? 0.76 : 1);
+      const em = elemMult(skEl, defF.element);
+      const critCapBattle = getV2CritCap(atkF.formId) / 100;
+      const critChance = Math.min(critCapBattle, (atkF.crit + atkF.lck * 0.12 + (atkF.critBuff > 0 ? 20 : 0)) / 100);
+      const isCrit = rng() < critChance;
+      const variance = 0.92 + rng() * 0.16;
+      const edge = atkF.side === "A" ? edgeA : edgeB;
+      const fatigueMul = turn > 26 ? (1 + (turn - 26) * 0.06) : 1;
+      let dmg = Math.max(8, Math.round((effAtk * mult * 1.58 * edge * fatigueMul) * (100 / (100 + effDef * 1.10)) * em * (isCrit ? 1.90 : 1) * variance));
+      let absorbed = 0;
+      if (defF.shield > 0) {
+        absorbed = Math.min(defF.shield, dmg);
+        defF.shield -= absorbed;
+        dmg -= absorbed;
+      }
+      defF.hp = Math.max(0, defF.hp - dmg);
+      if (defF.counter > 0 && defF.hp > 0 && (dmg + absorbed) > 0) {
+        const baseRef = dmg > 0 ? dmg : Math.round(absorbed * 0.5);
+        const ref = Math.max(8, Math.round(baseRef * (isMulti ? 0.56 * 0.45 : 0.56)));
+        atkF.hp = Math.max(0, atkF.hp - ref);
+        if (!isMulti) defF.counter = 0;
+        pushEv({ side: defF.side, hit: atkF.side, skEl: defF.element, dmg: ref, kind: "counter", text: `↩️ ${defF.name} 反擊反彈 ${atkF.name} -${ref} HP！` });
+      }
+      return { dodged: false, dmg, absorbed, crit: isCrit, em };
+    }
+
+    function pickSkill(att) {
+      const hpRatio = att.hp / att.maxHp;
+      const baseIdx = (turn - 1) % att.skills.length;
+      if (hpRatio > 0.78) {
+        const atkSk = att.skills.filter((s) => s.arch !== "heal" && s.arch !== "cleanse_heal");
+        if (atkSk.length) return atkSk[baseIdx % atkSk.length];
+      }
+      return att.skills[baseIdx];
+    }
+
+    function act(att, def) {
+      if (att.hp <= 0 || def.hp <= 0) return;
+      takeDot(att);
+      if (att.hp <= 0) return;
+      if (att.stun > 0) {
+        att.stun--;
+        pushEv({ side: att.side, kind: "stun", text: `💫 ${att.name} 暈眩中，本回合無法動彈！` });
+        return;
+      }
+      const sk = pickSkill(att);
+      const emTag = (em) => em > 1 ? " 效果絕佳！" : (em < 1 ? " 效果不大⋯" : "");
+      if (sk.arch === "heal" || sk.arch === "cleanse_heal") {
+        if (sk.arch === "cleanse_heal") { att.burn = 0; att.poison = 0; att.defBreak = 0; att.atkDown = 0; }
+        const healDecay = turn > 26 ? Math.max(0.25, 1 - (turn - 26) * 0.04) : 1;
+        const hAmt = Math.round(att.maxHp * (sk.arch === "heal" ? 0.132 : 0.13) * healDecay);
+        att.hp = Math.min(att.maxHp, att.hp + hAmt);
+        pushEv({ side: att.side, heal: hAmt, skEl: sk.element, skArch: sk.arch, skName: sk.name, kind: "heal", text: `「${att.name}」使出了 ${sk.name}！回復 +${hAmt} HP！` });
+      } else if (sk.arch === "multi2" || sk.arch === "multi3") {
+        const hits = sk.arch === "multi3" ? 3 : 2;
+        let tot = 0, cr = false, emv = 1;
+        for (let h = 0; h < hits && def.hp > 0; h++) {
+          const r = dealDmg(att, def, sk.pow / 100, sk.element, true);
+          tot += r.dmg; if (r.crit) cr = true; emv = r.em;
+        }
+        if (def.counter > 0) def.counter = 0;
+        pushEv({ side: att.side, hit: def.side, skEl: sk.element, skArch: sk.arch, skName: sk.name, dmg: tot, crit: cr, em: emv, kind: "attack", text: `「${att.name}」使出了 ${sk.name}（${hits}連擊）！${emTag(emv)}${cr ? " 擊中要害！" : ""} (-${tot})` });
+      } else {
+        let powMult = (sk.pow || 80) / 100;
+        if (sk.arch === "execute" && def.hp / def.maxHp < 0.42) powMult *= 1.55;
+        const r = dealDmg(att, def, powMult, sk.element, false);
+        let extra = "";
+        if (r.dodged) {
+          pushEv({ side: att.side, dodged: def.side, skEl: sk.element, skArch: sk.arch, skName: sk.name, kind: "dodge", text: `「${att.name}」使出了 ${sk.name}！但被 ${def.name} 靈巧閃開了！` });
+        } else {
+          if (sk.arch === "shield") { const shDecay = turn > 26 ? Math.max(0.25, 1 - (turn - 26) * 0.04) : 1; const sh = Math.round(att.maxHp * 0.092 * shDecay); att.shield += sh; extra += ` 護盾+${sh}`; }
+          if (sk.arch === "lifesteal" && r.dmg > 0) { const ls = Math.round(r.dmg * 0.40); att.hp = Math.min(att.maxHp, att.hp + ls); extra += ` 吸取+${ls}`; }
+          if (sk.arch === "burn") { def.burn = 2; extra += " 灼燒！"; }
+          if (sk.arch === "poison") { def.poison = 2; extra += " 中毒！"; }
+          if (sk.arch === "stun" && rng() < 0.20) { def.stun = 1; extra += " 暈眩！"; }
+          if (sk.arch === "buff_atk") { att.atkBuff = 3; extra += " 攻擊↑"; }
+          if (sk.arch === "buff_def") { att.defBuff = 3; extra += " 防禦↑"; }
+          if (sk.arch === "buff_spd") { att.spdBuff = 3; extra += " 閃避↑"; }
+          if (sk.arch === "buff_crit") { att.critBuff = 3; extra += " 暴擊↑"; }
+          if (sk.arch === "break_def" || (sk.arch === "heavy" && rng() < 0.15)) { def.defBreak = 3; extra += " 破防！"; }
+          if (sk.arch === "debuff_atk") { def.atkDown = 3; extra += " 壓制！"; }
+          if (sk.arch === "counter") { att.counter = 1; extra += " 反擊架勢！"; }
+          if (sk.arch === "dodge_strike") { att.dodgeUp = 1; extra += " 閃影！"; }
+          const shTxt = r.absorbed > 0 ? `（盾抵${r.absorbed}）` : "";
+          pushEv({ side: att.side, hit: def.side, skEl: sk.element, skArch: sk.arch, skName: sk.name, dmg: r.dmg, crit: r.crit, em: r.em, kind: "attack", text: `「${att.name}」使出了 ${sk.name}！${emTag(r.em)}${r.crit ? " 擊中要害！" : ""} (-${r.dmg}${shTxt})${extra}` });
+        }
+      }
+      ["atkBuff","defBuff","spdBuff","critBuff","defBreak","atkDown"].forEach((k) => { if (att[k] > 0) att[k]--; });
+    }
+
+    while (turn < SAFETY_MAX_TURNS && A.hp > 0 && B.hp > 0) {
+      turn++;
+      const aFirst = (A.spd + rng() * 8) >= (B.spd + rng() * 8);
+      if (aFirst) { act(A, B); if (B.hp > 0 && A.hp > 0) act(B, A); }
+      else { act(B, A); if (A.hp > 0 && B.hp > 0) act(A, B); }
+    }
+    const winner = A.hp === B.hp ? (rng() < 0.5 ? "A" : "B") : (A.hp > B.hp ? "A" : "B");
+    return { winner, turns: turn, finalA: A, finalB: B, log };
+  }
+
+  // ------------------------------------------------------------------
+  // Patch renderShopModal：支援「技能分頁」＋「藥劑分頁（含隨機屬性藥水）」
+  // ------------------------------------------------------------------
+  const _origRenderShopModal = renderShopModal;
+  renderShopModal = function () {
+    _origRenderShopModal();
+    ensureV2State(state);
+    const list = document.getElementById("shopItemsList");
+    const subTabs = document.getElementById("shopRoomSubTabs");
+    if (!list) return;
+
+    if (shopTab === "potion") {
+      if (subTabs) subTabs.style.display = "none";
+      const sp = state.statPotions || {};
+      const sb = state.statPotionBonus || {};
+      const totalBought = Object.values(sp).reduce((a, b) => a + (Number(b) || 0), 0);
+      const nextPrice = getV2PotionPrice(totalBought);
+      const curStats = computeV2Stats(state.currentFormId || "k_fluffy", state.habits, sb);
+      const header = `<div class="hint" style="margin-top:8px;margin-bottom:4px;font-weight:800;color:#7c2d12;">✨ 屬性強化藥水（無限購買・無屬性上限 · 累計已購 <b>${totalBought}</b> 枝 · 越買越貴）<br/><span style="font-weight:600;color:#6b5360;">⚠️ 效果隨機！一兩支藥水可能唔會有對戰實質影響，但暴走時會大升！</span></div>`;
+      const rows = V2_STAT_POTIONS.map((pt) => {
+        const cnt = sp[pt.key] || 0;
+        const bVal = sb[pt.key] || 0;
+        const curVal = curStats[pt.key] || 0;
+        const isElderPot = (EVO_TREE[state.currentFormId]?.stage === 3);
+        const critCapStr = pt.key === "crit" ? `/${getV2CritCap(state.currentFormId || "k_fluffy")}%` : "";
+        const curDisp = isElderPot ? `目前 ${curVal}${pt.key === "crit" ? "%" : ""}${critCapStr}` : `目前 ???（老年期查看）`;
+        return `<div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <div style="font-size:11px;"><b>${pt.icon} ${pt.name}</b> <span style="color:#6b5360;">(已購 ${cnt} 枝 · ${isElderPot ? `累計 +${bVal} · ` : ""}${curDisp})</span><br/><span style="font-size:10px;color:#6b5360;">${pt.desc}</span></div>
+          <button class="food-btn" type="button" data-buy-stat-pot="${pt.key}" style="white-space:nowrap;font-size:11px;padding:6px 8px;">🪙${nextPrice}</button>
+        </div>`;
+      }).join("");
+      list.insertAdjacentHTML("beforeend", header + rows);
+      list.querySelectorAll("[data-buy-stat-pot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.buyStatPot;
+          const tot = Object.values(state.statPotions).reduce((a, b) => a + (Number(b) || 0), 0);
+          const price = getV2PotionPrice(tot);
+          if ((state.coins || 0) < price) { sfx("miss"); showToast(`需要 🪙${price} 金幣！`); return; }
+          state.coins -= price;
+          state.statPotions[key] = (state.statPotions[key] || 0) + 1;
+          const rolled = rollV2PotionGain(key);
+          state.statPotionBonus[key] = (state.statPotionBonus[key] || 0) + rolled.delta;
+          saveJSON(SAVE_KEY, state);
+          sfx(rolled.delta === 0 ? "miss" : "coin");
+          showToast((EVO_TREE[state.currentFormId]?.stage === 3) ? `${rolled.tier}！${key.toUpperCase()} +${rolled.delta}（共購 ${state.statPotions[key]} 枝）` : `${rolled.tier}！藥效已潛藏體內（老年期可查看數值，共購 ${state.statPotions[key]} 枝）`);
+          renderUI();
+          renderShopModal();
+        });
+      });
+    } else if (shopTab === "skill") {
+      if (subTabs) subTabs.style.display = "none";
+      const fid = state.currentFormId || "k_fluffy";
+      const fObj = EVO_TREE[fid] || { stage: 1, title: "愛貓" };
+      const isElder = fObj.stage === 3;
+      if (!window._v2SkillFilter) window._v2SkillFilter = isElder ? "excl" : "basic";
+      if (!isElder && window._v2SkillFilter === "excl") window._v2SkillFilter = "basic";
+      const el = V2_FORM_ELEMENTS[fid] || "earth";
+      const excl = isElder ? (V2_EXCL_SKILLS_BY_FORM[fid] || []) : [];
+      const curStats = computeV2Stats(fid, state.habits, state.statPotionBonus);
+      const eq = state.equippedSkills || [];
+      const coins = state.coins || 0;
+      const ownedAll = V2_ALL_SKILLS.filter((sk) => state.ownedSkills.includes(sk.id) && (isElder || !sk.owner));
+
+      const statBar = isElder
+        ? `<span class="v2-pill">HP ${curStats.hp}</span><span class="v2-pill">ATK ${curStats.atk}</span><span class="v2-pill">DEF ${curStats.def}</span><span class="v2-pill">SPD ${curStats.spd}</span><span class="v2-pill">CRIT ${curStats.crit}%/${getV2CritCap(fid)}%</span><span class="v2-pill">LCK ${curStats.lck}</span>`
+        : `<span class="v2-pill" style="background:#fee2e2;border-color:#dc2626;color:#991b1b;">🔒 進化到老年期後可查看實際屬性與解鎖專屬技能</span>`;
+
+      const eqSkillsObjs = eq.map((id) => V2_SKILL_BY_ID[id]).filter(Boolean);
+      const eqExclCnt = eqSkillsObjs.filter((s) => !!s.owner).length;
+      const synBadge = eq.length === 4
+        ? (eqExclCnt === 2
+            ? `<span class="v2-pill" style="background:#dcfce7;border-color:#16a34a;color:#166534;">⚖️ 完美共鳴 2基2專（攻防+8%）</span>`
+            : (eqExclCnt === 1 || eqExclCnt === 3
+                ? `<span class="v2-pill" style="background:#e0f2fe;border-color:#0284c7;color:#075985;">✨ 混搭共鳴 ${4 - eqExclCnt}基${eqExclCnt}專（攻防+4%）</span>`
+                : `<span class="v2-pill" style="background:#f3f4f6;border-color:#9ca3af;color:#4b5563;">單一來源（混搭可獲攻防+4%~8%）</span>`))
+        : `<span class="v2-pill" style="background:#fef9c3;border-color:#ca8a04;color:#854d0e;">滿 4 招混搭基本＋專屬享共鳴加成</span>`;
+      const topInfo = `<div class="info-card" style="font-size:11px;margin-bottom:2px;flex-shrink:0;">
+        <span class="v2-badge v2-el-${el}">${V2_ELEMENTS[el].icon} ${V2_ELEMENTS[el].label}</span><b>${fObj.title}</b> <span class="v2-pill" style="background:#fef3c7;border-color:#d97706;color:#78350f;">${getV2FormRole(fid)}</span>（已配招 <b>${eq.length}/4</b> · 擁有 <b>${ownedAll.length}</b> 招）
+        <div class="v2-stat-pills">${statBar}${synBadge}</div>
+      </div>
+      <div class="v2-skill-filters">
+        ${isElder ? `<button class="food-btn ${window._v2SkillFilter === "excl" ? "active" : ""}" type="button" data-sk-flt="excl">⭐ 專屬 (${excl.length})</button>` : `<button class="food-btn" type="button" disabled style="opacity:0.55;">🔒 專屬 (老年解鎖)</button>`}
+        <button class="food-btn ${window._v2SkillFilter === "basic" ? "active" : ""}" type="button" data-sk-flt="basic">📘 基本 (${V2_BASIC_SKILLS.length})</button>
+        <button class="food-btn ${window._v2SkillFilter === "owned" ? "active" : ""}" type="button" data-sk-flt="owned">✅ 已擁有 (${ownedAll.length})</button>
+      </div>`;
+
+      const makeCard = (sk, tag) => {
+        const owned = state.ownedSkills.includes(sk.id);
+        const isEq = eq.includes(sk.id);
+        const canAfford = coins >= sk.cost;
+        const actBtn = owned
+          ? `<button class="food-btn" type="button" data-eq-skill="${sk.id}" style="font-size:11px;padding:5px 8px;white-space:nowrap;flex-shrink:0;${isEq ? "background:#fde68a;border-color:#b45309;" : "background:#e0f2fe;border-color:#0284c7;"}">${isEq ? "卸下" : "裝備"}</button>`
+          : `<button class="food-btn" type="button" data-buy-skill="${sk.id}" style="font-size:11px;padding:5px 8px;white-space:nowrap;flex-shrink:0;${canAfford ? "background:#dcfce7;border-color:#16a34a;" : "opacity:0.65;"}">買 🪙${sk.cost}</button>`;
+        return `<div class="v2-skill-card ${isEq ? "equipped" : ""}">
+          <div style="min-width:0;flex:1;"><span class="v2-badge v2-el-${sk.element}">${V2_ELEMENTS[sk.element].icon}</span><b>${escapeHtml(sk.name)}</b> <span style="font-size:9.5px;color:#7c2d12;">[${tag}]</span><br/><span style="font-size:10px;color:#6b5360;">${sk.pow > 0 ? `威力${sk.pow} · ` : ""}${escapeHtml(sk.desc)}</span></div>
+          ${actBtn}
+        </div>`;
+      };
+
+      let showing = [];
+      if (window._v2SkillFilter === "excl" && isElder) showing = excl.map((sk) => makeCard(sk, "專屬"));
+      else if (window._v2SkillFilter === "basic") showing = V2_BASIC_SKILLS.map((sk) => makeCard(sk, "基本"));
+      else showing = ownedAll.map((sk) => makeCard(sk, sk.owner ? "專屬" : "基本"));
+
+      list.innerHTML = topInfo + `<div class="v2-skill-grid">${showing.join("") || '<div class="hint">目前未有已購買技能（開局 0/4，請到上方分頁購買！）</div>'}</div>`;
+
+      list.querySelectorAll("[data-sk-flt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx("click");
+          window._v2SkillFilter = btn.dataset.skFlt;
+          renderShopModal();
+        });
+      });
+      list.querySelectorAll("[data-buy-skill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sk = V2_SKILL_BY_ID[btn.dataset.buySkill];
+          if (!sk || state.ownedSkills.includes(sk.id)) return;
+          if (sk.owner && (EVO_TREE[state.currentFormId]?.stage !== 3)) { sfx("miss"); showToast("專屬技能要進化到老年期先可以購買！"); return; }
+          if ((state.coins || 0) < sk.cost) { sfx("miss"); showToast(`需要 🪙${sk.cost} 金幣！`); return; }
+          state.coins -= sk.cost;
+          state.ownedSkills.push(sk.id);
+          if (state.equippedSkills.length < 4) state.equippedSkills.push(sk.id);
+          saveJSON(SAVE_KEY, state);
+          sfx("coin"); showToast(`學會技能「${sk.name}」！`);
+          renderUI();
+          renderShopModal();
+        });
+      });
+      list.querySelectorAll("[data-eq-skill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.eqSkill;
+          const idx = state.equippedSkills.indexOf(id);
+          if (idx >= 0) {
+            state.equippedSkills.splice(idx, 1);
+          } else {
+            if (state.equippedSkills.length >= 4) { sfx("miss"); showToast("最多只能裝備 4 招技能！先卸下一招"); return; }
+            state.equippedSkills.push(id);
+          }
+          saveJSON(SAVE_KEY, state);
+          sfx("click");
+          renderShopModal();
+        });
+      });
+    }
+  };
+
+  // ------------------------------------------------------------------
+  // Helper: Draw TRUE 16-bit pixel Cat God using main drawCat() renderer
+  function renderRealCatCanvas(formId, hat, targetCanvas, action = "happy") {
+    if (!targetCanvas) return;
+    const pc = targetCanvas.getContext("2d");
+    if (!pc) return;
+    pc.imageSmoothingEnabled = false;
+    const sForm = state.currentFormId, sHat = state.equippedHat, sSick = state.sick, sPoops = state.poops;
+    try {
+      state.currentFormId = (formId && EVO_TREE[formId]) ? formId : sForm;
+      state.equippedHat = hat || "";
+      state.sick = false;
+      state.poops = 0;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCat(80, 90, action, tickCount);
+      pc.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+      pc.drawImage(canvas, 96, 102, 128, 128, 0, 0, targetCanvas.width, targetCanvas.height);
+    } finally {
+      state.currentFormId = sForm;
+      state.equippedHat = sHat;
+      state.sick = sSick;
+      state.poops = sPoops;
+    }
+  }
+
+  // Patch renderHallTab：手機遊戲化貓神榜卡片（真貓神頭像＋篩選排序＋戰力顯示）
+  let v2HallFilterEl = "all";
+  let v2HallSortBy = "latest";
+  const _origRenderHallTab = renderHallTab;
+  renderHallTab = function (tab) {
+    _origRenderHallTab(tab);
+    if (tab !== "gods") return;
+    const list = document.getElementById("hallList");
+    const sum = document.getElementById("hallSummary");
+    if (!list) return;
+    if (!hallOfFame.length) return;
+
+    const items = hallOfFame.map((entry, idx) => {
+      const snap = getHallFighterSnapshot(entry);
+      const pwr = Math.round(v2PowerScore(snap.stats));
+      return { entry, idx, snap, pwr, isRare: Boolean(V2_ELDER_PROFILES[snap.formId]?.rare) };
+    });
+
+    const filtered = v2HallFilterEl === "all"
+      ? items.slice()
+      : (v2HallFilterEl === "rare" ? items.filter((x) => x.isRare) : items.filter((x) => x.snap.element === v2HallFilterEl));
+
+    if (v2HallSortBy === "pwr") filtered.sort((a, b) => b.pwr - a.pwr);
+    else if (v2HallSortBy === "pot") filtered.sort((a, b) => (b.snap.potionsTotal || 0) - (a.snap.potionsTotal || 0));
+    else if (v2HallSortBy === "latest") filtered.sort((a, b) => (b.entry.ascendedAt || 0) - (a.entry.ascendedAt || 0));
+
+    if (sum) {
+      sum.textContent = `已封印 ${hallOfFame.length} 位貓神 · 顯示 ${filtered.length} 位 · 稀有 ${items.filter((x) => x.isRare).length} 位`;
+    }
+
+    const toolbarHtml = `<div class="v2-hall-toolbar">
+      <select id="v2HallFilter">
+        <option value="all" ${v2HallFilterEl === "all" ? "selected" : ""}>全部屬性</option>
+        <option value="rare" ${v2HallFilterEl === "rare" ? "selected" : ""}>✨ 稀有變體</option>
+        ${V2_ELEM_KEYS.map((k) => `<option value="${k}" ${v2HallFilterEl === k ? "selected" : ""}>${V2_ELEMENTS[k].icon} ${V2_ELEMENTS[k].label}</option>`).join("")}
+      </select>
+      <select id="v2HallSort">
+        <option value="latest" ${v2HallSortBy === "latest" ? "selected" : ""}>排序：最新</option>
+        <option value="pwr" ${v2HallSortBy === "pwr" ? "selected" : ""}>排序：戰力高→低</option>
+        <option value="pot" ${v2HallSortBy === "pot" ? "selected" : ""}>排序：藥水多→少</option>
+      </select>
+    </div>`;
+
+    const cardsHtml = filtered.length
+      ? filtered.map((it, dispIdx) => {
+          const { entry, idx, snap, pwr, isRare } = it;
+          const el = V2_ELEMENTS[snap.element] || V2_ELEMENTS.earth;
+          const d = entry.ascendedAt ? new Date(entry.ascendedAt).toLocaleDateString("zh-HK") : "";
+          const rankCls = dispIdx === 0 ? "rank-1" : (dispIdx === 1 ? "rank-2" : (dispIdx === 2 ? "rank-3" : ""));
+          const rankIcon = dispIdx === 0 ? "🥇" : (dispIdx === 1 ? "🥈" : (dispIdx === 2 ? "🥉" : `#${dispIdx + 1}`));
+          return `<div class="v2-hall-card ${rankCls}" data-hall-card="${idx}">
+            <div class="v2-hall-top">
+              <div class="v2-hall-ava" style="border-color:${el.color};">
+                <canvas width="64" height="64" data-hall-ava="${idx}"></canvas>
+                <span class="v2-hall-rank">${rankIcon}</span>
+              </div>
+              <div class="v2-hall-meta">
+                <div class="v2-hall-title">${isRare ? "✨" : "👑"} ${escapeHtml(snap.name)}</div>
+                <div class="v2-hall-sub">${escapeHtml(entry.title || EVO_TREE[snap.formId]?.title || "傳說貓神")} · ${d}</div>
+                <div class="v2-hall-badges">
+                  <span class="v2-badge v2-el-${snap.element}" style="margin:0;">${el.icon}${el.label}</span>
+                  <span class="v2-pill" style="background:#fef3c7;border-color:#d97706;color:#78350f;">${getV2FormRole(snap.formId)}</span>
+                </div>
+              </div>
+              <div class="v2-hall-pwr">
+                <div class="v2-hall-pwr-num">${pwr}</div>
+                <div class="v2-hall-pwr-lbl">綜合戰力</div>
+              </div>
+            </div>
+            <div class="v2-hall-stats">
+              <div class="v2-hall-stat"><span>HP</span>${snap.stats.hp}</div>
+              <div class="v2-hall-stat"><span>攻 / 防</span>${snap.stats.atk}/${snap.stats.def}</div>
+              <div class="v2-hall-stat"><span>暴擊</span>${snap.stats.crit}%</div>
+              <div class="v2-hall-stat"><span>藥水</span>${snap.potionsTotal || 0}枝</div>
+            </div>
+            <div class="v2-hall-actions">
+              <button class="food-btn" type="button" data-hall-fight="${idx}" style="flex:1;background:linear-gradient(180deg,#ef4444,#dc2626);color:#fff;border-color:#7f1d1d;font-weight:900;">⚔️ 派佢出戰</button>
+              <button class="food-btn" type="button" data-del-god="${idx}" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;">🗑️</button>
+            </div>
+          </div>`;
+        }).join("")
+      : `<div class="hint" style="text-align:center;padding:18px 8px;">呢個篩選暫時未有貓神。</div>`;
+
+    list.innerHTML = toolbarHtml + cardsHtml;
+
+    // Draw true pixel cat portrait for each card
+    list.querySelectorAll("[data-hall-ava]").forEach((cv) => {
+      const i = Number(cv.dataset.hallAva);
+      const entry = hallOfFame[i];
+      if (!entry) return;
+      const snap = getHallFighterSnapshot(entry);
+      renderRealCatCanvas(snap.formId, entry.equippedHat || "", cv, "happy");
+    });
+
+    list.querySelector("#v2HallFilter")?.addEventListener("change", (e) => {
+      v2HallFilterEl = e.target.value;
+      renderHallTab("gods");
+    });
+    list.querySelector("#v2HallSort")?.addEventListener("change", (e) => {
+      v2HallSortBy = e.target.value;
+      renderHallTab("gods");
+    });
+    list.querySelectorAll("[data-hall-fight]").forEach((btn) => {
+      btn.addEventListener("click", () => openBattleModal(Number(btn.dataset.hallFight)));
+    });
+    list.querySelectorAll("[data-del-god]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.delGod);
+        if (!Number.isInteger(i) || i < 0 || i >= hallOfFame.length) return;
+        if (btn.dataset.confirm !== "1") {
+          btn.dataset.confirm = "1";
+          btn.textContent = "確定？";
+          btn.style.background = "#dc2626";
+          btn.style.color = "#fff";
+          setTimeout(() => {
+            if (btn.isConnected && btn.dataset.confirm === "1") {
+              btn.dataset.confirm = "0";
+              btn.textContent = "🗑️";
+              btn.style.background = "#fee2e2";
+              btn.style.color = "#b91c1c";
+            }
+          }, 4000);
+          return;
+        }
+        const removed = hallOfFame.splice(i, 1)[0];
+        if ((meta.cardGodIdx || 0) >= hallOfFame.length) meta.cardGodIdx = Math.max(0, hallOfFame.length - 1);
+        saveJSON(HALL_KEY, hallOfFame);
+        saveJSON(META_KEY, meta);
+        sfx("click");
+        showToast(`已由貓神榜移除「${removed ? removed.name : "貓神"}」`);
+        renderHallTab("gods");
+      });
+    });
+  };
+
+  // ------------------------------------------------------------------
+  // Battle Modal UI 控制器
+  // ------------------------------------------------------------------
+  let v2LastBattle = null;
+  let v2ReplayTimer = null;
+  let v2ReplaySpeed = 1;
+
+  function buildPixelCatSvg(formId, element) {
+    const evo = EVO_TREE[formId] || {};
+    const fur = evo.fur || "#fff5e4";
+    const patch = evo.patch || "#f4a261";
+    const aura = V2_ELEMENTS[element]?.color || "#f59e0b";
+    return `<svg class="v2-sprite-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="12" cy="21" rx="7" ry="2" fill="rgba(43,29,40,0.22)"/>
+      <rect x="4" y="13" width="3" height="2" fill="${patch}"/>
+      <rect x="2" y="11" width="3" height="2" fill="${fur}"/>
+      <rect x="6" y="4" width="3" height="3" fill="${fur}" stroke="#2b1d28" stroke-width="0.6"/>
+      <rect x="15" y="4" width="3" height="3" fill="${patch}" stroke="#2b1d28" stroke-width="0.6"/>
+      <rect x="7" y="5" width="1.4" height="1.4" fill="#ff99b8"/>
+      <rect x="15.6" y="5" width="1.4" height="1.4" fill="#ff99b8"/>
+      <rect x="6" y="6" width="12" height="8" rx="2" fill="${fur}" stroke="#2b1d28" stroke-width="0.8"/>
+      <rect x="12" y="6.4" width="5.5" height="4" rx="1" fill="${patch}" opacity="0.85"/>
+      <rect x="9" y="9" width="1.8" height="2.2" fill="#2b1d28"/>
+      <rect x="14.2" y="9" width="1.8" height="2.2" fill="#2b1d28"/>
+      <rect x="9.3" y="9.2" width="0.7" height="0.7" fill="#fff"/>
+      <rect x="14.5" y="9.2" width="0.7" height="0.7" fill="#fff"/>
+      <rect x="11.8" y="11" width="1.6" height="1.2" fill="#ff7aa2"/>
+      <rect x="7" y="14" width="10" height="6" rx="2" fill="${fur}" stroke="#2b1d28" stroke-width="0.8"/>
+      <rect x="8.5" y="14.2" width="7" height="1.6" fill="${aura}"/>
+      <rect x="7.5" y="19" width="3" height="2.2" rx="0.6" fill="${fur}" stroke="#2b1d28" stroke-width="0.6"/>
+      <rect x="13.5" y="19" width="3" height="2.2" rx="0.6" fill="${fur}" stroke="#2b1d28" stroke-width="0.6"/>
+    </svg>`;
+  }
+
+  function switchBattleTab(tab) {
+    document.querySelectorAll("[data-battle-tab]").forEach((b) => b.classList.toggle("active", b.dataset.battleTab === tab));
+    document.getElementById("battleSetupPane").style.display = tab === "setup" ? "block" : "none";
+    document.getElementById("battleArenaPane").style.display = tab === "arena" ? "block" : "none";
+  }
+
+  function getBattleRoster() {
+    ensureV2State(state);
+    const cur = buildV2CatSnapshot(state);
+    const roster = [{
+      label: `目前愛貓：${state.name}（${EVO_TREE[state.currentFormId].title}）`,
+      snap: { name: state.name, ...cur }
+    }];
+    hallOfFame.forEach((entry, idx) => {
+      const s = getHallFighterSnapshot(entry);
+      roster.push({
+        label: `貓神榜 #${idx + 1}：${s.name}（${EVO_TREE[s.formId]?.title || s.formId}）`,
+        snap: s
+      });
+    });
+    return roster;
+  }
+
+  function refreshBattleMyPreview() {
+    const sel = document.getElementById("battleSelectCat");
+    const roster = getBattleRoster();
+    const chosen = roster[Number(sel.value) || 0] || roster[0];
+    const s = chosen.snap;
+    const el = V2_ELEMENTS[s.element];
+    const isEld = (EVO_TREE[s.formId]?.stage === 3);
+    const skNames = s.equippedSkills.length ? s.equippedSkills.map((id) => V2_SKILL_BY_ID[id]?.name || id).join(" · ") : "未裝備（對戰將用基礎「貓爪拍拍」）";
+    document.getElementById("battleMyPreview").innerHTML =
+      `<span class="v2-badge v2-el-${s.element}">${el.icon} ${el.label}</span><b>${escapeHtml(s.name)}</b> <span class="v2-pill" style="background:#fef3c7;border-color:#d97706;color:#78350f;">${getV2FormRole(s.formId)}</span><br/>` +
+      (isEld
+        ? `HP <b>${s.stats.hp}</b> · 攻 <b>${s.stats.atk}</b> · 防 <b>${s.stats.def}</b> · 速 <b>${s.stats.spd}</b> · 暴 <b>${s.stats.crit}%/${getV2CritCap(s.formId)}%</b> · 幸 <b>${s.stats.lck}</b> · 藥 <b>${s.potionsTotal}</b><br/>`
+        : `<span style="color:#991b1b;font-weight:700;">🔒 老年期先可查看實際屬性（已購藥 ${s.potionsTotal} 枝）</span><br/>`) +
+      `<span style="font-size:10px;color:#6b5360;">配招（${s.equippedSkills.length}/4）：${escapeHtml(skNames)}</span>`;
+    document.getElementById("battleMyCode").textContent = encodeBattleCode(s);
+    return s;
+  }
+
+  function openBattleModal(hallIdx = -1) {
+    document.getElementById("hallModal")?.classList.remove("open");
+    document.getElementById("battleModal")?.classList.add("open");
+    const sel = document.getElementById("battleSelectCat");
+    const roster = getBattleRoster();
+    sel.innerHTML = roster.map((r, i) => `<option value="${i}">${escapeHtml(r.label)}</option>`).join("");
+    sel.value = hallIdx >= 0 && hallIdx + 1 < roster.length ? String(hallIdx + 1) : "0";
+    refreshBattleMyPreview();
+    switchBattleTab("setup");
+  }
+
+  function renderPokeHud(hudId, f, statusArr) {
+    const el = V2_ELEMENTS[f.element] || V2_ELEMENTS.earth;
+    const pct = Math.max(0, Math.min(100, Math.round((f.hp / f.maxHp) * 100)));
+    const cls = pct > 55 ? "" : (pct > 25 ? "mid" : "low");
+    const hud = document.getElementById(hudId);
+    if (!hud) return;
+    const chips = (statusArr || []).map((s) => `<span class="v2-st-chip v2-st-${s.k}">${escapeHtml(s.t)}</span>`).join("");
+    hud.innerHTML = `<div class="v2-hud-name"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f.name)}</span><span class="v2-badge v2-el-${f.element}" style="margin:0;">${el.icon}${el.label}</span></div>
+      <div class="v2-hp-row"><span class="v2-hp-label">HP</span><div class="v2-hp-wrap"><div class="v2-hp-fill ${cls}" style="width:${pct}%"></div></div></div>
+      <div class="v2-hp-num">${f.hp} / ${f.maxHp}</div>
+      <div class="v2-status-row">${chips}</div>`;
+  }
+
+  function spawnDmgPop(side, text, color = "#fff") {
+    const stage = document.getElementById("v2ArenaStage");
+    if (!stage) return;
+    const pop = document.createElement("div");
+    pop.className = "v2-dmg-pop";
+    pop.style.color = color;
+    if (side === "A") { pop.style.left = "74px"; pop.style.bottom = "86px"; }
+    else { pop.style.right = "72px"; pop.style.top = "30px"; }
+    pop.textContent = text;
+    stage.appendChild(pop);
+    setTimeout(() => pop.remove(), 820);
+  }
+
+
+  // === V2 Skill Particle VFX Engine (Element + Archetype Distinct Effects) ===
+  let v2VfxParticles = [];
+  let v2VfxRaf = null;
+  function getVfxPos(side) {
+    // Coords inside 360x296 canvas matching .v2-sprite-me (left-bottom) & .v2-sprite-foe (right-top)
+    return side === "A" ? { x: 86, y: 214 } : { x: 274, y: 74 };
+  }
+  function spawnVfxParticles(ev) {
+    const cv = document.getElementById("v2VfxCanvas");
+    if (!cv) return;
+    const targetSide = (ev.kind === "heal" || ev.kind === "dodge") ? ev.side : (ev.hit || ev.side);
+    const atkSide = ev.side || "A";
+    const from = getVfxPos(atkSide);
+    const to = getVfxPos(targetSide);
+    const el = ev.skEl || "earth";
+    const arch = ev.skArch || "strike";
+    const pal = {
+      fire: ["#fef08a", "#fb923c", "#ef4444", "#b91c1c"],
+      water: ["#e0f2fe", "#38bdf8", "#0284c7", "#0369a1"],
+      wood: ["#dcfce7", "#4ade80", "#16a34a", "#14532d"],
+      earth: ["#fef3c7", "#f59e0b", "#b45309", "#78350f"],
+      thunder: ["#ffffff", "#fef08a", "#a78bfa", "#7c3aed"]
+    }[el] || ["#ffffff", "#fde047", "#f59e0b"];
+
+    const pushP = (p) => { v2VfxParticles.push(p); };
+
+    if (ev.kind === "heal" || arch === "heal" || arch === "cleanse_heal") {
+      const col = arch === "cleanse_heal" ? ["#a5f3fc", "#22d3ee", "#86efac", "#fff"] : ["#bbf7d0", "#4ade80", "#22c55e", "#fef08a"];
+      for (let i = 0; i < 22; i++) {
+        pushP({
+          type: i % 5 === 0 ? "cross" : "spark",
+          x: from.x + (Math.random() - 0.5) * 68,
+          y: from.y + 18 + Math.random() * 14,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -1.4 - Math.random() * 2.2,
+          size: 3 + Math.random() * 4,
+          color: col[i % col.length],
+          life: 28 + Math.random() * 18, maxLife: 46
+        });
+      }
+    } else if (ev.kind === "dot") {
+      const col = el === "fire" ? ["#fb923c", "#ef4444", "#fde047"] : ["#d8b4fe", "#a855f7", "#6b21a8"];
+      for (let i = 0; i < 16; i++) {
+        pushP({
+          type: el === "fire" ? "ember" : "bubble",
+          x: to.x + (Math.random() - 0.5) * 52,
+          y: to.y + (Math.random() - 0.5) * 40,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -1.2 - Math.random() * 1.8,
+          size: 3 + Math.random() * 4,
+          color: col[i % col.length],
+          life: 26 + Math.random() * 14, maxLife: 40
+        });
+      }
+    } else if (ev.kind === "dodge") {
+      const dp = getVfxPos(ev.dodged || (atkSide === "A" ? "B" : "A"));
+      for (let i = 0; i < 10; i++) {
+        pushP({
+          type: "line",
+          x: dp.x - 24 + Math.random() * 48, y: dp.y - 22 + Math.random() * 44,
+          vx: 2.2 + Math.random() * 2.4, vy: -0.4 + Math.random() * 0.8,
+          size: 16 + Math.random() * 14, color: "#bae6fd",
+          life: 16 + Math.random() * 10, maxLife: 26
+        });
+      }
+    } else {
+      // Attack / Counter projectile stream
+      const steps = arch === "multi3" ? 3 : (arch === "multi2" ? 2 : 1);
+      for (let s = 0; s < steps; s++) {
+        const ang = Math.atan2(to.y - from.y, to.x - from.x) + (s - (steps - 1) / 2) * 0.18;
+        pushP({
+          type: el === "thunder" ? "bolt" : (el === "wood" ? "leaf" : (el === "earth" ? "rock" : "orb")),
+          x: from.x, y: from.y, x2: to.x, y2: to.y,
+          vx: Math.cos(ang) * 9.5, vy: Math.sin(ang) * 9.5,
+          size: arch === "heavy" || arch === "execute" ? 12 : 8,
+          color: pal[0], glow: pal[1],
+          life: 18 + s * 4, maxLife: 22
+        });
+      }
+      // Impact burst unique to element
+      const count = ev.crit ? 34 : 22;
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 1.4 + Math.random() * (ev.crit ? 5.2 : 3.8);
+        const pType = el === "water" ? "bubble" : (el === "wood" ? "leaf" : (el === "earth" ? "rock" : (el === "fire" ? "ember" : "spark")));
+        pushP({
+          type: pType,
+          x: to.x + (Math.random() - 0.5) * 18,
+          y: to.y + (Math.random() - 0.5) * 18,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - (el === "fire" ? 1.0 : 0),
+          size: 3 + Math.random() * (ev.crit ? 5.5 : 4),
+          color: pal[i % pal.length],
+          rot: Math.random() * 6.28,
+          life: 24 + Math.random() * 18, maxLife: 42
+        });
+      }
+      // Archetype accent VFX
+      if (arch === "shield") {
+        pushP({ type: "dome", x: from.x, y: from.y, vx: 0, vy: 0, size: 36, color: "#2dd4bf", life: 34, maxLife: 34 });
+      } else if (arch === "burn") {
+        for (let i = 0; i < 12; i++) pushP({ type: "ember", x: to.x + (Math.random()-0.5)*46, y: to.y + 12, vx: (Math.random()-0.5)*1.2, vy: -2 - Math.random()*2, size: 4, color: "#fb923c", life: 32, maxLife: 32 });
+      } else if (arch === "poison") {
+        for (let i = 0; i < 12; i++) pushP({ type: "bubble", x: to.x + (Math.random()-0.5)*46, y: to.y + 10, vx: (Math.random()-0.5)*1, vy: -1.6 - Math.random()*1.6, size: 5, color: "#c084fc", life: 34, maxLife: 34 });
+      } else if (arch === "stun") {
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          pushP({ type: "star", x: to.x + Math.cos(a)*28, y: to.y - 26 + Math.sin(a)*8, vx: Math.cos(a)*0.6, vy: -0.3, size: 5, color: "#fde047", life: 32, maxLife: 32 });
+        }
+      } else if (arch.startsWith("buff_")) {
+        for (let i = 0; i < 12; i++) pushP({ type: "line", x: from.x + (Math.random()-0.5)*56, y: from.y + 24, vx: 0, vy: -3.2 - Math.random()*1.8, size: 16, color: "#fde047", life: 24, maxLife: 24 });
+      } else if (arch === "multi2" || arch === "multi3") {
+        for (let s = 0; s < (arch === "multi3" ? 3 : 2); s++) {
+          pushP({ type: "slash", x: to.x + (s - 1) * 14, y: to.y + (s - 1) * 8, vx: 0, vy: 0, size: 32, color: "#ffffff", glow: pal[1], life: 16 + s * 3, maxLife: 22 });
+        }
+      } else if (ev.crit) {
+        pushP({ type: "star", x: to.x, y: to.y, vx: 0, vy: 0, size: 18, color: "#fef08a", life: 20, maxLife: 20 });
+      }
+    }
+    if (!v2VfxRaf) v2VfxLoop();
+  }
+
+  function v2VfxLoop() {
+    const cv = document.getElementById("v2VfxCanvas");
+    if (!cv) { v2VfxRaf = null; return; }
+    const g = cv.getContext("2d");
+    g.clearRect(0, 0, cv.width, cv.height);
+    const next = [];
+    for (const p of v2VfxParticles) {
+      p.life -= 1;
+      if (p.life <= 0) continue;
+      p.x += p.vx || 0;
+      p.y += p.vy || 0;
+      if (p.type === "rock") p.vy += 0.22;
+      const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+      g.save();
+      g.globalAlpha = alpha;
+      if (p.type === "bolt") {
+        g.strokeStyle = "#fff";
+        g.shadowColor = p.glow || "#a78bfa";
+        g.shadowBlur = 10;
+        g.lineWidth = 3.5;
+        g.beginPath();
+        g.moveTo(p.x, p.y);
+        for (let k = 1; k < 5; k++) {
+          const t = k / 5;
+          g.lineTo(p.x + (p.x2 - p.x) * t + (Math.random() - 0.5) * 26, p.y + (p.y2 - p.y) * t + (Math.random() - 0.5) * 26);
+        }
+        g.lineTo(p.x2, p.y2);
+        g.stroke();
+      } else if (p.type === "slash") {
+        g.strokeStyle = p.color;
+        g.shadowColor = p.glow || "#fff";
+        g.shadowBlur = 8;
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(p.x - p.size, p.y - p.size * 0.6);
+        g.lineTo(p.x + p.size, p.y + p.size * 0.6);
+        g.stroke();
+      } else if (p.type === "dome") {
+        g.strokeStyle = p.color;
+        g.lineWidth = 3.5;
+        g.beginPath();
+        g.arc(p.x, p.y, p.size * (1.25 - alpha * 0.35), 0, Math.PI * 2);
+        g.stroke();
+      } else if (p.type === "cross") {
+        g.fillStyle = p.color;
+        g.fillRect(p.x - p.size * 0.8, p.y - p.size * 0.25, p.size * 1.6, p.size * 0.5);
+        g.fillRect(p.x - p.size * 0.25, p.y - p.size * 0.8, p.size * 0.5, p.size * 1.6);
+      } else if (p.type === "leaf") {
+        g.translate(p.x, p.y);
+        g.rotate((p.rot || 0) + (1 - alpha) * 4);
+        g.fillStyle = p.color;
+        g.beginPath(); g.ellipse(0, 0, p.size * 1.3, p.size * 0.55, 0, 0, Math.PI * 2); g.fill();
+      } else if (p.type === "rock") {
+        g.fillStyle = p.color;
+        g.strokeStyle = "#2b1d28"; g.lineWidth = 1;
+        g.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        g.strokeRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      } else if (p.type === "bubble") {
+        g.strokeStyle = p.color; g.lineWidth = 1.6;
+        g.fillStyle = "rgba(255,255,255,0.28)";
+        g.beginPath(); g.arc(p.x, p.y, p.size, 0, Math.PI * 2); g.fill(); g.stroke();
+      } else if (p.type === "line") {
+        g.strokeStyle = p.color; g.lineWidth = 2.5;
+        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + (p.vx ? p.size : 0), p.y + (p.vy ? p.size : 0)); g.stroke();
+      } else if (p.type === "star") {
+        g.fillStyle = p.color;
+        g.translate(p.x, p.y);
+        g.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const r = k % 2 === 0 ? p.size : p.size * 0.4;
+          const a = (k / 8) * Math.PI * 2;
+          if (k === 0) g.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        g.closePath(); g.fill();
+      } else {
+        // ember / spark / orb
+        g.fillStyle = p.color;
+        g.shadowColor = p.glow || p.color;
+        g.shadowBlur = p.type === "orb" ? 12 : 4;
+        g.beginPath(); g.arc(p.x, p.y, p.size, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+      next.push(p);
+    }
+    v2VfxParticles = next;
+    if (v2VfxParticles.length) v2VfxRaf = requestAnimationFrame(v2VfxLoop);
+    else { v2VfxRaf = null; }
+  }
+
+  function triggerBurst(side, skEl, isCrit) {
+    const burst = document.getElementById(side === "A" ? "v2BurstA" : "v2BurstB");
+    const color = V2_ELEMENTS[skEl]?.color || "#facc15";
+    if (burst) {
+      burst.style.background = `radial-gradient(circle, #fff 0%, ${color} 45%, transparent 72%)`;
+      burst.classList.remove("pop"); void burst.offsetWidth; burst.classList.add("pop");
+    }
+    const ring = document.getElementById(side === "A" ? "v2RingA" : "v2RingB");
+    if (ring) {
+      ring.style.borderColor = isCrit ? "#fde047" : color;
+      ring.classList.remove("pop"); void ring.offsetWidth; ring.classList.add("pop");
+    }
+    if (isCrit) {
+      const flash = document.getElementById("v2FxFlash");
+      if (flash) {
+        flash.style.background = color;
+        flash.classList.remove("boom"); void flash.offsetWidth; flash.classList.add("boom");
+      }
+      const stg = document.getElementById("v2ArenaStage");
+      if (stg) {
+        stg.classList.remove("shake"); void stg.offsetWidth; stg.classList.add("shake");
+      }
+    }
+  }
+
+  function triggerSpriteAnim(side, cls) {
+    const el = document.getElementById(side === "A" ? "v2SpriteA" : "v2SpriteB");
+    if (!el) return;
+    el.classList.remove("lunge-me", "lunge-foe", "hit", "heal");
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function playBattleReplay(res, catA, catB) {
+    if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
+    v2LastBattle = { res, catA, catB };
+    switchBattleTab("arena");
+    const logEl = document.getElementById("battleLog");
+    const banner = document.getElementById("battleResultBanner");
+    const turnBadge = document.getElementById("battleTurnBadge");
+    const dlg = document.getElementById("battleDialog");
+    logEl.innerHTML = "";
+    banner.style.display = "none";
+
+    const spA = document.getElementById("v2SpriteA");
+    const spB = document.getElementById("v2SpriteB");
+    if (spA) {
+      spA.className = "v2-sprite-wrap v2-sprite-me";
+      spA.innerHTML = `<canvas class="v2-sprite-canvas" width="128" height="128"></canvas>`;
+      renderRealCatCanvas(catA.formId, catA.equippedHat || (catA.formId === state.currentFormId ? state.equippedHat : ""), spA.querySelector("canvas"), "happy");
+    }
+    if (spB) {
+      spB.className = "v2-sprite-wrap v2-sprite-foe";
+      spB.innerHTML = `<canvas class="v2-sprite-canvas" width="128" height="128"></canvas>`;
+      renderRealCatCanvas(catB.formId, catB.equippedHat || "", spB.querySelector("canvas"), "happy");
+    }
+    const auraA = document.getElementById("v2AuraA");
+    const auraB = document.getElementById("v2AuraB");
+    if (auraA) auraA.style.background = `radial-gradient(ellipse at center, ${V2_ELEMENTS[catA.element]?.color || "#22c55e"} 0%, transparent 70%)`;
+    if (auraB) auraB.style.background = `radial-gradient(ellipse at center, ${V2_ELEMENTS[catB.element]?.color || "#ef4444"} 0%, transparent 70%)`;
+
+    let fA = { ...catA, hp: catA.stats.hp, maxHp: catA.stats.hp, shield: 0 };
+    let fB = { ...catB, hp: catB.stats.hp, maxHp: catB.stats.hp, shield: 0 };
+    renderPokeHud("v2HudA", fA, []);
+    renderPokeHud("v2HudB", fB, []);
+    if (dlg) dlg.textContent = `野生強敵「${catB.name}」出現了！去吧，「${catA.name}」！`;
+
+    let idx = 0;
+    const finish = () => {
+      if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
+      fA.hp = res.finalA.hp; fA.shield = res.finalA.shield;
+      fB.hp = res.finalB.hp; fB.shield = res.finalB.shield;
+      renderPokeHud("v2HudA", fA, []);
+      renderPokeHud("v2HudB", fB, []);
+      if (spA && fA.hp <= 0) spA.classList.add("faint");
+      if (spB && fB.hp <= 0) spB.classList.add("faint");
+      turnBadge.textContent = `對戰結束（共 ${res.turns} 回合）`;
+      banner.style.display = "block";
+      banner.style.background = res.winner === "A" ? "#dcfce7" : "#fee2e2";
+      banner.textContent = res.winner === "A"
+        ? `🏆 我方「${catA.name}」獲勝！（剩 ${res.finalA.hp} HP）`
+        : `💥 對方「${catB.name}」獲勝！（剩 ${res.finalB.hp} HP）`;
+      if (dlg) dlg.textContent = res.winner === "A"
+        ? `「${catB.name}」倒下了！「${catA.name}」獲得勝利！`
+        : `「${catA.name}」倒下了！「${catB.name}」贏得了對戰⋯⋯`;
+    };
+    const step = () => {
+      if (idx >= res.log.length) { finish(); return; }
+      const ev = res.log[idx++];
+      turnBadge.textContent = `第 ${ev.turn} 回合`;
+      fA.hp = ev.hpA; fA.shield = ev.shA || 0;
+      fB.hp = ev.hpB; fB.shield = ev.shB || 0;
+      renderPokeHud("v2HudA", fA, ev.stA);
+      renderPokeHud("v2HudB", fB, ev.stB);
+      if (dlg) dlg.textContent = ev.text;
+      const pill = document.getElementById("v2MovePill");
+      if (pill) {
+        const icon = V2_ELEMENTS[ev.skEl]?.icon || "⚔️";
+        const nm = ev.skName ? ` ${ev.skName}` : "";
+        pill.textContent = `${icon}${nm}${ev.kind === "heal" ? " 回復" : (ev.kind === "dodge" ? " 閃避!" : (ev.crit ? " 💥暴擊!" : ""))}`;
+        pill.classList.add("show");
+        setTimeout(() => pill.classList.remove("show"), 560);
+      }
+
+      spawnVfxParticles(ev);
+      if (ev.kind === "attack" || ev.kind === "counter") {
+        triggerSpriteAnim(ev.side, ev.side === "A" ? "lunge-me" : "lunge-foe");
+        if (ev.hit) {
+          setTimeout(() => {
+            triggerSpriteAnim(ev.hit, "hit");
+            triggerBurst(ev.hit, ev.skEl, ev.crit);
+            spawnDmgPop(ev.hit, ev.crit ? `💥-${ev.dmg}` : `-${ev.dmg}`, ev.crit ? "#fde047" : (ev.em > 1 ? "#fb923c" : "#fff"));
+            if ((ev.hit === "A" ? fA.hp : fB.hp) <= 0) {
+              document.getElementById(ev.hit === "A" ? "v2SpriteA" : "v2SpriteB")?.classList.add("faint");
+            }
+          }, 150);
+        }
+      } else if (ev.kind === "dot") {
+        triggerSpriteAnim(ev.hit, "hit");
+        spawnDmgPop(ev.hit, `-${ev.dmg}`, "#c084fc");
+      } else if (ev.kind === "heal") {
+        triggerSpriteAnim(ev.side, "heal");
+        spawnDmgPop(ev.side, `+${ev.heal}`, "#4ade80");
+      } else if (ev.kind === "dodge" && ev.dodged) {
+        triggerSpriteAnim(ev.side, ev.side === "A" ? "lunge-me" : "lunge-foe");
+        spawnDmgPop(ev.dodged, "閃避!", "#93c5fd");
+      }
+
+      const row = document.createElement("div");
+      row.className = "v2-log-row";
+      row.textContent = `[T${ev.turn}] ${ev.text}`;
+      logEl.appendChild(row);
+      logEl.scrollTop = logEl.scrollHeight;
+    };
+    const intervalMs = v2ReplaySpeed === 4 ? 190 : (v2ReplaySpeed === 2 ? 420 : 860);
+    v2ReplayTimer = setInterval(step, intervalMs);
+    step();
+  }
+
+  document.getElementById("btnBattleSpeed")?.addEventListener("click", () => {
+    v2ReplaySpeed = v2ReplaySpeed === 1 ? 2 : (v2ReplaySpeed === 2 ? 4 : 1);
+    const b = document.getElementById("btnBattleSpeed");
+    if (b) b.textContent = `⚡ 速度：${v2ReplaySpeed}x`;
+  });
+
+  document.getElementById("btnOpenBattleModal")?.addEventListener("click", () => openBattleModal(-1));
+  document.getElementById("battleSelectCat")?.addEventListener("change", refreshBattleMyPreview);
+  document.querySelectorAll("[data-battle-tab]").forEach((b) => b.addEventListener("click", () => switchBattleTab(b.dataset.battleTab)));
+  document.getElementById("btnCopyBattleCode")?.addEventListener("click", () => {
+    const code = document.getElementById("battleMyCode")?.textContent || "";
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).then(() => showToast("已複製短碼：" + code)).catch(() => showToast(code));
+    else showToast("短碼：" + code);
+  });
+  document.getElementById("btnGenRandomFoe")?.addEventListener("click", () => {
+    const elders = V2_FORM_IDS.filter((id) => EVO_TREE[id]?.stage === 3);
+    const fid = elders[Math.floor(Math.random() * elders.length)];
+    const ex = V2_EXCL_SKILLS_BY_FORM[fid] || V2_BASIC_SKILLS;
+    const eq = [ex[0].id, ex[4].id, ex[7].id, ex[14].id];
+    const snap = {
+      formId: fid,
+      element: V2_FORM_ELEMENTS[fid],
+      stats: computeV2Stats(fid, {
+        feeds: 3 + Math.floor(Math.random() * 8),
+        plays: 3 + Math.floor(Math.random() * 8),
+        baths: 3 + Math.floor(Math.random() * 7),
+        chats: 2 + Math.floor(Math.random() * 6),
+        praises: 2 + Math.floor(Math.random() * 6),
+        sleeps: 1 + Math.floor(Math.random() * 4),
+        scolds: Math.floor(Math.random() * 3)
+      }, {}),
+      equippedSkills: eq,
+      potionsTotal: Math.floor(Math.random() * 6)
+    };
+    const code = encodeBattleCode(snap);
+    document.getElementById("battleFriendCode").value = code;
+    document.getElementById("battleDecodeStatus").innerHTML = `✅ 已生成隨機強敵：<b>${EVO_TREE[fid].title}</b>`;
+  });
+  document.getElementById("btnStartBattle")?.addEventListener("click", () => {
+    const catA = refreshBattleMyPreview();
+    const rawCode = document.getElementById("battleFriendCode").value;
+    const dec = decodeBattleCode(rawCode);
+    const statusEl = document.getElementById("battleDecodeStatus");
+    if (!dec.ok) { statusEl.innerHTML = `<span style="color:#dc2626;">❌ ${dec.err}</span>`; sfx("miss"); return; }
+    statusEl.innerHTML = `✅ 已解碼對手：<b>${dec.cat.name}</b>`;
+    const codeA = encodeBattleCode(catA);
+    const codeB = rawCode.trim();
+    const pairKey = [codeA, codeB].sort().join("|");
+    const res = simulateV2Battle(catA, dec.cat, pairKey);
+    playBattleReplay(res, catA, dec.cat);
+  });
+  document.getElementById("btnBattleReplay")?.addEventListener("click", () => {
+    if (v2LastBattle) playBattleReplay(v2LastBattle.res, v2LastBattle.catA, v2LastBattle.catB);
+  });
+  document.getElementById("btnBattleSkip")?.addEventListener("click", () => {
+    if (!v2LastBattle) return;
+    if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
+    const { res, catA, catB } = v2LastBattle;
+    const logEl = document.getElementById("battleLog");
+    logEl.innerHTML = res.log.map((ev) => `<div class="v2-log-row">[T${ev.turn}] ${escapeHtml(ev.text)}</div>`).join("");
+    logEl.scrollTop = logEl.scrollHeight;
+    renderPokeHud("v2HudA", { ...catA, hp: res.finalA.hp, maxHp: res.finalA.maxHp, shield: res.finalA.shield }, []);
+    renderPokeHud("v2HudB", { ...catB, hp: res.finalB.hp, maxHp: res.finalB.maxHp, shield: res.finalB.shield }, []);
+    if (res.finalA.hp <= 0) document.getElementById("v2SpriteA")?.classList.add("faint");
+    if (res.finalB.hp <= 0) document.getElementById("v2SpriteB")?.classList.add("faint");
+    const dlg = document.getElementById("battleDialog");
+    if (dlg) dlg.textContent = res.winner === "A" ? `「${catB.name}」倒下了！「${catA.name}」獲得勝利！` : `「${catA.name}」倒下了！「${catB.name}」贏得了對戰⋯⋯`;
+    document.getElementById("battleTurnBadge").textContent = `對戰結束（共 ${res.turns} 回合）`;
+    const banner = document.getElementById("battleResultBanner");
+    banner.style.display = "block";
+    banner.style.background = res.winner === "A" ? "#dcfce7" : "#fee2e2";
+    banner.textContent = res.winner === "A"
+      ? `🏆 我方「${catA.name}」獲勝！（剩 ${res.finalA.hp} HP）`
+      : `💥 對方「${catB.name}」獲勝！（剩 ${res.finalB.hp} HP）`;
+  });
+
+  // 初始化確保當前存檔具備 V2 欄位
+  ensureV2State(state);
 })();
 </script>
 </body>
