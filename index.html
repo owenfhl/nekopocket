@@ -1258,8 +1258,9 @@
     </h3>
     <div style="display:flex;gap:5px;margin-bottom:8px;">
       <button class="food-btn" type="button" data-manual-tab="rules" style="flex:1;padding:5px 2px;font-size:11px;">📜 規則</button>
+      <button class="food-btn" type="button" data-manual-tab="games" style="flex:1;padding:5px 2px;font-size:11px;">🎮 遊戲</button>
       <button class="food-btn" type="button" data-manual-tab="econ" style="flex:1;padding:5px 2px;font-size:11px;">💰 經濟</button>
-      <button class="food-btn" type="button" data-manual-tab="meta" style="flex:1;padding:5px 2px;font-size:11px;">🎖️ 成就與備份</button>
+      <button class="food-btn" type="button" data-manual-tab="meta" style="flex:1;padding:5px 2px;font-size:11px;">🎖️ 備份</button>
     </div>
     <div class="hint" id="manualSummary" style="margin-bottom:8px;"></div>
     <div class="chat-log" id="manualBody" style="max-height:270px;font-size:12px;line-height:1.55;"></div>
@@ -1410,6 +1411,7 @@
     </div>
     <div style="display:flex;gap:5px;margin-bottom:8px;">
       <button class="food-btn" type="button" data-shop-tab="room" style="flex:1;">🏠 房間佈置</button>
+      <button class="food-btn" type="button" data-shop-tab="potion" style="flex:1;">🧪 神速藥劑</button>
     </div>
     <div id="shopRoomSubTabs" style="display:none;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
       <button class="food-btn" type="button" data-room-sub="wall" style="flex:1;min-width:52px;font-size:11px;padding:5px 4px;">牆紙</button>
@@ -2918,15 +2920,16 @@
     ]
   };
   const RANDOM_QUEST_POOL = [
-    { type: "pet",   label: "隨機摸摸貓咪 3 次",   goal: 3, reward: 1 },
-    { type: "chat",  label: "隨機同貓咪傾偈 2 次", goal: 2, reward: 2 },
-    { type: "feed",  label: "隨機餵貓咪 1 次嘢",   goal: 1, reward: 2 },
-    { type: "clean", label: "隨機清潔貓咪 1 次",   goal: 1, reward: 3 },
-    { type: "play",  label: "隨機玩小遊戲 1 次",   goal: 1, reward: 3 },
-    { type: "play",  label: "隨機玩小遊戲 2 次",   goal: 2, reward: 4 }
+    { type: "pet",   label: "隨機摸摸貓咪 20 次",  goal: 20, reward: 4 },
+    { type: "chat",  label: "隨機同貓咪傾偈 12 次", goal: 12, reward: 4 },
+    { type: "feed",  label: "隨機餵貓咪 5 次嘢",   goal: 5,  reward: 5 },
+    { type: "clean", label: "隨機清潔貓咪 5 次",   goal: 5,  reward: 5 },
+    { type: "play",  label: "隨機玩小遊戲 6 次",   goal: 6,  reward: 5 },
+    { type: "play",  label: "隨機玩小遊戲 8 次",   goal: 8,  reward: 6 }
   ];
   const QUEST_BONUS_COINS = 15;
   const RANDOM_QUEST_DAILY_CAP = 40; // 隨機加碼任務：每日最多領取 40 次（防無限刷幣）
+  const RANDOM_QUEST_REROLL_COST = 3; // 隨機任務付費刷新費用
 
   function rollDailyQuests() {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -2948,7 +2951,21 @@
 
   function ensureQuest() {
     const tk = todayKeyHK();
-    if (!state.dailyQuests || state.dailyQuests.date !== tk || !Array.isArray(state.dailyQuests.tasks) || state.dailyQuests.tasks.length !== 3) {
+    const dq = state.dailyQuests;
+    if (!dq || dq.date !== tk || !Array.isArray(dq.tasks)) {
+      rollDailyQuests();
+      return;
+    }
+    if (dq.bonusClaimed) {
+      if (dq.tasks.length === 0) {
+        const nq = RANDOM_QUEST_POOL[Math.floor(Math.random() * RANDOM_QUEST_POOL.length)];
+        dq.tasks = [{
+          id: "rand_0", tier: "隨機", type: nq.type, label: nq.label, goal: nq.goal, prog: 0, reward: Math.min(6, Math.max(4, nq.reward)), claimed: false
+        }];
+      } else if (dq.tasks.length > 1) {
+        dq.tasks = [dq.tasks[0]];
+      }
+    } else if (dq.tasks.length !== 3) {
       rollDailyQuests();
     }
   }
@@ -3086,20 +3103,20 @@
     if (cd.id === "picky") unlockAch("picky_win");
     checkAchievements();
 
-    const carryCoins = (state.coins || 0) + 25;
-    // 房間佈置（牆紙／地板／地毯／牆上／擺設）全部繼承，唔會清空
+    // 房間佈置（牆紙／地板／地毯／牆上／擺設）全部繼承，新貓金錢減半
+    const halfCoins = Math.floor((state.coins || 0) / 2);
     const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
     const carryDecor = getNormalizedRoomDecor(state.roomDecor);
     const oldName = state.name;
     state = defaultState();
-    state.coins = carryCoins;
+    state.coins = halfCoins;
     state.ownedItems = roomOnlyItems;
     state.equippedHat = "";
     state.roomDecor = carryDecor;
     saveJSON(SAVE_KEY, state);
     sfx("happy");
     haptic([40, 30, 80]);
-    showToast(`👑「${oldName}」封神登榜！獎勵 +🪙25`);
+    showToast(`👑「${oldName}」封神登榜！新貓金錢減半（保留 🪙${halfCoins}）`);
     openKittenPicker((chosenId) => applyChosenKitten(chosenId, `👑 已成神！新幼貓：${getForm(chosenId).title}`));
   }
 
@@ -3186,12 +3203,12 @@
   }
 
   function rebornNewKitten() {
-    const carryCoins = state.coins || 0;
-    // 房間佈置（牆紙／地板／地毯／牆上／擺設）全部繼承，唔會清空
+    // 房間佈置（牆紙／地板／地毯／牆上／擺設）全部繼承，新貓金錢減半
+    const halfCoins = Math.floor((state.coins || 0) / 2);
     const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
     const carryDecor = getNormalizedRoomDecor(state.roomDecor);
     state = defaultState();
-    state.coins = carryCoins;
+    state.coins = halfCoins;
     state.ownedItems = roomOnlyItems;
     state.equippedHat = "";
     state.roomDecor = carryDecor;
@@ -3248,6 +3265,7 @@
   // Mini-Game: Catch Falling Fish / Yarn
   let miniGame = null;
   function startMiniGame(diffKey) {
+    if (!requireEnergy(10, "接魚乾")) return;
     const dk = DIFF_CFG[diffKey] ? diffKey : (state.difficulty || "normal");
     state.difficulty = dk;
     const d = DIFF_CFG[dk];
@@ -4851,7 +4869,7 @@
       return;
     }
     const d = DIFF_CFG[miniGame.diff || state.difficulty || "normal"];
-    miniGame.catX = clamp(miniGame.catX + moveDir * 3.4, 22, 138);
+    miniGame.catX = clamp(miniGame.catX + moveDir * 3.4, 16, 144);
     miniGame.spawnTick++;
     if (miniGame.spawnTick >= d.spawnEvery) {
       miniGame.spawnTick = 0;
@@ -4874,8 +4892,8 @@
         px(it.x - 3, it.y - 4, 6, 8, "#6b7280");
         px(it.x - 3, it.y + 2, 9, 4, "#4b5563");
       }
-      // Collision with cat
-      if (it.y >= 80 && it.y <= 104 && Math.abs(it.x - miniGame.catX) < 18) {
+      // Collision with scaled cat (single-column precision)
+      if (it.y >= 88 && it.y <= 106 && Math.abs(it.x - miniGame.catX) < 10.5) {
         if (it.kind === "sock") {
           miniGame.score = Math.max(0, miniGame.score - d.sockPenalty);
           spawnParticle("spark", it.x * PIX, it.y * PIX, 0, -1, 25, "#ef233c");
@@ -4891,7 +4909,11 @@
       if (it.y > 122) miniGame.items.splice(i, 1);
     }
 
-    drawCat(miniGame.catX, 90, "play", tickCount);
+    ctx.save();
+    ctx.translate(miniGame.catX * PIX, 108 * PIX);
+    ctx.scale(0.6, 0.6);
+    drawCat(0, -18, "play", tickCount);
+    ctx.restore();
 
     // Score & Timer overlay
     ctx.fillStyle = "rgba(0,0,0,0.65)";
@@ -5301,21 +5323,21 @@
     { id: "yarn_bounce", icon: "🧶", name: "拍毛線球",   tip: "越彈越快" },
     { id: "whack_mouse", icon: "🐭", name: "打地鼠",     tip: "加速22秒" },
     { id: "star_catch",  icon: "⭐", name: "避隕石",     tip: "3難度選擇" },
-    { id: "slice_melon", icon: "🍉", name: "切西瓜",     tip: "加速22秒" },
+    { id: "slice_melon", icon: "🍉", name: "切西瓜",     tip: "高難加速22秒" },
     { id: "pop_balloon", icon: "🎈", name: "篤氣球",     tip: "3難度選擇" },
     { id: "gem_dig",     icon: "💎", name: "掘寶石",     tip: "5×4高難度" },
     { id: "target_shot", icon: "🎯", name: "射擊靶心",   tip: "動畫8發" },
     { id: "beat_tap",    icon: "🎵", name: "節奏敲擊",   tip: "5種難度" },
     { id: "dodge_rain",  icon: "⚡", name: "閃電走廊",   tip: "雷網走位" },
     { id: "math_quiz",   icon: "🔢", name: "速算魚乾",   tip: "5題計速" },
-    { id: "cup_guess",   icon: "🎲", name: "猜杯仔",     tip: "7關遞增" },
-    { id: "claw_react",  icon: "🐾", name: "反應貓爪",   tip: "付費🪙3" },
+    { id: "cup_guess",   icon: "🎲", name: "猜杯仔",     tip: "全通7關🪙15" },
+    { id: "claw_react",  icon: "🐾", name: "反應貓爪",   tip: "🪙3·免精力·限50/h" },
     { id: "memory_seq",  icon: "🧠", name: "記憶閃燈",   tip: "4/6/8掣" }
   ];
 
   // === Dedicated Exclusive Mini-Game Catalog (12 Adults x1 + 36 Elders x2, ZERO redirects!) ===
   const ADULT_EXCL_GAMES = {
-    a_angel:    { mech: "feather_glide", icon: "🪽", name: "聖光接羽",   rule: "移動聖光托盤接住飄落金羽，避開烏雲！", accent: "#f472b6" },
+    a_angel:    { mech: "feather_tap",   icon: "🪽", name: "聖光接羽",   rule: "限時點中浮現嘅金羽同星核儲連擊，避開雷羽！", accent: "#f472b6" },
     a_chef:     { mech: "oven_timing",   icon: "🧁", name: "火候焗蛋糕", rule: "指標掃入金色火候區時即刻撳停，連中 5 次！", accent: "#f59e0b" },
     a_scholar:  { mech: "scroll_pairs",  icon: "📜", name: "古卷配對",   rule: "揭開 3×2 古卷牌，限時找出全部 3 對圖騰！", accent: "#3b82f6" },
     a_foodie:   { mech: "conveyor_grab", icon: "🍜", name: "拉麵大口夾", rule: "美食滑過中央金色筷子區時即刻撳夾！", accent: "#ea580c" },
@@ -5418,6 +5440,7 @@
   });
 
   function launchExclusiveGame(spec) {
+    if (!requireEnergy(7, spec.name)) return;
     const q = getExclQuota();
     if (q.rem <= 0) {
       sfx("miss");
@@ -5458,7 +5481,7 @@
       area.innerHTML = `<div style="text-align:center;font-weight:800;color:#2b1d28;padding:10px;">
         <div style="font-size:32px;margin-bottom:6px;">${spec.icon}</div>
         <div style="font-size:15px;margin-bottom:4px;">${escapeHtml(label)}</div>
-        <div style="font-size:13px;color:#b45309;margin-bottom:12px;">獲得 🪙${coins} · +${spec.bonusXp || 10} XP</div>
+        <div style="font-size:13px;color:#b45309;margin-bottom:12px;">獲得 🪙${coins}</div>
         <button class="primary-btn" type="button" id="btnExclDone" style="margin-top:0;">領取獎勵</button>
       </div>`;
       document.getElementById("btnExclDone")?.addEventListener("click", () => {
@@ -5469,45 +5492,76 @@
 
     const m = spec.mech;
 
-    // 1. feather_glide (a_angel): move pad left/right to catch feathers, dodge dark clouds
-    if (m === "feather_glide") {
-      let px = 50, tLeft = 18, items = [];
-      area.innerHTML = `<div id="fgBox" style="position:relative;width:100%;height:150px;background:linear-gradient(#e0f2fe,#fce7f3);border:2px solid #2b1d28;border-radius:10px;overflow:hidden;">
-        <div id="fgPad" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:22px;">🪽</div>
+    // 1. feather_tap (a_angel): tap glowing golden feathers & star cores swaying in the sky, dodge thunder feathers
+    if (m === "feather_tap") {
+      let tLeft = 18, combo = 0, bestCombo = 0, items = [], tick = 0;
+      area.innerHTML = `<div style="display:flex;justify-content:space-between;width:100%;font-size:12px;font-weight:800;margin-bottom:4px;color:#831843;">
+        <span id="ftCombo">連擊 x0</span><span>🌟+3 · 🪶+1 · ⛈️-2</span>
       </div>
-      <div style="display:flex;gap:12px;width:100%;">
-        <button class="food-btn" id="fgL" style="flex:1;padding:10px;">⬅️ 左</button>
-        <button class="food-btn" id="fgR" style="flex:1;padding:10px;">右 ➡️</button>
-      </div>`;
-      const box = area.querySelector("#fgBox"), pad = area.querySelector("#fgPad");
-      area.querySelector("#fgL").onclick = () => { px = Math.max(10, px - 16); pad.style.left = px + "%"; };
-      area.querySelector("#fgR").onclick = () => { px = Math.min(90, px + 16); pad.style.left = px + "%"; };
-      let tick = 0;
+      <div id="ftBox" style="position:relative;width:100%;height:178px;background:linear-gradient(180deg,#bae6fd 0%,#fce7f3 65%,#fef9c3 100%);border:2px solid #2b1d28;border-radius:12px;overflow:hidden;touch-action:manipulation;user-select:none;"></div>`;
+      const box = area.querySelector("#ftBox");
+      const comboEl = area.querySelector("#ftCombo");
+      const spawnFeather = () => {
+        if (items.length >= 6) return;
+        const r = Math.random();
+        const kind = r < 0.27 ? "bad" : (r < 0.41 ? "star" : "gold");
+        const el = document.createElement("button");
+        el.type = "button";
+        el.textContent = kind === "bad" ? "⛈️" : (kind === "star" ? "🌟" : "🪶");
+        const bx = 12 + Math.random() * 76;
+        const by = 16 + Math.random() * 68;
+        const ttl = kind === "star" ? 11 : (kind === "bad" ? 17 : 15);
+        const phase = Math.random() * Math.PI * 2;
+        el.style.cssText = `position:absolute;left:${bx}%;top:${by}%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;border:2px solid ${kind === "star" ? "#f59e0b" : (kind === "bad" ? "#475569" : "#f472b6")};background:${kind === "star" ? "rgba(254,240,138,0.92)" : (kind === "bad" ? "rgba(203,213,225,0.88)" : "rgba(255,255,255,0.86)")};font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(0,0,0,0.16);`;
+        const obj = { el, bx, by, age: 0, ttl, phase, kind, dead: false };
+        el.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+          if (obj.dead) return;
+          obj.dead = true;
+          el.remove();
+          if (kind === "bad") {
+            combo = 0;
+            setScore(Math.max(0, score - 2));
+            comboEl.textContent = "連擊中斷！";
+            sfx("miss"); haptic(35);
+          } else {
+            combo++;
+            if (combo > bestCombo) bestCombo = combo;
+            const bonus = combo > 0 && combo % 3 === 0 ? 1 : 0;
+            const add = (kind === "star" ? 3 : 1) + bonus;
+            setScore(score + add);
+            comboEl.textContent = bonus ? `連擊 x${combo} (+1獎勵!)` : `連擊 x${combo}`;
+            sfx("coin"); haptic(15);
+          }
+        });
+        box.appendChild(el);
+        items.push(obj);
+      };
+      spawnFeather();
+      spawnFeather();
       exclTimer = setInterval(() => {
         tick++;
         if (tick % 10 === 0) {
-          tLeft--; timerEl.textContent = `剩 ${tLeft}s`;
-          if (tLeft <= 0) return endGame(4 + score, `接到 ${score} 條聖光羽毛！`);
+          tLeft--;
+          timerEl.textContent = `剩 ${tLeft}s`;
+          if (tLeft <= 0) return endGame(score + Math.floor(bestCombo / 2), `聖光羽陣 ${score} 分（最高連擊 x${bestCombo}）！`);
         }
-        if (tick % 7 === 0) {
-          const el = document.createElement("div");
-          const isBad = Math.random() < 0.28;
-          el.textContent = isBad ? "⛈️" : "🪶";
-          const ix = 12 + Math.random() * 76;
-          el.style.cssText = `position:absolute;left:${ix}%;top:-10px;transform:translateX(-50%);font-size:20px;`;
-          box.appendChild(el);
-          items.push({ el, x: ix, y: 0, bad: isBad });
-        }
+        const spawnEvery = tLeft <= 7 ? 5 : 7;
+        if (tick % spawnEvery === 0) spawnFeather();
         items = items.filter((it) => {
-          it.y += 8;
-          it.el.style.top = it.y + "px";
-          if (it.y >= 118 && Math.abs(it.x - px) < 16) {
+          if (it.dead) return false;
+          it.age++;
+          const sway = Math.sin(it.age * 0.45 + it.phase) * 5;
+          const rise = it.age * 0.9;
+          it.el.style.left = `${Math.max(10, Math.min(90, it.bx + sway))}%`;
+          it.el.style.top = `${Math.max(12, it.by - rise)}%`;
+          const fade = Math.max(0.25, 1 - (it.age / it.ttl) * 0.75);
+          it.el.style.opacity = fade.toFixed(2);
+          if (it.age >= it.ttl) {
+            it.dead = true;
             it.el.remove();
-            if (it.bad) { setScore(Math.max(0, score - 1)); sfx("miss"); }
-            else { setScore(score + 1); sfx("coin"); }
             return false;
           }
-          if (it.y > 152) { it.el.remove(); return false; }
           return true;
         });
       }, 100);
@@ -5897,9 +5951,8 @@
         <div style="display:grid;grid-template-columns:${exList.length > 1 ? "1fr 1fr" : "1fr"};gap:6px;">
           ${exList.map((g, idx) => {
             const rewardTxt = g.tier === "老年專屬" ? "🪙6–13" : "🪙4–10";
-            return `<button class="food-btn" data-launch-ex-idx="${idx}" ${exhausted ? "disabled" : ""} style="background:${exhausted ? "#e5e7eb" : "linear-gradient(135deg,#fef08a,#fde047)"};opacity:${exhausted ? 0.65 : 1};display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 6px;">
+            return `<button class="food-btn" data-launch-ex-idx="${idx}" ${exhausted ? "disabled" : ""} style="background:${exhausted ? "#e5e7eb" : "linear-gradient(135deg,#fef08a,#fde047)"};opacity:${exhausted ? 0.65 : 1};display:flex;align-items:center;justify-content:center;padding:8px 6px;">
               <span style="font-size:12.5px;font-weight:900;">${g.icon} ${escapeHtml(g.name)}</span>
-              <span style="font-size:10px;opacity:0.8;">${escapeHtml(g.tier)} · ${rewardTxt} · +${g.bonusXp} XP</span>
             </button>`;
           }).join("")}
         </div>`;
@@ -5914,9 +5967,8 @@
     }
     const grid = document.getElementById("gamesListGrid");
     grid.innerHTML = MINI_GAMES.map((g) =>
-      `<button class="food-btn" data-launch-g="${g.id}" style="display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;">
-        <span>${g.icon} ${escapeHtml(g.name)}</span>
-        <span style="font-size:10px;opacity:0.7;">${escapeHtml(g.tip)}</span>
+      `<button class="food-btn" data-launch-g="${g.id}" style="display:flex;align-items:center;justify-content:center;padding:9px 6px;">
+        <span style="font-weight:800;">${g.icon} ${escapeHtml(g.name)}</span>
       </button>`
     ).join("");
     grid.querySelectorAll("[data-launch-g]").forEach((btn) => {
@@ -5924,11 +5976,23 @@
     });
   }
 
-  function finishArcadeCoins(coins, summaryText, bonusXp = 0, isChallenge = false) {
+  function requireEnergy(cost, label) {
+    if (cost <= 0) return true;
+    if ((state.energy || 0) < cost) {
+      sfx("miss");
+      haptic(30);
+      showToast(`精力唔夠（需要 ${cost} 精力），先瞓覺或休息回血再玩${label ? `「${label}」` : ""}！`);
+      setSpeech(`好攰呀…要至少 ${cost} 精力先玩到喵，瞓陣覺回血先啦！`);
+      return false;
+    }
+    return true;
+  }
+
+  function finishArcadeCoins(coins, summaryText, bonusXp = 0, isChallenge = false, energyCost = 7) {
     const safeCoins = Math.max(0, Math.min(24, Math.floor(coins)));
     state.coins = (state.coins || 0) + safeCoins;
     state.happy = clamp(state.happy + Math.min(20, 4 + safeCoins * 2));
-    state.energy = clamp(state.energy - 7);
+    if (energyCost > 0) state.energy = clamp(state.energy - energyCost);
     state.xp += 6 + safeCoins + bonusXp;
     state.habits.plays = (state.habits.plays || 0) + 1;
     meta.totalPlays = (meta.totalPlays || 0) + 1;
@@ -5999,8 +6063,8 @@
     beat_tap:    "跟住 16-bit 音樂節奏，音符到黃線時敲擊對應按鈕！",
     dodge_rain:  "用「上下左右」方向掣，喺黃格預警變紅光前逃去安全格！",
     math_quiz:   "5 題速算，答得越快越準，賺到金幣越多！",
-    cup_guess:   "跟實魚乾位置，共 7 關越嚟越快，過關累積金幣！",
-    claw_react:  "入場費 🪙3！變綠即撳：<280ms 🪙9／<320ms 🪙6／<450ms 🪙3。",
+    cup_guess:   "跟實魚乾位置，共 7 關越嚟越快，全通 7 關先有 🪙15！",
+    claw_react:  "入場費 🪙3（免精力，每小時限 50 場）！變綠即撳：<280ms 🪙9／<320ms 🪙6／<450ms 🪙3。",
     memory_seq:  "記住隨機閃燈次序（4/6/8 個按鈕），挑戰腦力極限！"
   };
 
@@ -6012,18 +6076,37 @@
   function launchMiniGameById(gameId, customName = null, bonusXp = 0) {
     const g = MINI_GAMES.find((x) => x.id === gameId) || MINI_GAMES[0];
     const title = customName || g.name;
+    const gameEnergyCost = g.id === "claw_react" ? 0 : (g.id === "catch_fish" ? 10 : (g.id === "butterfly" ? 8 : 7));
+    if (!requireEnergy(gameEnergyCost, title)) return;
     document.getElementById("gamesModal").classList.remove("open");
     if (state.sleeping) state.sleeping = false;
     showGameIntroToast(g.id);
 
-    // 8. 反應貓爪 — 付費 $3!
+    // 8. 反應貓爪 — 付費 $3 + 每小時限 50 場!
     if (g.id === "claw_react") {
+      const CLAW_HOURLY_CAP = 50;
+      const CLAW_WINDOW_MS = 60 * 60 * 1000;
+      const nowMs = Date.now();
+      const recentClaw = Array.isArray(meta.clawPlays)
+        ? meta.clawPlays.filter((ts) => Number.isFinite(ts) && ts > nowMs - CLAW_WINDOW_MS)
+        : [];
+      meta.clawPlays = recentClaw;
+      if (recentClaw.length >= CLAW_HOURLY_CAP) {
+        const waitMs = Math.max(0, (recentClaw[0] + CLAW_WINDOW_MS) - nowMs);
+        sfx("miss"); haptic(30);
+        showToast(`反應貓爪每小時限玩 ${CLAW_HOURLY_CAP} 場！請 ${formatWaitMs(waitMs)} 後再玩`);
+        setSpeech(`你撳到貓爪都熱晒啦！每小時限玩 ${CLAW_HOURLY_CAP} 場，抖陣再嚟喵～`);
+        saveJSON(META_KEY, meta);
+        return;
+      }
       if ((state.coins || 0) < 3) {
         sfx("miss"); haptic(30);
         showToast("反應貓爪入場費需要 🪙3 金幣！");
         setSpeech("入場費要 🪙3 呀…先玩其他免費遊戲賺幣喵！");
         return;
       }
+      meta.clawPlays.push(nowMs);
+      saveJSON(META_KEY, meta);
       state.coins -= 3;
       saveJSON(SAVE_KEY, state);
       renderUI();
@@ -6525,10 +6608,10 @@
               if (!meta.rhythmFC || typeof meta.rhythmFC !== "object") meta.rhythmFC = {};
               meta.rhythmFC[song.shortTitle] = true;
               state.happy = clamp(state.happy + 6 + lvNum);
-              showToast(`👑 100% FULL COMBO！Lv.${lvNum} 額外 +🪙${tierBonusCoins} +${tierBonusXp}XP`);
+              showToast(`👑 100% FULL COMBO！Lv.${lvNum} 額外 +🪙${tierBonusCoins}`);
             } else if (is80) {
               state.happy = clamp(state.happy + 3);
-              showToast(`🌟 命中率 ${accPct}%（≥80%）！Lv.${lvNum} 額外 +🪙${tierBonusCoins} +${tierBonusXp}XP`);
+              showToast(`🌟 命中率 ${accPct}%（≥80%）！Lv.${lvNum} 額外 +🪙${tierBonusCoins}`);
             }
             saveJSON(META_KEY, meta);
             checkAchievements();
@@ -6871,21 +6954,21 @@
         }, 100);
       }
 
-      // 6. 切西瓜 (加速 + 22秒遊玩時間!)
+      // 6. 切西瓜 (高難加速 + 22秒遊玩時間!)
       else if (g.id === "slice_melon") {
         let score = 0, time = 22, items = [], tk = 0;
         body.innerHTML = `<canvas id="arcC" width="280" height="190" style="width:100%;border:3px solid var(--shell-border);border-radius:12px;background:#fef3c7;cursor:crosshair;"></canvas>
-          <div class="hint" style="text-align:center;margin-top:4px;">越後越密越快！切中 💣 即刻結束</div>`;
+          <div class="hint" style="text-align:center;margin-top:4px;">高速細靶＋密集炸彈！切中 💣 即刻結束</div>`;
         const c = body.querySelector("#arcC"), cx = c.getContext("2d");
         c.addEventListener("pointerdown", (e) => {
           const r = c.getBoundingClientRect();
           const mx = ((e.clientX - r.left) / r.width) * 280, my = ((e.clientY - r.top) / r.height) * 190;
           for (let i = items.length - 1; i >= 0; i--) {
             const it = items[i];
-            if (Math.hypot(mx - it.x, my - it.y) < 26) {
+            if (Math.hypot(mx - it.x, my - it.y) < 18) {
               if (it.bomb) {
                 close();
-                finishArcadeCoins(Math.min(14, Math.floor(score * 0.55)), `炸彈結束！切咗 ${score} 個`, bonusXp, false);
+                finishArcadeCoins(Math.min(12, Math.floor(score * 0.45)), `炸彈結束！切咗 ${score} 個`, bonusXp, false);
                 return;
               }
               score++; sfx("coin"); items.splice(i, 1); break;
@@ -6895,19 +6978,28 @@
         regInt(() => {
           if (isClosed()) return;
           tk++; time -= 0.03;
-          const spawnEvery = Math.max(11, 24 - Math.floor((22 - time) / 2));
+          const spawnEvery = Math.max(8, 19 - Math.floor((22 - time) / 2));
           if (tk % spawnEvery === 0) {
-            const late = time < 12;
-            const isRedBomb = late && Math.random() < 0.22;
-            const isBomb = isRedBomb || Math.random() < 0.22;
-            items.push({ x: 30 + Math.random() * 220, y: 195, vx: (Math.random() - 0.5) * (late ? 3.1 : 2.5), vy: -(7.2 + Math.random() * 2.3), bomb: isBomb, redBomb: isRedBomb, ico: Math.random() < 0.5 ? "🍉" : "🍎" });
+            const late = time < 14;
+            const spawnOne = (isBombForced = null, baseX = null) => {
+              const isRedBomb = isBombForced === null ? (late && Math.random() < 0.34) : (isBombForced && late && Math.random() < 0.5);
+              const isBomb = isBombForced === null ? (isRedBomb || Math.random() < (late ? 0.34 : 0.28)) : isBombForced;
+              const x0 = baseX !== null ? Math.max(24, Math.min(256, baseX)) : (26 + Math.random() * 228);
+              items.push({ x: x0, y: 195, vx: (Math.random() - 0.5) * (late ? 3.8 : 3.0), vy: -(8.4 + Math.random() * 2.4), bomb: isBomb, redBomb: isRedBomb, ico: Math.random() < 0.5 ? "🍉" : "🍎" });
+            };
+            const firstX = 26 + Math.random() * 228;
+            spawnOne(null, firstX);
+            if (late && Math.random() < 0.38) {
+              const offset = (Math.random() < 0.5 ? -1 : 1) * (34 + Math.random() * 30);
+              spawnOne(true, firstX + offset);
+            }
           }
           cx.clearRect(0, 0, 280, 190);
-          cx.font = "26px serif"; cx.textAlign = "center"; cx.textBaseline = "middle";
+          cx.font = "22px serif"; cx.textAlign = "center"; cx.textBaseline = "middle";
           for (let i = items.length - 1; i >= 0; i--) {
-            const it = items[i]; it.vy += 0.18; it.x += it.vx; it.y += it.vy;
+            const it = items[i]; it.vy += 0.26; it.x += it.vx; it.y += it.vy;
             if (it.redBomb) {
-              cx.fillStyle = "#dc2626"; cx.beginPath(); cx.arc(it.x, it.y, 13, 0, Math.PI * 2); cx.fill();
+              cx.fillStyle = "#dc2626"; cx.beginPath(); cx.arc(it.x, it.y, 12, 0, Math.PI * 2); cx.fill();
               cx.fillText("💣", it.x, it.y);
             } else {
               cx.fillText(it.bomb ? "💣" : it.ico, it.x, it.y);
@@ -6917,7 +7009,7 @@
           hud.innerHTML = `<span>切開：${score} 個</span><span>剩餘 ${Math.max(0, time).toFixed(1)}s</span>`;
           if (time <= 0) {
             close();
-            finishArcadeCoins(Math.min(12, Math.floor(score * 0.45)), `切西瓜 ${score} 個`, bonusXp, score >= 18);
+            finishArcadeCoins(Math.min(12, Math.floor(score * 0.45)), `切西瓜 ${score} 個`, bonusXp, score >= 16);
           }
         }, 30);
       }
@@ -7140,25 +7232,24 @@
         nextQ();
       }
 
-      // 7. 猜杯仔 — 共 7 關，越嚟越難，每過一關更多金幣!
+      // 7. 猜杯仔 — 共 7 關，全通 7 關先有 15 金幣!
       else if (g.id === "cup_guess") {
-        let stage = 1, totalCoins = 0;
+        let stage = 1;
         const startStage = () => {
           if (isClosed()) return;
           const cupCount = stage >= 5 ? 4 : 3;
           const swapTotal = 4 + stage * 2;
           const swapMs = Math.max(190, 380 - stage * 26);
-          const stageReward = stage + (stage >= 6 ? 2 : 0);
           let slots = Array.from({ length: cupCount }, (_, i) => i);
           const fishCup = Math.floor(Math.random() * cupCount);
           let ready = false, swaps = 0;
           const stepW = cupCount === 4 ? 66 : 86;
           const left0 = cupCount === 4 ? 14 : 20;
           const posX = (p) => left0 + p * stepW;
-          hud.innerHTML = `<span>第 ${stage}/7 關 (${cupCount}杯)</span><span>累積：🪙${totalCoins}</span>`;
+          hud.innerHTML = `<span>第 ${stage}/7 關 (${cupCount}杯)</span><span>全通獎：🪙15</span>`;
           body.innerHTML = `<div style="position:relative;height:94px;background:#fef3c7;border:3px solid var(--shell-border);border-radius:12px;margin-bottom:8px;">
             ${slots.map((i) => `<button data-cup="${i}" style="position:absolute;top:22px;left:${posX(i)}px;width:54px;height:52px;font-size:26px;border:none;background:transparent;cursor:pointer;transition:left ${swapMs * 0.78}ms ease;">${i === fishCup ? "🐟" : "🥤"}</button>`).join("")}
-          </div><div class="hint" id="cupHint" style="text-align:center;">睇實條魚！（過關 +🪙${stageReward}）</div>`;
+          </div><div class="hint" id="cupHint" style="text-align:center;">睇實條魚！（全通 7 關先有 🪙15）</div>`;
           const cupBtns = body.querySelectorAll("[data-cup]");
           regTo(() => {
             if (isClosed()) return;
@@ -7182,17 +7273,17 @@
             if (!ready) return;
             ready = false;
             if (Number(bt.dataset.cup) === fishCup) {
-              totalCoins += stageReward; sfx("coin");
+              sfx("coin");
               if (stage >= 7) {
                 close();
-                finishArcadeCoins(Math.min(18, totalCoins), "猜杯仔 7 關全通！", bonusXp, true);
+                finishArcadeCoins(15, "猜杯仔 7 關全通！", bonusXp, true);
               } else {
                 stage++;
                 regTo(startStage, 400);
               }
             } else {
               close();
-              finishArcadeCoins(Math.min(16, totalCoins), `猜杯仔過到第 ${stage - 1} 關`, bonusXp, stage >= 4);
+              finishArcadeCoins(0, `猜杯仔失敗（止步第 ${stage} 關，需全通 7 關先有獎）`, 0, false);
             }
           }));
         };
@@ -7215,13 +7306,13 @@
         rb.addEventListener("click", () => {
           if (waiting) {
             close();
-            finishArcadeCoins(0, "偷步撳早咗！入場費已扣", 0, false);
+            finishArcadeCoins(0, "偷步撳早咗！入場費已扣", 0, false, 0);
             return;
           }
           const ms = Math.round(performance.now() - readyAt);
           const coins = ms < 280 ? 9 : (ms < 320 ? 6 : (ms < 450 ? 3 : 1));
           close();
-          finishArcadeCoins(coins, `反應速度 ${ms}ms`, bonusXp, ms < 280);
+          finishArcadeCoins(coins, `反應速度 ${ms}ms`, bonusXp, ms < 280, 0);
         });
       }
     });
@@ -7240,6 +7331,7 @@
     });
   });
   document.getElementById("btnButterflyGame").addEventListener("click", () => {
+    if (!requireEnergy(8, "拍蝴蝶")) return;
     diffPanel.classList.remove("show");
     if (state.sleeping) state.sleeping = false;
     const targets = [];
@@ -7421,7 +7513,6 @@
     document.getElementById("statusGrid").innerHTML = `
       <div class="info-card">名字<b>${escapeHtml(state.name)}</b></div>
       <div class="info-card">階段<b>Lv.${lvl.lv} ${lvl.title}</b></div>
-      <div class="info-card">成長經驗<b>${state.xp} XP</b></div>
       <div class="info-card">封神進度<b>${Math.min(100, Math.floor((ageMin / TWO_DAYS_MIN) * 100))}% (${Math.floor(ageMin / 60)}/48小時)</b></div>
       <div class="info-card">養育難度<b>${(CARE_DIFFS.find(c=>c.id===state.careDiffId)||CARE_DIFFS[0]).label}</b></div>
       <div class="info-card">圖鑑進度<b>${(meta.unlockedForms||[]).length}/${Object.keys(EVO_TREE).length} 種</b></div>
@@ -8595,15 +8686,84 @@
     document.getElementById("settingsModal").classList.add("open");
   });
 
+  const EVO_POTIONS = [
+    { id: "pot_evo_s", name: "⚡ 成長加速藥（中級）", desc: "即時推進 +4 小時成長時間（可即時觸發進化檢查）", addMin: 240,  price: 350 },
+    { id: "pot_evo_m", name: "🔥 神速進化藥（高級）", desc: "即時推進 +12 小時成長時間，助幼貓直衝成年！", addMin: 720,  price: 750 },
+    { id: "pot_evo_l", name: "👑 時光躍遷聖藥（傳說）", desc: "即時推進 +24 小時成長時間，直推半個封神週期！", addMin: 1440, price: 1500 }
+  ];
   const SHOP_SUB_LABELS = { wall: "牆紙", floor: "地板", rug: "地毯", wallDecor: "牆上", decor: "擺設" };
   let shopTab = "room";
   function renderShopModal() {
-    shopTab = "room"; // 商店只賣房間佈置（零食／帽飾已下架）
+    if (shopTab !== "potion") shopTab = "room";
+    document.querySelectorAll("[data-shop-tab]").forEach((tb) => {
+      const active = tb.dataset.shopTab === shopTab;
+      tb.style.background = active ? "#facc15" : "";
+      tb.style.borderColor = active ? "#b45309" : "";
+    });
     const roomItems = SHOP_ITEMS.filter((x) => x.type === "room");
     const ownedRoom = (state.ownedItems || []).filter((id) => roomItems.some((x) => x.id === id));
     document.getElementById("shopCoinsText").textContent = `🪙 ${state.coins || 0}（已擁有佈置 ${ownedRoom.length}/${roomItems.length}）`;
     const list = document.getElementById("shopItemsList");
     const subTabsEl = document.getElementById("shopRoomSubTabs");
+    if (shopTab === "potion") {
+      if (subTabsEl) subTabsEl.style.display = "none";
+      const usedPotions = Array.isArray(state.usedPotions) ? state.usedPotions : [];
+      const curStage = getForm(state.currentFormId).stage;
+      const atMax = curStage === 3 && (state.ageMinutes || 0) >= TWO_DAYS_MIN;
+      const remHrs = Math.max(0, ((TWO_DAYS_MIN - (state.ageMinutes || 0)) / 60)).toFixed(1);
+      list.innerHTML = `<div class="hint" style="margin-bottom:4px;">${atMax ? "✨ 已達封神門檻，無需再飲用加速藥！" : `距封神還剩約 ${remHrs} 小時 · 每種藥每隻貓限購 1 次`}</div>` +
+        EVO_POTIONS.map((p) => {
+          const alreadyUsed = usedPotions.includes(p.id);
+          const disabled = atMax || alreadyUsed;
+          const btnText = alreadyUsed ? "已購" : (atMax ? "已滿" : `🪙${p.price} 飲用`);
+          return `<div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;opacity:${disabled ? 0.6 : 1};">
+            <div><b>${escapeHtml(p.name)}</b><span style="font-size:11px;color:var(--muted);">${escapeHtml(p.desc)}（限購1次）</span></div>
+            <button class="food-btn" data-pot-buy="${p.id}" ${disabled ? "disabled" : ""}>${btnText}</button>
+          </div>`;
+        }).join("");
+      list.querySelectorAll("[data-pot-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = EVO_POTIONS.find((x) => x.id === btn.dataset.potBuy);
+          if (!p) return;
+          if (!Array.isArray(state.usedPotions)) state.usedPotions = [];
+          if (state.usedPotions.includes(p.id)) {
+            showToast("呢隻貓已經買過呢款藥啦！下隻新貓先可以再買～");
+            sfx("miss");
+            return;
+          }
+          if (getForm(state.currentFormId).stage === 3 && (state.ageMinutes || 0) >= TWO_DAYS_MIN) {
+            showToast("已經到達封神門檻啦，唔使再飲加速藥！");
+            sfx("miss");
+            return;
+          }
+          if ((state.coins || 0) < p.price) {
+            showToast(`金幣唔夠！需要 🪙${p.price} 喵～`);
+            sfx("miss");
+            return;
+          }
+          state.coins -= p.price;
+          state.usedPotions.push(p.id);
+          const beforeForm = state.currentFormId;
+          state.ageMinutes = Math.min(TWO_DAYS_MIN, (state.ageMinutes || 0) + p.addMin);
+          checkDayEvolution();
+          const evolved = state.currentFormId !== beforeForm;
+          sfx("happy"); haptic([30, 20, 45]);
+          if (evolved) {
+            showToast(`🧪 飲咗 ${p.name}！成功進化成「${getForm(state.currentFormId).title}」！`);
+          } else if (getForm(state.currentFormId).stage === 3 && state.ageMinutes >= TWO_DAYS_MIN) {
+            showToast(`🧪 飲咗 ${p.name}！已達封神門檻，可以進行封神儀式！`);
+            setSpeech("🌟 時光躍遷完成！已經可以封神啦喵！");
+          } else {
+            showToast(`🧪 已飲用 ${p.name}！成長時間 +${Math.round(p.addMin / 60)} 小時！`);
+            setSpeech(`身體暖笠笠～感覺長大咗 ${Math.round(p.addMin / 60)} 小時喵！`);
+          }
+          saveJSON(SAVE_KEY, state);
+          renderUI();
+          renderShopModal();
+        });
+      });
+      return;
+    }
     if (subTabsEl) {
       subTabsEl.style.display = "flex";
       if (!window._shopRoomSub) window._shopRoomSub = "wall";
@@ -8915,38 +9075,92 @@
     const roomGated = roomAll.filter((x) => (x.reqForms || 0) > 0).length;
     const roomMaxGate = Math.max(0, ...roomAll.map((x) => x.reqForms || 0));
     const roomSlotStats = ["wall", "floor", "rug", "wallDecor", "decor"].map((sl) => `${SHOP_SUB_LABELS[sl]} ${roomAll.filter((x) => x.slot === sl).length}`).join(" / ");
+    const card = (title, body, bg = "#fffdf7", border = "#e5dccb") =>
+      `<div style="background:${bg};border:1.5px solid ${border};border-radius:10px;padding:9px 10px;margin-bottom:7px;font-size:11.5px;line-height:1.55;">
+        <div style="font-weight:900;font-size:12px;margin-bottom:3px;color:#2b1d28;">${title}</div>${body}
+      </div>`;
     if (tab === "rules") {
       const sw = getSleepWindow();
-      sum.textContent = "48 小時真實時間養成 · 零隨機 52 形態進化 · 離線自動結算";
+      sum.textContent = "新手必讀 · 48 小時養成 52 形態貓咪";
       box.innerHTML = [
-        `<div class="log-item cat"><b>⏳ 三階段成長（共 48 小時）</b><br/>幼年 0–9.6h（20%）→ 成年 9.6–31.2h（45%）→ 老年 31.2–48h（35%）→ 滿 48h 自動封神登榜！</div>`,
-        `<div class="log-item cat"><b>📉 每分鐘基礎衰減（1.0×）</b><br/>飽足 0.26 · 清潔 0.25 · 開心 0.24 · 精力 0.20<br/>性格倍率：溫順 0.85× / 活潑 1.15× / 嬌氣 1.40×；每粒便便額外 -0.18 清潔/分（×睡眠窗係數）。</div>`,
-        `<div class="log-item cat"><b>🌙 自動睡眠保護窗（9 小時）</b><br/>目前設定：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減降至 <b>${SLEEP_WINDOW_FACTOR}×</b> 且唔會生病／唔會扣健康，改動冷卻 48h）。<br/>手動小睡：飽足／清潔／開心 <b>×0.75</b>、精力 +3/分、健康 +0.4/分（小睡期間可以摸／傾偈／換佈置）。<br/>關閉程式照樣結算（最多 24 小時、每 10 分鐘一段）：精力離線回復 日間 +0.18/分、睡眠窗 +0.45/分。</div>`,
-        `<div class="log-item cat"><b>⚠️ 虛弱與死亡規則</b><br/>任何一項數值歸零累計 <b>2 小時</b>進入「虛弱」（影響進化）；累計 <b>3 小時</b>離世並彈出紀念畫面（重生免冷卻）。全數恢復 >0 時，虛弱累計時間會以 2 倍速回落；非睡眠窗下飽足或清潔低於 20 會扣健康 -0.4/分；健康低於 45 會生病。</div>`,
-        `<div class="log-item cat"><b>🍙 應急與冷卻</b><br/>清潔 🪙8（清潔小遊戲）· 治療 🪙22（精準投藥：指針掃入綠色區連中 3 次根治；每次失敗 +25 健康、+8XP）。金幣唔夠時每 <b>4 小時</b>可領取免費應急飯糰（+20飽/+3樂）及免費擦拭（+25潔）。</div>`,
-        `<div class="log-item cat"><b>🏠 房間佈置</b><br/>商店只售房間佈置（零食與帽飾已下架）：牆紙（含 12 款 🪙100 純色牆紙）・地板・地毯・牆上（3 位）・擺設（6 位：左／後左／後右／右＋地毯左／地毯右）。各分類 70 件以上（${roomSlotStats}）；多數金幣直購，部分需解鎖圖鑑形態（最多 ${roomMaxGate} 種貓）。已購佈置會 <b>跨封神／重生永久繼承</b>，唔會清空。</div>`
+        card("⏳ 成長與封神流程",
+          `• <b>幼年</b> 0–9.6 小時 → <b>成年</b> 9.6–31.2 小時 → <b>老年</b> 31.2–48 小時<br/>• 滿 <b>48 小時</b>自動封神入榜，開局可自選新幼貓。<br/>• <b>房間佈置永久繼承</b>，新貓金幣會<b>減半保留</b>。`, "#fefce8", "#fde047"),
+        card("💢 點樣先算「鬧貓咪」？",
+          `• 喺「傾偈」輸入包含：<b>曳、罰、嬲、鬧、打、笨、唔乖、angry、bad</b> 任何一字。<br/>• 貓咪會炸毛生氣（開心 <b>-8</b>），<b>鬧貓次數 +1</b>，會解鎖傲嬌／深淵／叛逆／浪人等路線！<br/>• <span style="color:#6b5360;">傾偈只影響互動同進化傾向，唔會免費補飽足／精力／清潔／健康。</span>`, "#fff1f2", "#fecdd3"),
+        card("🌙 休息、衰減與離線",
+          `• <b>睡眠保護窗</b>：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減降至 <b>${SLEEP_WINDOW_FACTOR}×</b>、唔會生病，改動冷卻 48h）。<br/>• <b>手動小睡</b>：精力 <b>+3/分</b>、健康 +0.4/分（其餘 0.75×）。<br/>• 關閉程式離線照樣計時（最多結算 24h），期間會回少少精力。`, "#eff6ff", "#bfdbfe"),
+        card("⚠️ 虛弱、生病與免費應急",
+          `• 任一狀態跌到 0 累計 <b>2h</b> 會「虛弱」，累計 <b>3h</b> 會離世。<br/>• 清潔 <b>🪙8</b> · 治療 <b>🪙22</b>（連中 3 次綠區根治）。<br/>• 唔夠金幣每 <b>4h</b> 可領<b>免費應急飯糰／擦拭</b>。`, "#fef2f2", "#fecaca"),
+        card(`🏠 房間佈置與 AR 相簿`,
+          `• 商店共 <b>${roomAll.length} 件</b>（${roomSlotStats}），跨轉生永久保存。<br/>• AR 支援 <b>9:16 直度影相（1080×1920）</b>、<b>錄影</b>、前後鏡切換、焦距縮放同相簿保存。`, "#f0fdf4", "#bbf7d0")
+      ].join("");
+    } else if (tab === "games") {
+      const basicMeta = {
+        catch_fish:  { en: "10", rw: "簡上限🪙10／普🪙14／困🪙18" },
+        butterfly:   { en: "8",  rw: "上限🪙14" },
+        yarn_bounce: { en: "7",  rw: "上限🪙10" },
+        whack_mouse: { en: "7",  rw: "上限🪙11" },
+        star_catch:  { en: "7",  rw: "依存活秒數及星數計幣" },
+        slice_melon: { en: "7",  rw: "上限🪙12" },
+        pop_balloon: { en: "7",  rw: "上限🪙11" },
+        gem_dig:     { en: "7",  rw: "上限🪙11（超時上限🪙10）" },
+        target_shot: { en: "7",  rw: "上限🪙16" },
+        beat_tap:    { en: "7",  rw: "依命中率及難度計幣" },
+        dodge_rain:  { en: "7",  rw: "每波+🪙1，上限🪙13" },
+        math_quiz:   { en: "7",  rw: "依答對題數及速度計幣" },
+        cup_guess:   { en: "7",  rw: "全通 7 關🪙15，中途錯🪙0" },
+        claw_react:  { en: "0",  rw: "入場🪙3（限50場/h）· <280ms 🪙9／<320ms 🪙6／<450ms 🪙3／慢咗🪙1" },
+        memory_seq:  { en: "7",  rw: "上限🪙14" }
+      };
+      const adultEntries = Object.entries(ADULT_EXCL_GAMES);
+      const elderEntries = Object.entries(ELDER_EXCL_GAMES);
+      sum.textContent = `基本 ${MINI_GAMES.length} 款 · 成貓專屬 ${adultEntries.length} 款 · 老年專屬 ${elderEntries.length} 款（專屬每 24h 限 ${EXCL_DAILY_CAP} 次）`;
+      const basicHtml = MINI_GAMES.map((g) => {
+        const bm = basicMeta[g.id] || { en: "7", rw: "依得分計幣" };
+        const desc = GAME_DESC[g.id] || "";
+        return `<div style="padding:5px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.45;"><b>${g.icon} ${escapeHtml(g.name)}</b>（耗 ${bm.en} 精力）<br/>玩法：${escapeHtml(desc)}<br/><span style="color:#b45309;">獎賞：${escapeHtml(bm.rw)}</span></div>`;
+      }).join("");
+      const adultHtml = adultEntries.map(([fid, g]) => {
+        const ft = EVO_TREE[fid] ? EVO_TREE[fid].title : fid;
+        return `<div style="padding:4px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.4;"><b>${g.icon} ${escapeHtml(g.name)}</b>（${escapeHtml(ft)}）<br/>${escapeHtml(g.rule)}</div>`;
+      }).join("");
+      const elderHtml = elderEntries.map(([fid, g]) => {
+        const ft = EVO_TREE[fid] ? EVO_TREE[fid].title : fid;
+        return `<div style="padding:4px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.4;"><b>${g.icon} ${escapeHtml(g.name)}</b>（${escapeHtml(ft)}）<br/>${escapeHtml(g.rule)}</div>`;
+      }).join("");
+      box.innerHTML = [
+        `<div class="log-item cat"><b>🕹️ 基本小遊戲（${MINI_GAMES.length} 款）</b>${basicHtml}</div>`,
+        `<div class="log-item cat"><b>⭐ 成貓專屬小遊戲（${adultEntries.length} 款 · 耗 7 精力 · 獎賞 🪙4–10）</b>${adultHtml}</div>`,
+        `<div class="log-item cat"><b>👑 老年專屬小遊戲（${elderEntries.length} 款 · 耗 7 精力 · 獎賞 🪙6–13）</b>${elderHtml}</div>`
       ].join("");
     } else if (tab === "econ") {
-      sum.textContent = `新貓起步 🪙10 · 清潔 🪙8 · 治療 🪙22 · 房間佈置 ${roomAll.length} 件`;
+      sum.textContent = "新貓起步 🪙10 · 封神／重生保留一半金幣";
       box.innerHTML = [
-        `<div class="log-item cat"><b>🎮 小遊戲金幣上限</b><br/>接嘢（簡 10 / 普 14 / 困 18🪙）· 捉蝴蝶／切水果（14🪙）· 街機統一上限（16🪙）· 爪速反應入場 🪙3（<280ms +9／<320ms +6／<450ms +3）。每次小遊戲耗 7–10 精力（視遊戲）。</div>`,
-        `<div class="log-item cat"><b>🍽️ 各階段糧價</b><br/>幼年：🪙7–12 · 成年（四系專屬）：🪙12–26 · 老年：🪙14–30。商店已取消零食，肚餓請直接餵食。</div>`,
-        `<div class="log-item cat"><b>🛍️ 房間佈置收藏</b><br/>共 ${roomAll.length} 件（${roomSlotStats}）：金幣直購 ${roomCoinOnly} 件、需解鎖圖鑑形態 ${roomGated} 件（最多只需解鎖 ${roomMaxGate} 種貓）。全部永久繼承。</div>`,
-        `<div class="log-item cat"><b>📅 每日福利與免費賺幣</b><br/>7 日連簽（🪙10–60＋第 7 日全狀態 +30）、每日 3 任務鏈（全清寶箱 +🪙${QUEST_BONUS_COINS}；之後開放隨機加碼任務，每項 🪙1–4，<b>每日上限 ${RANDOM_QUEST_DAILY_CAP} 次</b>）、冷知識快問快答（0 精力、每題 +🪙1／+2樂／+2XP，每日最多 20 題有獎）、每日免費扭蛋（香港日期每日 1 次）。</div>`,
-        `<div class="log-item cat"><b>🎁 每日免費扭蛋</b><br/>45%：零用錢袋 🪙8–15；35%：閃閃金幣 +🪙18 及開心 +12；20%：豪華大餐（飽足／開心／精力 直接補滿 100）。</div>`,
-        `<div class="log-item cat"><b>💼 上班族生存貼士</b><br/>離開前可撳「⏰ 倒數」睇各數值歸零 ETA；飽足與清潔補到 85+、開心摸到 90+，精力低於 70 可安排小睡。</div>`
+        card("💰 每日免費賺幣總覽",
+          `• <b>7 日簽到</b>：🪙10 → 15 → 20 → 25 → 30 → 40 → <b>60</b>（第 7 日全狀態 +30）<br/>• <b>每日免費扭蛋</b>：1 次/日（45% 🪙8–15 · 35% 🪙18 · 20% 狀態全滿）<br/>• <b>冷知識問答</b>：0 精力，每日頭 <b>${QUIZ_DAILY_CAP} 題</b>答啱各 +🪙1`, "#fefce8", "#fde047"),
+        card("🎯 任務鏈與隨機加碼",
+          `• <b>每日 3 任務</b>：全清可領寶箱 <b>+🪙${QUEST_BONUS_COINS}</b><br/>• <b>隨機高難任務</b>：每次只出 <b>1 個</b>（獎勵 <b>🪙4–6</b>，每日上限 <b>${RANDOM_QUEST_DAILY_CAP} 次</b>）<br/>• 唔想做可按「<b>🔄 刷新 🪙${RANDOM_QUEST_REROLL_COST}</b>」即時換另一題`, "#fff7ed", "#fed7aa"),
+        card("🕹️ 小遊戲門檻與上限",
+          `• 精力門檻：接魚乾 <b>10</b> · 拍蝴蝶 <b>8</b> · 其他及專屬 <b>7</b>（唔夠會擋住）<br/>• <b>猜杯仔</b>：<b>全通 7 關先有 🪙15</b>，失敗 🪙0<br/>• <b>反應貓爪</b>：入場 🪙3（<b>免精力 · 限 50 場/h</b>）<br/>• <b>專屬遊戲</b>：每 24h 限 ${EXCL_DAILY_CAP} 次（成貓 🪙4–10／老年 🪙6–13）`, "#eff6ff", "#bfdbfe"),
+        card("🧪 神速藥劑（每隻貓每款限購 1 次）",
+          `• 成長加速藥 <b>🪙350</b>（+4h）<br/>• 神速進化藥 <b>🪙750</b>（+12h）<br/>• 時光躍遷聖藥 <b>🪙1,500</b>（+24h）`, "#f5f3ff", "#ddd6fe"),
+        card("🍽️ 日常開銷",
+          `糧食：幼年 <b>🪙7–12</b> · 成年 <b>🪙12–26</b> · 老年 <b>🪙14–30</b><br/>清潔 <b>🪙8</b> · 治療 <b>🪙22</b>`, "#f0fdf4", "#bbf7d0")
       ].join("");
     } else {
       const got = meta.unlockedAch || [];
       const unlockedThemes = CARD_THEMES.filter((t) => isThemeUnlocked(t, got));
-      sum.textContent = `成就 ${got.length}/${ACHIEVEMENTS.length} · 已解鎖名片 ${unlockedThemes.length}/${CARD_THEMES.length} · 備份 Schema v3`;
+      sum.textContent = `成就 ${got.length}/${ACHIEVEMENTS.length} · 名片 ${unlockedThemes.length}/${CARD_THEMES.length}`;
       const thHtml = CARD_THEMES.map((t) => {
         const ok = isThemeUnlocked(t, got);
-        return `<div style="font-size:11px;padding:2px 0;color:${ok?"#15803d":"var(--muted)"};">${ok?"✅":"🔒"} <b>${escapeHtml(t.name)}</b>：${ok?"已解鎖":getThemeLockLabel(t)}</div>`;
+        return `<div style="font-size:11px;padding:3px 0;border-bottom:1px dashed rgba(43,29,40,0.08);color:${ok?"#15803d":"var(--muted)"};">${ok?"✅":"🔒"} <b>${escapeHtml(t.name)}</b>：${ok?"已解鎖":getThemeLockLabel(t)}</div>`;
       }).join("");
       box.innerHTML = [
-        `<div class="log-item cat"><b>🪪 10 款名片卡面解鎖規則</b>${thHtml}</div>`,
-        `<div class="log-item cat"><b>💾 備份與更新保護</b><br/>設定 → 備份匯出採 Schema v3，自動備份所有 nekopocket_* 未來新增欄位，會完整保留貓神榜紀錄、已解鎖形態、成就、稱號、睡眠保護窗及未來新增欄位。</div>`
+        card("💾 備份與換手機",
+          `1. 去「設定 → 匯出備份」複製存檔碼。<br/>2. 換機後貼上匯入，即可完整還原<b>貓神榜、圖鑑、成就、佈置</b>同所有紀錄。<br/>• <span style="color:#6b5360;">為保私隱，備份碼唔會包含任何個人 API Key。</span>`, "#eff6ff", "#bfdbfe"),
+        card("📱 手機遊玩小貼士",
+          `• 離開前撳「<b>⏰ 倒數</b>」睇各數值歸零時間，低過 70 精力記得小睡。<br/>• 記得將網頁加入手機主畫面，開關全螢幕更好撳！`, "#f0fdf4", "#bbf7d0"),
+        card(`🪪 名片卡面解鎖（${unlockedThemes.length}/${CARD_THEMES.length}）`, thHtml, "#fffdf7", "#e5dccb")
       ].join("");
     }
   }
@@ -9046,76 +9260,173 @@
   });
 
   // Local Smart Fallback AI (works without API Key!)
+  const _lastReply = {};
+  function pickCatReply(key, list) {
+    if (!list.length) return "喵嗚～";
+    let idx = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && idx === _lastReply[key]) idx = (idx + 1) % list.length;
+    _lastReply[key] = idx;
+    return list[idx];
+  }
+
   function localFallbackAI(msg) {
     const m = msg.toLowerCase();
     if (/魚|食|飯|餓|零食|罐|奶|肉|eat|food|fish/.test(m)) {
       return {
-        reply: "聽到有嘢食我雙眼發光啦！快啲畀我開餐喵～",
+        reply: pickCatReply("eat", [
+          "聽到有嘢食我雙眼發光啦！快啲畀我開餐喵～",
+          "罐頭聲係世上最動聽嘅音樂喵！",
+          "我個肚仔剛才咕嚕叫咗三聲，開飯啦喂！",
+          "魚乾！我要魚乾！唔要只講唔畀呀喵～",
+          "食飽先有力氣幫你賺金幣架！",
+          "今餐有冇加料三文魚？期待到流口水喵～",
+          "你一提「食」，我條尾即刻豎直晒！",
+          "呢個時候最適合嚟返碗熱辣辣魚糊喵！"
+        ]),
         action: "eat", scene: "kitchen",
-        statDelta: { hunger: 12, happiness: 8 }
+        statDelta: {}
       };
     }
     if (/舞|唱|歌|music|dance|party|派對|hi/.test(m)) {
       return {
-        reply: "Yo！跟住節拍搖尾巴，喵喵 Disco 開始啦～♪",
+        reply: pickCatReply("dance", [
+          "Yo！跟住節拍搖尾巴，喵喵 Disco 開始啦～♪",
+          "左腳踏踏、右腳踏踏，全場最型係本喵！",
+          "開大啲音樂！我準備好跳太空貓步喵～",
+          "喵～喵～轉個圈！你拍手掌我跳得更勁！",
+          "今晚開派對唔好咁早瞓呀，一齊搖擺！",
+          "呢個 beat 好正！連我對耳仔都跟住郁♪",
+          "Hi 呀奴才！準備好睇本喵嘅獨家舞姿未？",
+          "舞台燈光打落嚟，主角登場喵～✨"
+        ]),
         action: "dance", scene: "disco",
-        statDelta: { happiness: 14, energy: -6 }
+        statDelta: {}
       };
     }
     if (/瞓|睡|夜|眼瞓|晚安|bed|sleep|tired/.test(m)) {
       return {
-        reply: "打咗個大喊露…咁我上床冚被瞓覺先啦喵…",
+        reply: pickCatReply("sleep", [
+          "打咗個大喊露…咁我上床冚被瞓覺先啦喵…",
+          "晚安呀～記得熄燈，聽朝再陪我玩喵…",
+          "眼皮重過兩塊磚頭，縮埋一嚿瞓先…呼嚕…",
+          "好啦，今日玩夠本，發個滿地魚乾嘅好夢～",
+          "你都早啲休息啦，唔好咁夜仲撳手機喵。",
+          "被窩暖笠笠，啱晒本喵充電回血！",
+          "瞓著咗唔好偷摸我個肚腩呀…zzz…",
+          "先合埋眼五分鐘…結果可能會瞓到聽朝喵…"
+        ]),
         action: "sleep", scene: "bed",
-        statDelta: { energy: 15 }
+        statDelta: {}
       };
     }
     if (/曳|罰|嬲|鬧|打|笨|唔乖|angry|bad/.test(m)) {
       return {
-        reply: "哼！唔理你呀，炸毛畀你睇喵！（其實好驚…）",
+        reply: pickCatReply("angry", [
+          "哼！唔理你呀，炸毛畀你睇喵！（其實好驚…）",
+          "咪鬧我啦！係個紙箱自己跌落地嘅！",
+          "我轉過背脊唔睇你，你唔好氹我呀…哼！",
+          "嗚…你咁惡做乜，我耳仔都飛機耳晒啦…",
+          "好啦好啦知道錯少少…但你講太大聲我嬲架！",
+          "炸毛模式啟動！快啲拎條魚乾嚟賠罪喵！",
+          "我都唔想咁曳…你鬧完可唔可以摸返我？",
+          "唔准話我笨！本喵係高冷天才嚟嘅！"
+        ]),
         action: "angry", scene: "storm",
         statDelta: { happiness: -8 }
       };
     }
     if (/可愛|靚|錫|愛|喜歡|乖|love|cute|甜/.test(m)) {
       return {
-        reply: "哎呀你咁讚我…我會面紅心跳架喵～♡",
+        reply: pickCatReply("shy", [
+          "哎呀你咁讚我…我會面紅心跳架喵～♡",
+          "呼嚕呼嚕…你講多兩句我聽唔厭架～",
+          "你咁錫我，我今晚破例畀你摸多十下肚腩！",
+          "我係咪全宇宙最可愛嘅貓？唔使答我知係♡",
+          "面熱熱咁…快啲畀個飛吻（慢慢眨眼）你先！",
+          "最鍾意同你一齊啦，你係我專屬好奴才～",
+          "咁甜嘅說話…聽完個心暖笠笠喵！",
+          "咳咳，雖然我好靚仔/靚女，但你唔好讚到我飄起呀～"
+        ]),
         action: "shy", scene: "sakura",
-        statDelta: { happiness: 12 }
+        statDelta: {}
       };
     }
     if (/臭|沖涼|污糟|洗|澡|泡泡|bath|clean/.test(m)) {
       return {
-        reply: "好啦好啦！我跳入泡泡浴洗白白畀你睇喵～",
+        reply: pickCatReply("bath", [
+          "好啦好啦！我跳入泡泡浴洗白白畀你睇喵～",
+          "沖涼？只要水溫啱啱好，我其實可以接受嘅…",
+          "洗完一定香噴噴，到時唔好成日聞我條尾呀！",
+          "啲泡泡飛到我個鼻尖啦！幫我抹走佢喵～",
+          "雖然有少少怕水，但乾淨晒真係舒服好多！",
+          "快手啲啦～洗完記住用暖毛巾包住我！",
+          "咪話我臭！我頭先明明有自己舔毛架！",
+          "泡完個靚澡，成隻貓感覺輕咗半斤喵～"
+        ]),
         action: "bath", scene: "bath",
-        statDelta: { cleanliness: 18, happiness: 4 }
+        statDelta: {}
       };
     }
     if (/謎語|問題|笑話|點解|think|why|知唔知|考/.test(m)) {
       return {
-        reply: "等我諗諗…點解貓咪鍾意坐紙箱？因為佢係「箱」信愛情喵！",
+        reply: pickCatReply("think", [
+          "等我諗諗…點解貓咪鍾意坐紙箱？因為佢係「箱」信愛情喵！",
+          "冷知識時間：貓咪前掌有 5 隻腳趾、後掌得 4 隻架！",
+          "點解貓咪唔驚黑？因為佢喺微弱光線下都睇得好清楚～",
+          "如果貓咪開茶餐廳，一定日日賣「飛砂走奶魚乾通」喵！",
+          "我諗緊一個深奧問題：究竟係我養緊你，定你養緊我？",
+          "點解貓咪鍾意推跌枱面啲嘢？因為我想幫地心吸力做測試！",
+          "你知道嗎？每隻貓嘅鼻紋都係獨一無二，好似指紋咁！",
+          "考返你呀：三花貓大多數係女仔定男仔？（提示：超過 99% 係女仔！）"
+        ]),
         action: "think", scene: "study",
-        statDelta: { happiness: 6 }
+        statDelta: {}
       };
     }
     if (/病|痛|唔舒服|發燒|醫生|sick/.test(m)) {
       return {
-        reply: "嗚…我有少少暈暈哋，陪我休息一下好唔好喵？",
+        reply: pickCatReply("sick", [
+          "嗚…我有少少暈暈哋，陪我休息一下好唔好喵？",
+          "覺得有啲唔舒服，你留喺我身邊我就安心啲…",
+          "如果見到健康跌得低，記得幫我睇醫生呀喵…",
+          "我會乖乖飲藥，你可唔可以摸摸我個頭安慰下？",
+          "今日唔想蹦蹦跳，靜靜地瞓喺你隔離就夠啦。",
+          "打咗個噴嚏…天氣轉涼你要記住加衫呀喵。"
+        ]),
         action: "sick", scene: "clinic",
-        statDelta: { health: 6 }
+        statDelta: {}
       };
     }
     if (/驚|嘩|突然|鬼|嚇|wow|omg/.test(m)) {
       return {
-        reply: "喵呀！！嚇到我彈起三尺高啦！",
+        reply: pickCatReply("surprised", [
+          "喵呀！！嚇到我彈起三尺高啦！",
+          "發生咩事？我對耳仔即刻雷達式轉咗三圈！",
+          "嘩！！你咁大聲叫我，我個心離一離呀！",
+          "唔好突然嚇我呀，我條尾即刻變到雞毛掃咁大！",
+          "剛才係咪有隻青瓜喺我後面？好彩冇！",
+          "嚇死本喵啦…要摸十下先定到驚！"
+        ]),
         action: "surprised", scene: "room",
-        statDelta: { energy: -4 }
+        statDelta: {}
       };
     }
     const form = getForm(state.currentFormId);
     return {
-      reply: `本喵係${form.title}，好開心同你傾偈喵～`,
+      reply: pickCatReply("happy", [
+        `本喵係${form.title}，好開心同你傾偈喵～`,
+        "今日過得點呀？有冇啲咩開心事同我分享下？",
+        "我剛才喺窗邊睇咗好耐雀仔，佢哋飛得好慢喵～",
+        "只要你打開部機睇我，我就會即刻精神晒！",
+        "有時間陪我玩兩局小遊戲，我幫你賺啲金幣裝飾間屋呀！",
+        "你撳我個頭嗰下其實好舒服…唔信你再試下？",
+        "有時唔使講咁多，就咁靜靜地陪住我就好開心啦喵～",
+        `身為${form.title}，我覺得今日一定係個幸運日！`,
+        "記得望下「倒數」同「任務」，唔好錯過免費金幣呀～",
+        "呼嚕呼嚕…有你做我拍檔真係唔錯喵！"
+      ]),
       action: "happy", scene: form.favScene || "park",
-      statDelta: { happiness: 8 }
+      statDelta: {}
     };
   }
 
@@ -9415,7 +9726,7 @@
     const randomCapped = randomClaims >= RANDOM_QUEST_DAILY_CAP;
     const dailyDoneCount = dq.tasks.filter((t) => t.claimed).length;
     if (sum) sum.textContent = inRandomPhase
-      ? `隨機加碼任務模式（每項 🪙1–4）· 今日已領 ${randomClaims}/${RANDOM_QUEST_DAILY_CAP}${randomCapped ? "（已達每日上限，聽日再嚟！）" : ""}`
+      ? `隨機加碼模式（每次 1 個 · 🪙4–6 · 刷新 🪙${RANDOM_QUEST_REROLL_COST}）· 今日已領 ${randomClaims}/${RANDOM_QUEST_DAILY_CAP}${randomCapped ? "（已達上限）" : ""}`
       : `每日固定 3 項任務 · 全部完成先可以開啟寶箱（+🪙${QUEST_BONUS_COINS}）`;
     if (body) {
       body.innerHTML = dq.tasks.map((t) => {
@@ -9423,14 +9734,45 @@
         const canClaim = (t.prog || 0) >= t.goal && !t.claimed && !(inRandomPhase && randomCapped);
         const cls = "quest-card" + (t.claimed ? " claimed" : "");
         const claimLabel = t.claimed ? "已領" : (canClaim ? "領取" : (inRandomPhase && randomCapped && (t.prog || 0) >= t.goal ? "已達上限" : `${t.prog || 0}/${t.goal}`));
+        const rerollHtml = (inRandomPhase && !randomCapped)
+          ? `<div style="display:flex;justify-content:flex-end;margin-top:6px;"><button class="food-btn" type="button" data-qreroll="${escapeHtml(t.id)}" style="font-size:11px;padding:5px 10px;">🔄 刷新 🪙${RANDOM_QUEST_REROLL_COST}</button></div>`
+          : "";
         return `<div class="${cls}">
           <div class="quest-row-top">
             <div><span class="quest-tier">${escapeHtml(t.tier)}</span><b>${escapeHtml(t.label)}</b> <span style="font-size:11px;color:#9d174d;">+🪙${t.reward}</span></div>
             <button class="quest-claim-btn" type="button" data-qclaim="${escapeHtml(t.id)}" ${canClaim ? "" : "disabled"}>${claimLabel}</button>
           </div>
           <div class="quest-pbar"><div class="quest-pfill" style="width:${pct}%;"></div></div>
+          ${rerollHtml}
         </div>`;
       }).join("");
+      body.querySelectorAll("[data-qreroll]").forEach((rb) => {
+        rb.addEventListener("click", () => {
+          if (!inRandomPhase || (dq.randomClaims || 0) >= RANDOM_QUEST_DAILY_CAP) return;
+          const task = dq.tasks.find((x) => x.id === rb.dataset.qreroll);
+          if (!task) return;
+          if ((state.coins || 0) < RANDOM_QUEST_REROLL_COST) {
+            showToast(`金幣唔夠！刷新隨機任務需要 🪙${RANDOM_QUEST_REROLL_COST}`);
+            sfx("miss");
+            return;
+          }
+          state.coins -= RANDOM_QUEST_REROLL_COST;
+          const alts = RANDOM_QUEST_POOL.filter((x) => x.label !== task.label);
+          const nq = alts[Math.floor(Math.random() * alts.length)];
+          task.type = nq.type;
+          task.tier = "隨機";
+          task.label = nq.label;
+          task.goal = nq.goal;
+          task.reward = Math.min(6, Math.max(4, nq.reward));
+          task.prog = 0;
+          task.claimed = false;
+          saveJSON(SAVE_KEY, state);
+          sfx("click"); haptic(20);
+          showToast(`🔄 已花費 🪙${RANDOM_QUEST_REROLL_COST} 刷新成：「${task.label}」`);
+          renderQuestsModal();
+          renderUI();
+        });
+      });
       body.querySelectorAll("[data-qclaim]").forEach((b) => {
         b.addEventListener("click", () => {
           const tid = b.dataset.qclaim;
@@ -9454,7 +9796,7 @@
             task.tier = "隨機";
             task.label = nq.label;
             task.goal = nq.goal;
-            task.reward = Math.min(4, Math.max(1, nq.reward));
+            task.reward = Math.min(6, Math.max(4, nq.reward));
             task.prog = 0;
             task.claimed = false;
             showToast(hitCap
@@ -9478,7 +9820,7 @@
       const canBonus = dailyDoneCount >= 3 && !dq.bonusClaimed;
       bonusBtn.disabled = !canBonus;
       bonusBtn.textContent = dq.bonusClaimed
-        ? "✅ 今日寶箱已領（隨機任務 🪙1–4 已開放）"
+        ? "✅ 今日寶箱已領（隨機任務 🪙4–6 已開放）"
         : (canBonus ? `🎁 領取每日寶箱（+🪙${QUEST_BONUS_COINS}）並解鎖隨機任務` : `🔒 完成今日全部 3 項每日任務解鎖（${dailyDoneCount}/3）`);
     }
   }
@@ -9521,7 +9863,7 @@
     const sum = document.getElementById("quizSummary");
     const body = document.getElementById("quizBody");
     const nextBtn = document.getElementById("btnQuizNext");
-    if (sum) sum.textContent = `0 精力 · 隨機題庫 · 今日已獲獎 ${qm.rewarded}/${QUIZ_DAILY_CAP} 題（每題 +🪙1 / +2樂 / +2XP）`;
+    if (sum) sum.textContent = `0 精力 · 隨機題庫 · 今日已獲獎 ${qm.rewarded}/${QUIZ_DAILY_CAP} 題（每題 +🪙1 / +2樂）`;
     if (body && quizCurrent) {
       const shuffled = quizCurrent.opts.map((text, idx) => ({ text, isAns: idx === quizCurrent.ans }));
       for (let i = shuffled.length - 1; i > 0; i--) {
@@ -9551,13 +9893,13 @@
               saveJSON(META_KEY, meta);
               saveJSON(SAVE_KEY, state);
               sfx("coin"); haptic([15, 15]);
-              if (exp) exp.innerHTML = `<div class="quiz-exp">✅ 答啱！<b>+🪙1 · +2樂 · +2XP</b>（今日 ${qm.rewarded}/${QUIZ_DAILY_CAP}）<br/>${escapeHtml(quizCurrent.exp)}</div>`;
+              if (exp) exp.innerHTML = `<div class="quiz-exp">✅ 答啱！<b>+🪙1 · +2樂</b>（今日 ${qm.rewarded}/${QUIZ_DAILY_CAP}）<br/>${escapeHtml(quizCurrent.exp)}</div>`;
               renderUI();
             } else {
               sfx("meow");
               if (exp) exp.innerHTML = `<div class="quiz-exp">✅ 答啱！（今日有獎次數已滿 ${QUIZ_DAILY_CAP}/${QUIZ_DAILY_CAP}，繼續純粹長知識！）<br/>${escapeHtml(quizCurrent.exp)}</div>`;
             }
-            if (sum) sum.textContent = `0 精力 · 隨機題庫 · 今日已獲獎 ${qm.rewarded}/${QUIZ_DAILY_CAP} 題（每題 +🪙1 / +2樂 / +2XP）`;
+            if (sum) sum.textContent = `0 精力 · 隨機題庫 · 今日已獲獎 ${qm.rewarded}/${QUIZ_DAILY_CAP} 題（每題 +🪙1 / +2樂）`;
           } else {
             sfx("click");
             if (exp) exp.innerHTML = `<div class="quiz-exp" style="background:#fff1f2;color:#881337;">❌ 爭少少～正確答案係綠色嗰項！<br/>${escapeHtml(quizCurrent.exp)}</div>`;
@@ -9662,14 +10004,14 @@
       dq.bonusClaimed = true;
       state.coins = (state.coins || 0) + QUEST_BONUS_COINS;
       state.xp += 12;
-      const poolCopy = [...RANDOM_QUEST_POOL].sort(() => Math.random() - 0.5);
-      dq.tasks = poolCopy.slice(0, 3).map((nq, idx) => ({
-        id: `rand_${idx}`, tier: "隨機", type: nq.type, label: nq.label, goal: nq.goal, prog: 0, reward: Math.min(4, Math.max(1, nq.reward)), claimed: false
-      }));
+      const nq = RANDOM_QUEST_POOL[Math.floor(Math.random() * RANDOM_QUEST_POOL.length)];
+      dq.tasks = [{
+        id: "rand_0", tier: "隨機", type: nq.type, label: nq.label, goal: nq.goal, prog: 0, reward: Math.min(6, Math.max(4, nq.reward)), claimed: false
+      }];
       checkAchievements();
       saveJSON(SAVE_KEY, state);
       sfx("coin"); haptic([25, 25, 45]);
-      showToast(`🎁 領取每日寶箱 +🪙${QUEST_BONUS_COINS}！已解鎖隨機任務（每項 🪙1–4，每日上限 ${RANDOM_QUEST_DAILY_CAP} 次）`);
+      showToast(`🎁 領取每日寶箱 +🪙${QUEST_BONUS_COINS}！已解鎖隨機任務（每次 1 個，刷新需 🪙${RANDOM_QUEST_REROLL_COST}）`);
       renderQuestsModal();
       renderUI();
     });
