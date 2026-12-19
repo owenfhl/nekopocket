@@ -2025,13 +2025,27 @@
   function clamp(v, min = 0, max = 100) { return Math.max(min, Math.min(max, Number.isFinite(v) ? v : min)); }
   function migrateSavePayload(parsed) {
     if (!parsed || typeof parsed !== "object") throw new Error("invalid_backup");
-    const isWrapped = typeof parsed.v === "number" && parsed.state && typeof parsed.state === "object";
+    const isWrapped = Boolean(
+      parsed.state &&
+      typeof parsed.state === "object" &&
+      (parsed.v !== undefined || parsed.schemaVersion !== undefined || parsed.app === "nekopocket" || Array.isArray(parsed.hallOfFame) || (parsed.meta && typeof parsed.meta === "object"))
+    );
     const incomingState = isWrapped ? parsed.state : parsed;
     if (!incomingState.name || typeof incomingState.name !== "string") throw new Error("missing_pet_name");
 
     // Preserve ALL unknown future state keys while filling any missing defaults
     const baseState = defaultState();
     const nextState = Object.assign({}, baseState, incomingState);
+    // Compatibility aliases for older/alternate backup schemas
+    if (incomingState.ageMinutes === undefined && Number.isFinite(Number(incomingState.ageHours))) {
+      nextState.ageMinutes = Math.max(0, Math.round(Number(incomingState.ageHours) * 60));
+    }
+    if (incomingState.sleeping === undefined && typeof incomingState.isSleeping === "boolean") nextState.sleeping = incomingState.isSleeping;
+    if (incomingState.sick === undefined && typeof incomingState.isSick === "boolean") nextState.sick = incomingState.isSick;
+    if (!incomingState.equippedHat && typeof incomingState.hat === "string") nextState.equippedHat = incomingState.hat;
+    if ((!incomingState.evoForm || incomingState.evoForm === "k_fluffy") && incomingState.currentFormId && incomingState.currentFormId !== "k_fluffy") {
+      nextState.evoForm = incomingState.currentFormId;
+    }
     nextState.habits = Object.assign({}, baseState.habits, incomingState.habits || {});
     nextState.roomDecor = Object.assign({ wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "", decorRugLeft: "", decorRugRight: "" }, incomingState.roomDecor || {});
     if (nextState.roomDecor.decor && !nextState.roomDecor.decorRight) nextState.roomDecor.decorRight = nextState.roomDecor.decor;
@@ -2170,14 +2184,14 @@
   // Sleep protection window factor (0.6x): ~9.5-12h (100->0)
   const SLEEP_WINDOW_FACTOR = 0.6; // 自動睡眠保護窗衰減倍率（0.6×）
   const BASE_DECAY_PER_MIN = {
-    hunger: 0.26,
-    happy:  0.24,
-    clean:  0.25,
-    energy: 0.20
+    hunger: 0.23,
+    happy:  0.21,
+    clean:  0.22,
+    energy: 0.18
   };
   const FREE_CARE_COOLDOWN_MS = 4 * 60 * 60 * 1000; // 4 hour cooldown (emergency only, no spamming!)
-  const NEGLECT_MINUTES = 120; // 2 hours at 0 -> special weakened state affecting evolution
-  const DEATH_MINUTES   = 180; // 3 hours at 0 -> cat passes away
+  const NEGLECT_MINUTES = 180; // 3 hours at 0 -> special weakened state affecting evolution
+  const DEATH_MINUTES   = 300; // 5 hours at 0 -> cat passes away
 
   const KITTEN_IDS = ["k_fluffy", "k_ginger", "k_tuxedo", "k_calico"];
 
@@ -2796,8 +2810,8 @@
     const m = cdMult * nightFactor;
     if (state.sleeping) {
       state.energy = clamp(state.energy + 3.0 * dtMin);
-      // Manual sleep drains at 0.75x (vs auto sleep window 0.6x)
-      const manualSleepMult = 0.75 * cdMult;
+      // Manual sleep drains at 0.6x (matches sleep window so night sleep never drains faster)
+      const manualSleepMult = Math.min(0.6, nightFactor) * cdMult;
       state.hunger = clamp(state.hunger - BASE_DECAY_PER_MIN.hunger * manualSleepMult * dtMin);
       state.clean  = clamp(state.clean  - BASE_DECAY_PER_MIN.clean  * manualSleepMult * dtMin);
       state.happy  = clamp(state.happy  - BASE_DECAY_PER_MIN.happy  * manualSleepMult * dtMin);
@@ -9900,13 +9914,34 @@
     sfx("coin");
   });
 
+  function decodeBackupCode(rawInput) {
+    const trimmed = String(rawInput || "").trim();
+    if (!trimmed) throw new Error("empty_backup");
+    if (trimmed.startsWith("{")) return JSON.parse(trimmed);
+    let b64 = trimmed.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64.length % 4;
+    if (pad) b64 += "=".repeat(4 - pad);
+    const binStr = atob(b64);
+    try {
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      if (typeof TextDecoder !== "undefined") {
+        return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      }
+    } catch (e) {}
+    return JSON.parse(decodeURIComponent(escape(binStr)));
+  }
+
   document.getElementById("btnImportSave").addEventListener("click", () => {
     const raw = document.getElementById("inputSaveCode").value.trim();
     if (!raw) { showToast("請先貼上存檔碼"); return; }
     try {
-      const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      const parsed = decodeBackupCode(raw);
       const mig = migrateSavePayload(parsed);
       state = mig.nextState;
+      if (!Array.isArray(state.ownedItems)) state.ownedItems = [];
+      if (Array.isArray(mig.nextState.ownedHats)) state.ownedItems = Array.from(new Set(state.ownedItems.concat(mig.nextState.ownedHats)));
+      if (Array.isArray(mig.nextState.ownedRoomItems)) state.ownedItems = Array.from(new Set(state.ownedItems.concat(mig.nextState.ownedRoomItems)));
       ensureV2State(state);
       if (mig.nextHall) { hallOfFame = mig.nextHall; saveJSON(HALL_KEY, hallOfFame); }
       if (mig.nextMeta) {
@@ -9917,7 +9952,9 @@
       }
       if (parsed.prefs && typeof parsed.prefs === "object") {
         const keepKey = cfg.apiKey || "";
-        cfg = Object.assign({}, cfg, parsed.prefs, { apiKey: keepKey });
+        const safeInPrefs = Object.assign({}, parsed.prefs);
+        delete safeInPrefs.apiKey;
+        cfg = Object.assign({}, cfg, safeInPrefs, { apiKey: keepKey });
         if (cfg.theme) document.body.dataset.theme = cfg.theme;
         saveJSON(CFG_KEY, cfg);
       }
@@ -9933,7 +9970,7 @@
       document.getElementById("settingsModal").classList.remove("open");
       renderUI();
       setSpeech(state.lastSpeech || "喵嗚～成功還原本機存檔啦！");
-      showToast(`存檔已成功還原 (Schema v${parsed.v || 1})！`);
+      showToast(`存檔已成功還原 (Schema v${parsed.v ?? parsed.schemaVersion ?? 1})！`);
       sfx("happy");
     } catch (e) {
       showToast("存檔碼格式不正確");
