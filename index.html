@@ -5513,11 +5513,13 @@
         "💤 呼嚕…想同佢玩小遊戲可以按下面「喚醒」隨時開局！"
       ];
       const msg = dreams[Math.floor(Math.random() * dreams.length)];
+      state.energy = clamp(state.energy + 1);
       meta.totalPets = (meta.totalPets || 0) + 1;
       checkAchievements();
+      saveJSON(SAVE_KEY, state);
       saveJSON(META_KEY, meta);
       setSpeech(msg);
-      showToast("💤 靜靜陪伴小睡中（純互動）");
+      showToast("💤 靜靜陪伴小睡中（+1 精力）");
       renderUI();
       return;
     }
@@ -12933,12 +12935,17 @@
     fctx.beginPath(); fctx.arc(2, 2, 2.4, 0, Math.PI * 2); fctx.fill();
     fctx.restore();
   }
-  function stepFlappy() {
+  let flappyLastTs = 0, flappySpawnAcc = 0;
+  function stepFlappy(ts) {
     const fc = document.getElementById("flappyCanvas");
     if (!fc || !flappyRunning) return;
+    if (!flappyLastTs) flappyLastTs = ts || performance.now();
+    const nowTs = ts || performance.now();
+    const dt = Math.min(2.5, Math.max(0.25, (nowTs - flappyLastTs) / (1000 / 60)));
+    flappyLastTs = nowTs;
     const fctx = fc.getContext("2d");
     const FW = fc.width, FH = fc.height;
-    flappyTick++;
+    flappyTick += dt;
 
     // Sky & clouds
     fctx.clearRect(0, 0, FW, FH);
@@ -12952,16 +12959,18 @@
     }
 
     if (flappyState === "play") {
-      flappyVy += 0.25;
-      flappyY += flappyVy;
-      if (flappyTick % 86 === 0) {
+      flappyVy += 0.25 * dt;
+      flappyY += flappyVy * dt;
+      flappySpawnAcc += dt;
+      if (flappySpawnAcc >= 86) {
+        flappySpawnAcc -= 86;
         const gap = 96;
         const topH = 42 + Math.random() * (FH - gap - 98);
         flappyPipes.push({ x: FW + 10, topH, gap, scored: false });
       }
       for (let i = flappyPipes.length - 1; i >= 0; i--) {
         const pp = flappyPipes[i];
-        pp.x -= 2.35;
+        pp.x -= 2.35 * dt;
         if (!pp.scored && pp.x + 36 < 70) {
           pp.scored = true;
           flappyScore++;
@@ -13038,6 +13047,8 @@
   const btnFlappyEl = document.getElementById("btnFlappy");
   if (btnFlappyEl) btnFlappyEl.addEventListener("click", () => {
     resetFlappy();
+    flappyLastTs = 0;
+    flappySpawnAcc = 0;
     document.getElementById("flappyModal").classList.add("open");
     flappyRunning = true;
     if (flappyRaf) cancelAnimationFrame(flappyRaf);
