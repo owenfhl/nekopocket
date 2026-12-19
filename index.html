@@ -998,6 +998,7 @@
       <div class="top-icons">
         <button class="mini-icon-btn" id="btnManual" title="遊戲說明書">📘</button>
         <button class="mini-icon-btn" id="btnShop" title="金幣商店與房間佈置">🛍️</button>
+        <button class="mini-icon-btn" id="btnWardrobe" title="純外觀裝扮衣櫃">👗</button>
         <button class="mini-icon-btn" id="btnHall" title="貓神榜">🏆</button>
         <button class="mini-icon-btn" id="btnSound" title="音效開關">🔊</button>
         <button class="mini-icon-btn" id="btnSettings" title="AI 設定與外觀">⚙️</button>
@@ -1387,6 +1388,62 @@
     <div class="hint" id="offlineSummary" style="margin-bottom:8px;"></div>
     <div id="offlineBody"></div>
     <button class="primary-btn" data-close="offlineModal">收下日記，繼續湊貓！</button>
+  </div>
+</div>
+
+<!-- Option B: Multi-Slot Pure-Cosmetic Wardrobe Modal (300 items × 10 palettes = 3,000 variants) -->
+<div class="modal-backdrop" id="wardrobeModal" style="z-index:160;">
+  <div class="modal" style="max-width:386px;padding:0;overflow:hidden;border:3.5px solid #2b1d28;border-radius:16px;box-shadow:0 8px 0 rgba(43,29,40,0.28);background:#fffdf7;">
+    <div style="background:linear-gradient(135deg,#fce7f3 0%,#e0e7ff 100%);padding:10px 14px;border-bottom:3px solid #2b1d28;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:21px;line-height:1;">👗</span>
+        <div>
+          <div style="font-size:14px;font-weight:900;color:#2b1d28;">裝扮衣櫃 <span id="wdOwnedCount" style="font-size:10px;color:#6d28d9;background:#fff;border:1.5px solid #2b1d28;border-radius:999px;padding:1px 6px;margin-left:3px;">0/300</span></div>
+          <div style="font-size:9px;font-weight:800;color:#6b5360;">純外觀・每槽 100 款 × 10 配色＝3,000 配搭・永久擁有</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span id="wardrobeCoins" style="font-size:11px;font-weight:900;background:#fff;border:2px solid #2b1d28;border-radius:999px;padding:2px 8px;color:#b45309;">🪙 0</span>
+        <button type="button" data-close="wardrobeModal" style="width:26px;height:26px;border-radius:8px;border:2px solid #2b1d28;background:#fff;font-weight:900;cursor:pointer;line-height:1;">✕</button>
+      </div>
+    </div>
+    <div style="padding:9px 11px;display:flex;flex-direction:column;gap:7px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#f8fafc,#fef3c7);border:2.5px solid #2b1d28;border-radius:12px;padding:7px 9px;">
+        <canvas id="wardrobePreview" width="112" height="112" style="width:96px;height:96px;image-rendering:pixelated;border:2px solid rgba(43,29,40,0.2);border-radius:10px;background:#fff;flex-shrink:0;"></canvas>
+        <div style="display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:800;color:#3d2b38;flex:1;min-width:0;">
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">頭飾：<span id="wdCurHead" style="color:#7c3aed;">無</span></div>
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">頸飾：<span id="wdCurNeck" style="color:#db2777;">無</span></div>
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">背飾：<span id="wdCurBack" style="color:#2563eb;">無</span></div>
+          <div style="display:flex;gap:5px;margin-top:3px;">
+            <button type="button" id="btnWardrobeRandom" style="flex:1;font-size:10px;font-weight:900;padding:4px 0;border:2px solid #2b1d28;border-radius:8px;background:#dbeafe;color:#1d4ed8;cursor:pointer;">🎲 隨機試搭</button>
+            <button type="button" id="btnWardrobeClearAll" style="flex:1;font-size:10px;font-weight:900;padding:4px 0;border:2px solid #2b1d28;border-radius:8px;background:#fee2e2;color:#b91c1c;cursor:pointer;">全部除下</button>
+          </div>
+        </div>
+      </div>
+      <!-- 10 Color Palettes Bar for active slot -->
+      <div style="background:#f8fafc;border:2px solid #2b1d28;border-radius:10px;padding:5px 7px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:9.5px;font-weight:900;color:#475569;margin-bottom:4px;">
+          <span id="wdPaletteLabel">🎨 目前欄位配色：原色</span>
+          <span style="color:#b45309;">原色跟件・其他配色需付費</span>
+        </div>
+        <div id="wardrobePalettes" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;"></div>
+        <div id="wdColorBuyBar" style="margin-top:5px;display:none;"></div>
+      </div>
+      <div id="wardrobeTabs" style="display:flex;gap:5px;">
+        <button type="button" class="wd-tab" data-wd-slot="head" style="flex:1;padding:5px 0;border:2.5px solid #2b1d28;border-radius:9px;font-size:11px;font-weight:900;cursor:pointer;background:#fde68a;color:#2b1d28;">👒 頭飾 (100)</button>
+        <button type="button" class="wd-tab" data-wd-slot="neck" style="flex:1;padding:5px 0;border:2.5px solid #2b1d28;border-radius:9px;font-size:11px;font-weight:900;cursor:pointer;background:#fff;color:#475569;">🎀 頸飾 (100)</button>
+        <button type="button" class="wd-tab" data-wd-slot="back" style="flex:1;padding:5px 0;border:2.5px solid #2b1d28;border-radius:9px;font-size:11px;font-weight:900;cursor:pointer;background:#fff;color:#475569;">🪽 背飾 (100)</button>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <input type="text" id="wdSearchInput" placeholder="搜尋裝扮名稱…" style="flex:1;min-width:0;font-size:11px;font-weight:700;padding:4px 8px;border:2px solid #2b1d28;border-radius:8px;background:#fff;color:#2b1d28;outline:none;" />
+        <select id="wdFilterSelect" style="font-size:10.5px;font-weight:900;padding:4px 6px;border:2px solid #2b1d28;border-radius:8px;background:#fff;color:#2b1d28;">
+          <option value="all">全部 (100)</option>
+          <option value="owned">已擁有</option>
+          <option value="unowned">未購買</option>
+        </select>
+      </div>
+      <div id="wardrobeGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:220px;overflow-y:auto;padding-right:2px;"></div>
+    </div>
   </div>
 </div>
 
@@ -2096,6 +2153,12 @@
     if (nextState.roomDecor.wallCenter === undefined) nextState.roomDecor.wallCenter = "";
     if (nextState.roomDecor.wallRight === undefined) nextState.roomDecor.wallRight = "wall_clock";
     nextState.ownedItems = Array.isArray(incomingState.ownedItems) ? Array.from(new Set(incomingState.ownedItems)) : [];
+    nextState.equippedHat = typeof nextState.equippedHat === "string" ? nextState.equippedHat : "";
+    nextState.equippedNeck = typeof nextState.equippedNeck === "string" ? nextState.equippedNeck : "";
+    nextState.equippedBack = typeof nextState.equippedBack === "string" ? nextState.equippedBack : "";
+    nextState.equippedHatColor = Math.max(0, Math.min(9, Math.floor(Number(nextState.equippedHatColor) || 0)));
+    nextState.equippedNeckColor = Math.max(0, Math.min(9, Math.floor(Number(nextState.equippedNeckColor) || 0)));
+    nextState.equippedBackColor = Math.max(0, Math.min(9, Math.floor(Number(nextState.equippedBackColor) || 0)));
     nextState.zeroMinutes = Number.isFinite(Number(nextState.zeroMinutes)) ? Number(nextState.zeroMinutes) : 0;
     nextState.ageMinutes = Number.isFinite(Number(nextState.ageMinutes)) ? Math.max(0, Number(nextState.ageMinutes)) : 0;
     nextState.neglected = Boolean(nextState.neglected);
@@ -2111,6 +2174,11 @@
           evoForm: "e_emperor",
           careDiff: "溫順型",
           equippedHat: "",
+          equippedNeck: "",
+          equippedBack: "",
+          equippedHatColor: 0,
+          equippedNeckColor: 0,
+          equippedBackColor: 0,
           days: 2,
           ascendedAt: Date.now(),
           personality: "傳說中的貓神"
@@ -2130,6 +2198,9 @@
       nextMeta = Object.assign({}, parsed.meta);
       if (Array.isArray(nextMeta.unlockedForms)) nextMeta.unlockedForms = Array.from(new Set(nextMeta.unlockedForms));
       if (Array.isArray(nextMeta.unlockedAch)) nextMeta.unlockedAch = Array.from(new Set(nextMeta.unlockedAch));
+      nextMeta.ownedOutfits = Array.isArray(nextMeta.ownedOutfits) ? Array.from(new Set(nextMeta.ownedOutfits)) : [];
+      nextMeta.ownedOutfitColors = Array.isArray(nextMeta.ownedOutfitColors) ? Array.from(new Set(nextMeta.ownedOutfitColors)) : [];
+      nextMeta.seenTips = Array.isArray(nextMeta.seenTips) ? Array.from(new Set(nextMeta.seenTips)) : [];
       if (nextMeta.rhythmFC && typeof nextMeta.rhythmFC === "object") nextMeta.rhythmFC = Object.assign({}, nextMeta.rhythmFC);
       if (nextMeta.checkin && typeof nextMeta.checkin === "object") nextMeta.checkin = Object.assign({}, nextMeta.checkin);
       if (nextMeta.quiz && typeof nextMeta.quiz === "object") nextMeta.quiz = Object.assign({}, nextMeta.quiz);
@@ -2198,6 +2269,11 @@
       mysteryEvent: null,
       ownedItems: [],
       equippedHat: "",
+      equippedNeck: "",
+      equippedBack: "",
+      equippedHatColor: 0,
+      equippedNeckColor: 0,
+      equippedBackColor: 0,
       roomDecor: { wall: "", floor: "", rug: "", decor: "", decorLeft: "", decorBackLeft: "", decorBackRight: "", decorRight: "", decorRugLeft: "", decorRugRight: "", wallLeft: "wall_window", wallCenter: "", wallRight: "wall_clock" },
       habits: { feeds: 0, plays: 0, baths: 0, chats: 0, praises: 0, scolds: 0, sleeps: 0 },
       lastFreeFeedAt: 0,
@@ -2710,13 +2786,20 @@
   state.roomDecor = getNormalizedRoomDecor(loadedRaw.roomDecor);
   // 帽飾／零食已下架：過濾舊存檔中已不存在嘅收藏品 id（房間佈置全部保留並繼承）
   state.ownedItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
-  state.equippedHat = ""; // 帽飾功能已下架，舊存檔一律清空已裝備帽飾
+  state.equippedHat = typeof state.equippedHat === "string" ? state.equippedHat : "";
+  state.equippedNeck = typeof state.equippedNeck === "string" ? state.equippedNeck : "";
+  state.equippedBack = typeof state.equippedBack === "string" ? state.equippedBack : "";
+  state.equippedHatColor = Number.isInteger(state.equippedHatColor) ? Math.max(0, Math.min(9, state.equippedHatColor)) : 0;
+  state.equippedNeckColor = Number.isInteger(state.equippedNeckColor) ? Math.max(0, Math.min(9, state.equippedNeckColor)) : 0;
+  state.equippedBackColor = Number.isInteger(state.equippedBackColor) ? Math.max(0, Math.min(9, state.equippedBackColor)) : 0;
   let cfg = Object.assign(defaultConfig(), loadJSON(CFG_KEY, {}));
   let hallOfFame = loadJSON(HALL_KEY, []);
   if (!Array.isArray(hallOfFame)) hallOfFame = [];
   let meta = loadJSON(META_KEY, { visits: 0, lastVisit: Date.now(), unlockedForms: [], unlockedAch: [] });
   if (!Array.isArray(meta.unlockedForms)) meta.unlockedForms = [];
   if (!Array.isArray(meta.unlockedAch)) meta.unlockedAch = [];
+  if (!Array.isArray(meta.ownedOutfits)) meta.ownedOutfits = [];
+  if (!Array.isArray(meta.ownedOutfitColors)) meta.ownedOutfitColors = [];
   meta.visits = (meta.visits || 0) + 1;
   // 成就 id 統一：舊存檔 id 自動遷移（門檻對應 id 數字），並移除已下架成就 id（例如 outfits_*）
   const ACH_ID_MIGRATION = { kittens_3: "kittens_4", adults_9: "adults_12", elders_18: "elders_36", dex_30: "dex_52" };
@@ -2900,6 +2983,11 @@
             evoForm: state.currentFormId,
             careDiff: cdObj.label,
             equippedHat: state.equippedHat || "",
+            equippedNeck: state.equippedNeck || "",
+            equippedBack: state.equippedBack || "",
+            equippedHatColor: state.equippedHatColor || 0,
+            equippedNeckColor: state.equippedNeckColor || 0,
+            equippedBackColor: state.equippedBackColor || 0,
             days: Math.max(1, Math.round((state.ageMinutes || 0) / 1440)),
             ascendedAt: Date.now(),
             personality: `晚年登榜・${state.deathReason || "安詳離世"}`
@@ -3432,6 +3520,11 @@
       evoForm: state.currentFormId,
       careDiff: cd.label,
       equippedHat: state.equippedHat || "",
+      equippedNeck: state.equippedNeck || "",
+      equippedBack: state.equippedBack || "",
+      equippedHatColor: state.equippedHatColor || 0,
+      equippedNeckColor: state.equippedNeckColor || 0,
+      equippedBackColor: state.equippedBackColor || 0,
       days: 2,
       ascendedAt: Date.now(),
       personality: f.personality || "傳說中的貓神",
@@ -4657,80 +4750,16 @@
     px(hx + 26, y + 3, 6, 6, furMain);
     px(hx + 28, y + 5, 3, 4, earInner);
 
-    // Equipped Shop Hat overlay
-    if (state.equippedHat === "bow") {
-      px(hx + 16, y + 1, 8, 4, "#ff4d8d");
-      px(hx + 19, y + 2, 2, 2, "#fff3b0");
-    } else if (state.equippedHat === "cap") {
-      px(hx + 10, y - 1, 18, 5, "#2563eb");
-      px(hx + 22, y + 3, 10, 2, "#1d4ed8");
-    } else if (state.equippedHat === "tophat") {
-      px(hx + 11, y + 1, 18, 3, "#1f2937");
-      px(hx + 14, y - 6, 12, 7, "#111827");
-      px(hx + 14, y - 1, 12, 2, "#ef4444");
-    } else if (state.equippedHat === "sprout") {
-      px(hx + 19, y - 4, 2, 5, "#16a34a");
-      px(hx + 15, y - 5, 4, 3, "#4ade80");
-      px(hx + 21, y - 6, 4, 3, "#4ade80");
-    } else if (state.equippedHat === "sakura_ring") {
-      px(hx + 11, y + 2, 5, 4, "#ff7aa2");
-      px(hx + 17, y + 1, 6, 4, "#ffb3c6");
-      px(hx + 24, y + 2, 5, 4, "#ff7aa2");
-    } else if (state.equippedHat === "headset") {
-      px(hx + 7, y + 2, 26, 3, "#ff5d8f");
-      px(hx + 3, y + 10, 4, 9, "#ff5d8f");
-      px(hx + 33, y + 10, 4, 9, "#ff5d8f");
-    } else if (state.equippedHat === "angel_halo") {
-      px(hx + 12, y - 5, 16, 2, "#fde047");
-      px(hx + 14, y - 7, 12, 2, "#fef08a");
-    } else if (state.equippedHat === "wing_clip") {
-      px(hx + 8, y + 4, 6, 4, "#a855f7"); px(hx + 26, y + 4, 6, 4, "#38bdf8");
-    } else if (state.equippedHat === "lace_crown") {
-      px(hx + 12, y - 3, 16, 4, "#fbcfe8"); px(hx + 14, y - 6, 3, 3, "#fff"); px(hx + 23, y - 6, 3, 3, "#fff");
-    } else if (state.equippedHat === "scarf_or") {
-      px(x + 9, y + 22, 22, 4, "#ea580c"); px(x + 25, y + 26, 5, 7, "#fb923c");
-    } else if (state.equippedHat === "chef_hat") {
-      px(hx + 11, y - 7, 18, 9, "#ffffff"); px(hx + 10, y + 1, 20, 3, "#e5e7eb");
-    } else if (state.equippedHat === "monocle" && action !== "sleep") {
-      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc((hx + 26) * PIX, (y + 14) * PIX, 6, 0, Math.PI * 2); ctx.stroke();
-    } else if (state.equippedHat === "vamp_collar") {
-      px(x + 8, y + 20, 24, 5, "#450a0a"); px(x + 6, y + 24, 28, 3, "#991b1b");
-    } else if (state.equippedHat === "wizard_hat") {
-      px(hx + 9, y + 1, 22, 3, "#4338ca");
-      px(hx + 13, y - 6, 14, 7, "#3730a3");
-      px(hx + 17, y - 10, 6, 4, "#312e81");
-      px(hx + 15, y - 2, 10, 2, "#fde047");
-    } else if (state.equippedHat === "bell_red") {
-      px(cx - 10, cy + 9, 20, 3, "#dc2626");
-      px(cx - 3, cy + 11, 6, 6, "#facc15"); px(cx - 1, cy + 13, 2, 2, "#78350f");
-    } else if (state.equippedHat === "kasa_hat") {
-      px(cx - 18, cy - 19, 36, 4, "#d97706");
-      px(cx - 12, cy - 23, 24, 4, "#f59e0b");
-      px(cx - 5, cy - 26, 10, 3, "#fbbf24");
-    } else if (state.equippedHat === "tea_leaf") {
-      px(cx - 14, cy - 17, 28, 5, "#15803d");
-      px(cx + 9, cy - 15, 7, 4, "#22c55e");
-    } else if (state.equippedHat === "pirate_patch" && action !== "sleep") {
-      px(cx - 14, cy - 5, 28, 2, "#1f2937");
-      px(cx - 11, cy - 7, 8, 7, "#0f172a");
-    } else if (state.equippedHat === "gold_koban") {
-      px(cx - 6, cy - 23, 12, 9, "#facc15");
-      px(cx - 4, cy - 21, 8, 5, "#fef08a");
-      px(cx - 2, cy - 19, 4, 1, "#b45309");
-    } else if (state.equippedHat === "shades" && action !== "sleep") {
-      px(hx + 9, y + 12, 9, 4, "#111827");
-      px(hx + 22, y + 12, 9, 4, "#111827");
-      px(hx + 18, y + 13, 4, 2, "#111827");
-      px(hx + 10, y + 12, 2, 1, "#38bdf8");
-      px(hx + 23, y + 12, 2, 1, "#38bdf8");
-    }
-
     // === Rich Lore-Accurate Stage 2 (Adult), Stage 3 (Elder) & Cat God Designs ===
     const fid = state.currentFormId || "k_fluffy";
     const fStage = evo.stage || 1;
     const isCatGod = fStage === 3 && (String(evo.title || "").includes("貓神") || ["e_seraph","e_emperor","e_maneki","e_masterchef","e_archmage","e_captain","e_tea_master","e_gourmet","e_rockstar"].includes(fid));
     const shimmer = Math.floor(t / 10) % 2;
+
+    // Pure-Cosmetic Equipped Back Outfit (100 designs × 10 palettes, behind aura/head/body)
+    if (typeof drawWardrobeBack === "function" && state.equippedBack) {
+      drawWardrobeBack(px, ctx, PIX, x, y, hx, cx, cy, action, t, state.equippedBack, state.equippedBackColor || 0);
+    }
 
     // Back-layer wings, capes, and divine auras (drawn behind head/body)
     if (fStage === 3) {
@@ -5022,6 +5051,14 @@
       px(hx + 19, y + 16, 2, 2, "#ff7aa2");
       px(hx + 17, y + 18, 2, 1, outline);
       px(hx + 21, y + 18, 2, 1, outline);
+    }
+
+    // Pure-Cosmetic Equipped Neck & Head Outfits — TOPMOST layer (never occluded by cat features!)
+    if (typeof drawWardrobeNeck === "function" && state.equippedNeck) {
+      drawWardrobeNeck(px, ctx, PIX, x, y, hx, cx, cy, action, t, state.equippedNeck, state.equippedNeckColor || 0);
+    }
+    if (typeof drawWardrobeHead === "function" && state.equippedHat) {
+      drawWardrobeHead(px, ctx, PIX, x, y, hx, cx, cy, action, t, state.equippedHat, state.equippedHatColor || 0);
     }
 
     // Play Yarn ball animation
@@ -6587,9 +6624,9 @@
     // 7. 篤氣球 — 3 難度
     if (g.id === "pop_balloon") {
       showDiffPicker(title, [
-        { label: "🌱 簡單 (慢升)", baseVy: 1.2, spawn: 28, mult: 0.4 },
-        { label: "⚡ 普通 (中速)", baseVy: 1.8, spawn: 20, mult: 0.55 },
-        { label: "🔥 困難 (飛快)", baseVy: 2.6, spawn: 13, mult: 0.85 }
+        { label: "🌱 簡單 (中速)", baseVy: 1.8, spawn: 22, mult: 1.0 },
+        { label: "⚡ 普通 (較快)", baseVy: 2.5, spawn: 16, mult: 1.0 },
+        { label: "🔥 困難 (極速)", baseVy: 3.3, spawn: 11, mult: 1.0 }
       ], (opt) => {
         openArcadeRunner(g, title, bonusXp, ({ body, hud, close, regInt, isClosed }) => {
           let score = 0, miss = 0, bs = [], tk = 0;
@@ -6618,7 +6655,8 @@
                 bs.splice(i, 1); miss++;
                 if (miss >= 3) {
                   close();
-                  finishArcadeCoins(Math.min(11, Math.floor(score * opt.mult)), `篤爆 ${score} 個氣球`, bonusXp, score >= 14);
+                  const balloonCoins = score >= 120 ? 18 : score >= 110 ? 16 : score >= 100 ? 15 : score >= 90 ? 13 : score >= 80 ? 12 : score >= 70 ? 10 : score >= 60 ? 9 : score >= 50 ? 7 : score >= 40 ? 6 : score >= 30 ? 4 : score >= 20 ? 3 : 0;
+                  finishArcadeCoins(balloonCoins, `篤爆 ${score} 個氣球`, bonusXp, score >= 60);
                   return;
                 }
               }
@@ -6988,7 +7026,7 @@
             startBgmIfEnabled();
             const accPct = totalNotes > 0 ? Math.round((score / totalNotes) * 100) : 0;
             const isFC = totalNotes > 0 && misses === 0 && score >= totalNotes;
-            const is80 = !isFC && totalNotes > 0 && (score / totalNotes) >= 0.8;
+            const is80 = !isFC && totalNotes > 0 && (score / totalNotes) >= 0.9;
             const tierBonusCoins = isFC ? (lvNum + 1) : (is80 ? lvNum : 0);
             const tierBonusXp = isFC ? (8 + lvNum * 4) : (is80 ? (4 + lvNum * 2) : 0);
             meta.rhythmPlayed = (meta.rhythmPlayed || 0) + 1;
@@ -7000,7 +7038,7 @@
               showToast(`👑 100% FULL COMBO！Lv.${lvNum} 額外 +🪙${tierBonusCoins}`);
             } else if (is80) {
               state.happy = clamp(state.happy + 3);
-              showToast(`🌟 命中率 ${accPct}%（≥80%）！Lv.${lvNum} 額外 +🪙${tierBonusCoins}`);
+              showToast(`🌟 命中率 ${accPct}%（≥90%）！Lv.${lvNum} 額外 +🪙${tierBonusCoins}`);
             }
             saveJSON(META_KEY, meta);
             checkAchievements();
@@ -9505,7 +9543,7 @@
         whack_mouse: { en: "4",  rw: "上限🪙11" },
         star_catch:  { en: "4",  rw: "依存活秒數及星數計幣" },
         slice_melon: { en: "4",  rw: "上限🪙12" },
-        pop_balloon: { en: "4",  rw: "上限🪙11" },
+        pop_balloon: { en: "4",  rw: "20/30/40/50/60/70/80/90/100/110/120 個 → 🪙3/4/6/7/9/10/12/13/15/16/18" },
         gem_dig:     { en: "4",  rw: "上限🪙11（超時上限🪙10）" },
         target_shot: { en: "4",  rw: "上限🪙16" },
         beat_tap:    { en: "4",  rw: "依命中率及難度計幣" },
@@ -9523,13 +9561,11 @@
         const desc = GAME_DESC[g.id] || "";
         return `<div style="padding:5px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.45;"><b>${g.icon} ${escapeHtml(g.name)}</b>（耗 ${bm.en} 精力）<br/>玩法：${escapeHtml(desc)}<br/><span style="color:#b45309;">獎賞：${escapeHtml(bm.rw)}</span></div>`;
       }).join("");
-      const adultHtml = adultEntries.map(([fid, g]) => {
-        const ft = EVO_TREE[fid] ? EVO_TREE[fid].title : fid;
-        return `<div style="padding:4px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.4;"><b>${g.icon} ${escapeHtml(g.name)}</b>（${escapeHtml(ft)}）<br/>${escapeHtml(g.rule)}</div>`;
+      const adultHtml = adultEntries.map(([, g]) => {
+        return `<div style="padding:4px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.4;"><b>${g.icon} ${escapeHtml(g.name)}</b><br/>${escapeHtml(g.rule)}</div>`;
       }).join("");
-      const elderHtml = elderEntries.map(([fid, g]) => {
-        const ft = EVO_TREE[fid] ? EVO_TREE[fid].title : fid;
-        return `<div style="padding:4px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.4;"><b>${g.icon} ${escapeHtml(g.name)}</b>（${escapeHtml(ft)}）<br/>${escapeHtml(g.rule)}</div>`;
+      const elderHtml = elderEntries.map(([, g]) => {
+        return `<div style="padding:4px 0;border-bottom:1px dashed rgba(43,29,40,0.12);font-size:11px;line-height:1.4;"><b>${g.icon} ${escapeHtml(g.name)}</b><br/>${escapeHtml(g.rule)}</div>`;
       }).join("");
       box.innerHTML = [
         `<div class="log-item cat"><b>🕹️ 基本小遊戲（${MINI_GAMES.length} 款）</b>${basicHtml}</div>`,
@@ -9654,14 +9690,20 @@
 
   const RESET_COOLDOWN_MS = 86400000; // 24 hours
   function executePetReset() {
+    const halfCoins = Math.floor((state.coins || 0) / 2);
+    const roomOnlyItems = (Array.isArray(state.ownedItems) ? state.ownedItems : []).filter((id) => SHOP_ITEMS.some((x) => x.id === id && x.type === "room"));
+    const carryDecor = getNormalizedRoomDecor(state.roomDecor);
     meta.lastResetAt = Date.now();
     saveJSON(META_KEY, meta);
     state = defaultState();
+    state.coins = halfCoins;
+    state.ownedItems = roomOnlyItems;
+    state.roomDecor = carryDecor;
     saveJSON(SAVE_KEY, state);
     document.getElementById("resetConfirmModal")?.classList.remove("open");
     document.getElementById("settingsModal").classList.remove("open");
     renderUI();
-    showToast("已重置寵物進度，請揀選新幼貓！（下次可重置：24小時後）");
+    showToast(`已重置寵物進度（保留一半金幣 🪙${halfCoins}），請揀選新幼貓！（下次可重置：24小時後）`);
     openKittenPicker((chosenId) => applyChosenKitten(chosenId, `🌱 重新開局：${getForm(chosenId).title}`));
   }
   document.getElementById("btnCancelResetPet")?.addEventListener("click", () => {
@@ -10058,8 +10100,14 @@
       if (mig.nextHall) { hallOfFame = mig.nextHall; saveJSON(HALL_KEY, hallOfFame); }
       if (mig.nextMeta) {
         const mergedFC = Object.assign({}, meta.rhythmFC || {}, mig.nextMeta.rhythmFC || {});
+        const mergedOutfits = Array.from(new Set([...(Array.isArray(meta.ownedOutfits) ? meta.ownedOutfits : []), ...(Array.isArray(mig.nextMeta.ownedOutfits) ? mig.nextMeta.ownedOutfits : [])]));
+        const mergedColors = Array.from(new Set([...(Array.isArray(meta.ownedOutfitColors) ? meta.ownedOutfitColors : []), ...(Array.isArray(mig.nextMeta.ownedOutfitColors) ? mig.nextMeta.ownedOutfitColors : [])]));
+        const mergedTips = Array.from(new Set([...(Array.isArray(meta.seenTips) ? meta.seenTips : []), ...(Array.isArray(mig.nextMeta.seenTips) ? mig.nextMeta.seenTips : [])]));
         meta = Object.assign({}, meta, mig.nextMeta);
         if (Object.keys(mergedFC).length) meta.rhythmFC = mergedFC;
+        meta.ownedOutfits = mergedOutfits;
+        meta.ownedOutfitColors = mergedColors;
+        meta.seenTips = mergedTips;
         saveJSON(META_KEY, meta);
       }
       if (parsed.prefs && typeof parsed.prefs === "object") {
@@ -10132,7 +10180,7 @@
       },
       btnQuiz: {
         ico: "💡", title: "冷知識問答（0 精力賺幣）", bg: "linear-gradient(135deg,#fef9c3,#bae6fd)",
-        body: "• <b>完全唔耗精力</b>，每日頭段答啱即賺金幣，係新手最快儲錢買技能嘅方法之一！"
+        body: "• <b>完全唔耗精力</b>，每日頭 <b>${QUIZ_DAILY_CAP} 題</b>答啱各 +🪙1，係新手最快儲錢買技能／裝扮嘅方法之一！"
       },
       btnCheckin: {
         ico: "📅", title: "7 日簽到獎勵", bg: "linear-gradient(135deg,#fde68a,#bbf7d0)",
@@ -10140,11 +10188,11 @@
       },
       btnManual: {
         ico: "📘", title: "完整圖鑑與說明書", bg: "linear-gradient(135deg,#dbeafe,#fde68a)",
-        body: "• 內含 <b>88 種形態</b>、7 大習慣取捨表、全小遊戲獎賞及經濟一覽。<br/>• 提示：每隻幼貓嘅<b>第 3 條成年分支</b>需先集齊同系首兩隻成年圖鑑先會解鎖！"
+        body: "• 內含 <b>88 種形態</b>、7 大習慣取捨表、全小遊戲獎賞、經濟一覽及「<b>💡 提示</b>」分頁可隨時重溫所有提示卡。<br/>• 提示：每隻幼貓嘅<b>第 3 條成年分支</b>需先集齊同系首兩隻成年圖鑑先會解鎖！"
       },
       btnSettings: {
         ico: "⚙️", title: "睡眠窗與存檔繼承碼", bg: "linear-gradient(135deg,#e2e8f0,#c7d2fe)",
-        body: "• 可自訂夜間睡眠保護窗時段（修改冷卻 48h）。<br/>• 換機或更新前記得「<b>匯出備份碼</b>」保存，之後任何版本都可無縫繼承（唔含個人 API Key）。"
+        body: "• 可自訂夜間睡眠保護窗時段（修改冷卻 48h）。<br/>• 匯出繼承碼會包含<b>所有版本紀錄</b>（形態、貓神榜、裝扮、付費配色、已讀提示及擴充資料），唔含個人 API Key，未來更新都可無縫繼承。"
       },
       btnDailyGacha: {
         ico: "🎁", title: "每日免費扭蛋", bg: "linear-gradient(135deg,#fbcfe8,#fef08a)",
@@ -10165,6 +10213,10 @@
       btnOpenBattleModal: {
         ico: "⚔️", title: "朋友離線短碼對戰", bg: "linear-gradient(135deg,#c7d2fe,#fecdd3)",
         body: "• 互貼對手短碼即可離線重播<b>完全一樣</b>嘅戰況。<br/>• 戰鬥無回合上限，<b>26 回合後</b>進入激戰遞增傷害，可切換 <b>1× / 2× / 4×</b> 速度。"
+      },
+      btnWardrobe: {
+        ico: "👗", title: "純外觀裝扮衣櫃（300 款 × 10 配色）", bg: "linear-gradient(135deg,#fce7f3,#e0e7ff)",
+        body: "• <b>純外觀</b>：頭飾／頸飾／背飾各 <b>100 款</b>，0 戰力／數值／衰減影響，買咗<b>永久擁有</b>（轉生／重置保留）。<br/>• 買裝扮即含<b>原色</b>，其餘 9 款配色可<b>試色並單獨付費解鎖</b>；主畫面、AR、貓神榜同對戰全面同步顯示！"
       },
       btnRebornCat: {
         ico: "🔄", title: "轉生開養下一隻", bg: "linear-gradient(135deg,#bbf7d0,#fde68a)",
@@ -10203,6 +10255,629 @@
       }, true);
     });
   })();
+  // ===== Option B: Multi-Slot Pure-Cosmetic Wardrobe (300 items × 10 palettes = 3,000 variants, 0 stat impact) =====
+  const WARDROBE_PALETTES = [
+    { name: "原色", dot: "linear-gradient(135deg,#f472b6,#fde047)", main: null,      sub: null,      acc: null },
+    { name: "櫻粉", dot: "#f472b6", main: "#f472b6", sub: "#fbcfe8", acc: "#fff1f2" },
+    { name: "天藍", dot: "#38bdf8", main: "#0284c7", sub: "#38bdf8", acc: "#e0f2fe" },
+    { name: "曜黑", dot: "#1e293b", main: "#1e293b", sub: "#475569", acc: "#94a3b8" },
+    { name: "純白", dot: "#f8fafc", main: "#e2e8f0", sub: "#ffffff", acc: "#cbd5e1" },
+    { name: "金箔", dot: "#facc15", main: "#ca8a04", sub: "#facc15", acc: "#fef08a" },
+    { name: "翡翠", dot: "#10b981", main: "#047857", sub: "#34d399", acc: "#a7f3d0" },
+    { name: "紫晶", dot: "#a855f7", main: "#7e22ce", sub: "#c084fc", acc: "#f3e8ff" },
+    { name: "烈紅", dot: "#ef4444", main: "#b91c1c", sub: "#f87171", acc: "#fee2e2" },
+    { name: "星幻", dot: "linear-gradient(135deg,#818cf8,#f472b6)", main: "#4f46e5", sub: "#f472b6", acc: "#fde047" }
+  ];
+  const WARDROBE_ITEMS = [{"id": "bow", "slot": "head", "icon": "🎀", "name": "粉紅蝴蝶結", "price": 20, "classic": true}, {"id": "sprout", "slot": "head", "icon": "🌱", "name": "元氣嫩芽", "price": 25, "classic": true}, {"id": "tea_leaf", "slot": "head", "icon": "🍃", "name": "茶葉頭巾", "price": 30, "classic": true}, {"id": "cap", "slot": "head", "icon": "🧢", "name": "藍調鴨舌帽", "price": 35, "classic": true}, {"id": "sakura_ring", "slot": "head", "icon": "🌸", "name": "櫻花花環", "price": 45, "classic": true}, {"id": "headset", "slot": "head", "icon": "🎧", "name": "電競耳機", "price": 50, "classic": true}, {"id": "shades", "slot": "head", "icon": "🕶️", "name": "型格黑超", "price": 55, "classic": true}, {"id": "pirate_patch", "slot": "head", "icon": "🏴‍☠️", "name": "海盜眼罩", "price": 55, "classic": true}, {"id": "chef_hat", "slot": "head", "icon": "👨‍🍳", "name": "主廚高帽", "price": 60, "classic": true}, {"id": "monocle", "slot": "head", "icon": "🧐", "name": "金框單片鏡", "price": 65, "classic": true}, {"id": "kasa_hat", "slot": "head", "icon": "👒", "name": "浪人斗笠", "price": 70, "classic": true}, {"id": "tophat", "slot": "head", "icon": "🎩", "name": "紳士禮帽", "price": 75, "classic": true}, {"id": "lace_crown", "slot": "head", "icon": "👑", "name": "蕾絲小皇冠", "price": 85, "classic": true}, {"id": "wizard_hat", "slot": "head", "icon": "🧙", "name": "星紋巫師帽", "price": 90, "classic": true}, {"id": "wing_clip", "slot": "head", "icon": "🦋", "name": "幻彩翼髮夾", "price": 95, "classic": true}, {"id": "gold_koban", "slot": "head", "icon": "🪙", "name": "招財小判", "price": 110, "classic": true}, {"id": "angel_halo", "slot": "head", "icon": "😇", "name": "天使光環", "price": 120, "classic": true}, {"id": "h_018", "slot": "head", "icon": "👑", "name": "微光皇冠", "price": 30, "shape": 0}, {"id": "h_019", "slot": "head", "icon": "🎩", "name": "夜幕禮帽", "price": 40, "shape": 1}, {"id": "h_020", "slot": "head", "icon": "🧢", "name": "翡翠潮帽", "price": 50, "shape": 2}, {"id": "h_021", "slot": "head", "icon": "🎀", "name": "古韻髮結", "price": 60, "shape": 3}, {"id": "h_022", "slot": "head", "icon": "🌸", "name": "雲端花環", "price": 70, "shape": 4}, {"id": "h_023", "slot": "head", "icon": "🎧", "name": "森語耳罩", "price": 80, "shape": 5}, {"id": "h_024", "slot": "head", "icon": "🕶️", "name": "絨毛護鏡", "price": 90, "shape": 6}, {"id": "h_025", "slot": "head", "icon": "🧙", "name": "星砂法帽", "price": 100, "shape": 7}, {"id": "h_026", "slot": "head", "icon": "⛑️", "name": "暖陽戰盔", "price": 110, "shape": 8}, {"id": "h_027", "slot": "head", "icon": "👒", "name": "緋紅草帽", "price": 120, "shape": 9}, {"id": "h_028", "slot": "head", "icon": "🎭", "name": "皇家面具", "price": 130, "shape": 0}, {"id": "h_029", "slot": "head", "icon": "😈", "name": "海風小角", "price": 140, "shape": 1}, {"id": "h_030", "slot": "head", "icon": "📡", "name": "晴空天線", "price": 30, "shape": 2}, {"id": "h_031", "slot": "head", "icon": "🍓", "name": "極光果帽", "price": 40, "shape": 3}, {"id": "h_032", "slot": "head", "icon": "🌙", "name": "晨露月冠", "price": 50, "shape": 4}, {"id": "h_033", "slot": "head", "icon": "⭐", "name": "冰晶星冕", "price": 60, "shape": 5}, {"id": "h_034", "slot": "head", "icon": "🍄", "name": "幻彩菇帽", "price": 70, "shape": 6}, {"id": "h_035", "slot": "head", "icon": "🎓", "name": "糖霜學士帽", "price": 80, "shape": 7}, {"id": "h_036", "slot": "head", "icon": "🥷", "name": "月影忍額", "price": 90, "shape": 8}, {"id": "h_037", "slot": "head", "icon": "🪖", "name": "琉璃騎士盔", "price": 100, "shape": 9}, {"id": "h_038", "slot": "head", "icon": "💎", "name": "微光寶石冠", "price": 110, "shape": 0}, {"id": "h_039", "slot": "head", "icon": "🔥", "name": "夜幕焰冠", "price": 120, "shape": 1}, {"id": "h_040", "slot": "head", "icon": "❄️", "name": "翡翠雪冠", "price": 130, "shape": 2}, {"id": "h_041", "slot": "head", "icon": "⚡", "name": "古韻雷角", "price": 140, "shape": 3}, {"id": "h_042", "slot": "head", "icon": "🍀", "name": "雲端葉冠", "price": 30, "shape": 4}, {"id": "h_043", "slot": "head", "icon": "🦋", "name": "森語蝶夾", "price": 40, "shape": 5}, {"id": "h_044", "slot": "head", "icon": "🧸", "name": "絨毛耳套", "price": 50, "shape": 6}, {"id": "h_045", "slot": "head", "icon": "🦚", "name": "星砂羽冠", "price": 60, "shape": 7}, {"id": "h_046", "slot": "head", "icon": "🐼", "name": "暖陽團帽", "price": 70, "shape": 8}, {"id": "h_047", "slot": "head", "icon": "🦊", "name": "緋紅狐面", "price": 80, "shape": 9}, {"id": "h_048", "slot": "head", "icon": "🐉", "name": "皇家龍角", "price": 90, "shape": 0}, {"id": "h_049", "slot": "head", "icon": "🦄", "name": "海風獨角", "price": 100, "shape": 1}, {"id": "h_050", "slot": "head", "icon": "🐚", "name": "晴空貝冠", "price": 110, "shape": 2}, {"id": "h_051", "slot": "head", "icon": "🎈", "name": "極光髮球", "price": 120, "shape": 3}, {"id": "h_052", "slot": "head", "icon": "🥐", "name": "晨露麵包帽", "price": 130, "shape": 4}, {"id": "h_053", "slot": "head", "icon": "🧁", "name": "冰晶糕點帽", "price": 140, "shape": 5}, {"id": "h_054", "slot": "head", "icon": "🍩", "name": "幻彩冬甩帽", "price": 30, "shape": 6}, {"id": "h_055", "slot": "head", "icon": "🍵", "name": "糖霜茶碗帽", "price": 40, "shape": 7}, {"id": "h_056", "slot": "head", "icon": "🍙", "name": "月影飯糰帽", "price": 50, "shape": 8}, {"id": "h_057", "slot": "head", "icon": "🔔", "name": "琉璃鈴帽", "price": 60, "shape": 9}, {"id": "h_058", "slot": "head", "icon": "💤", "name": "微光睡帽", "price": 70, "shape": 0}, {"id": "h_059", "slot": "head", "icon": "🎅", "name": "夜幕節慶帽", "price": 80, "shape": 1}, {"id": "h_060", "slot": "head", "icon": "🎃", "name": "翡翠南瓜帽", "price": 90, "shape": 2}, {"id": "h_061", "slot": "head", "icon": "👻", "name": "古韻幽靈帽", "price": 100, "shape": 3}, {"id": "h_062", "slot": "head", "icon": "🚀", "name": "雲端宇航盔", "price": 110, "shape": 4}, {"id": "h_063", "slot": "head", "icon": "🤿", "name": "森語潛水鏡", "price": 120, "shape": 5}, {"id": "h_064", "slot": "head", "icon": "🥽", "name": "絨毛飛行鏡", "price": 130, "shape": 6}, {"id": "h_065", "slot": "head", "icon": "🎨", "name": "星砂畫家帽", "price": 140, "shape": 7}, {"id": "h_066", "slot": "head", "icon": "🪄", "name": "暖陽魔術帽", "price": 30, "shape": 8}, {"id": "h_067", "slot": "head", "icon": "🎻", "name": "緋紅音符夾", "price": 40, "shape": 9}, {"id": "h_068", "slot": "head", "icon": "🌺", "name": "皇家扶桑環", "price": 50, "shape": 0}, {"id": "h_069", "slot": "head", "icon": "🌻", "name": "海風葵花冠", "price": 60, "shape": 1}, {"id": "h_070", "slot": "head", "icon": "🌹", "name": "晴空玫瑰環", "price": 70, "shape": 2}, {"id": "h_071", "slot": "head", "icon": "🍁", "name": "極光楓葉夾", "price": 80, "shape": 3}, {"id": "h_072", "slot": "head", "icon": "🌊", "name": "晨露浪花冠", "price": 90, "shape": 4}, {"id": "h_073", "slot": "head", "icon": "☁️", "name": "冰晶雲朵帽", "price": 100, "shape": 5}, {"id": "h_074", "slot": "head", "icon": "🌈", "name": "幻彩彩虹環", "price": 110, "shape": 6}, {"id": "h_075", "slot": "head", "icon": "☄️", "name": "糖霜流星冕", "price": 120, "shape": 7}, {"id": "h_076", "slot": "head", "icon": "🛡️", "name": "月影聖盾冠", "price": 130, "shape": 8}, {"id": "h_077", "slot": "head", "icon": "⚔️", "name": "琉璃劍士巾", "price": 140, "shape": 9}, {"id": "h_078", "slot": "head", "icon": "🧣", "name": "微光毛線帽", "price": 30, "shape": 0}, {"id": "h_079", "slot": "head", "icon": "👑", "name": "夜幕女王冕", "price": 40, "shape": 1}, {"id": "h_080", "slot": "head", "icon": "🤴", "name": "翡翠王子冠", "price": 50, "shape": 2}, {"id": "h_081", "slot": "head", "icon": "🧝", "name": "古韻精靈冠", "price": 60, "shape": 3}, {"id": "h_082", "slot": "head", "icon": "🧚", "name": "雲端仙子環", "price": 70, "shape": 4}, {"id": "h_083", "slot": "head", "icon": "🧜", "name": "森語人魚冠", "price": 80, "shape": 5}, {"id": "h_084", "slot": "head", "icon": "🧛", "name": "絨毛夜爵帽", "price": 90, "shape": 6}, {"id": "h_085", "slot": "head", "icon": "🧟", "name": "星砂繃帶巾", "price": 100, "shape": 7}, {"id": "h_086", "slot": "head", "icon": "🤖", "name": "暖陽機甲角", "price": 110, "shape": 8}, {"id": "h_087", "slot": "head", "icon": "👾", "name": "緋紅像素帽", "price": 120, "shape": 9}, {"id": "h_088", "slot": "head", "icon": "🎮", "name": "皇家手把夾", "price": 130, "shape": 0}, {"id": "h_089", "slot": "head", "icon": "📷", "name": "海風閃光夾", "price": 140, "shape": 1}, {"id": "h_090", "slot": "head", "icon": "📚", "name": "晴空書卷夾", "price": 30, "shape": 2}, {"id": "h_091", "slot": "head", "icon": "✏️", "name": "極光鉛筆夾", "price": 40, "shape": 3}, {"id": "h_092", "slot": "head", "icon": "💡", "name": "晨露靈感燈", "price": 50, "shape": 4}, {"id": "h_093", "slot": "head", "icon": "🧿", "name": "冰晶護符額", "price": 60, "shape": 5}, {"id": "h_094", "slot": "head", "icon": "🎐", "name": "幻彩風鈴夾", "price": 70, "shape": 6}, {"id": "h_095", "slot": "head", "icon": "🏮", "name": "糖霜燈籠夾", "price": 80, "shape": 7}, {"id": "h_096", "slot": "head", "icon": "🪭", "name": "月影小扇夾", "price": 90, "shape": 8}, {"id": "h_097", "slot": "head", "icon": "🎋", "name": "琉璃竹葉冠", "price": 100, "shape": 9}, {"id": "h_098", "slot": "head", "icon": "🪼", "name": "微光水母帽", "price": 110, "shape": 0}, {"id": "h_099", "slot": "head", "icon": "🐡", "name": "夜幕河豚帽", "price": 120, "shape": 1}, {"id": "h_100", "slot": "head", "icon": "🦀", "name": "翡翠蟹鉗夾", "price": 130, "shape": 2}, {"id": "bell_red", "slot": "neck", "icon": "🔔", "name": "紅繩金鈴鐺", "price": 30, "classic": true}, {"id": "scarf_or", "slot": "neck", "icon": "🧣", "name": "暖橙頸巾", "price": 40, "classic": true}, {"id": "ribbon_tie", "slot": "neck", "icon": "🎗️", "name": "玫紅領結", "price": 55, "classic": true}, {"id": "pearl_neck", "slot": "neck", "icon": "📿", "name": "珍珠頸鏈", "price": 80, "classic": true}, {"id": "vamp_collar", "slot": "neck", "icon": "🦇", "name": "赤紅披領", "price": 95, "classic": true}, {"id": "n_006", "slot": "neck", "icon": "🧣", "name": "晨露圍巾", "price": 25, "shape": 0}, {"id": "n_007", "slot": "neck", "icon": "🎀", "name": "緋紅領結", "price": 35, "shape": 1}, {"id": "n_008", "slot": "neck", "icon": "📿", "name": "雲端頸鏈", "price": 45, "shape": 2}, {"id": "n_009", "slot": "neck", "icon": "🔔", "name": "琉璃鈴鐺", "price": 55, "shape": 3}, {"id": "n_010", "slot": "neck", "icon": "🏅", "name": "晨露勳章", "price": 65, "shape": 4}, {"id": "n_011", "slot": "neck", "icon": "🛡️", "name": "緋紅護頸", "price": 75, "shape": 5}, {"id": "n_012", "slot": "neck", "icon": "💎", "name": "雲端寶石墜", "price": 85, "shape": 6}, {"id": "n_013", "slot": "neck", "icon": "🌙", "name": "琉璃月牙墜", "price": 95, "shape": 7}, {"id": "n_014", "slot": "neck", "icon": "⭐", "name": "晨露星形墜", "price": 105, "shape": 8}, {"id": "n_015", "slot": "neck", "icon": "🍀", "name": "緋紅草葉結", "price": 115, "shape": 9}, {"id": "n_016", "slot": "neck", "icon": "🌸", "name": "雲端花瓣領", "price": 125, "shape": 0}, {"id": "n_017", "slot": "neck", "icon": "🔥", "name": "琉璃焰紋巾", "price": 135, "shape": 1}, {"id": "n_018", "slot": "neck", "icon": "❄️", "name": "晨露雪花領", "price": 145, "shape": 2}, {"id": "n_019", "slot": "neck", "icon": "⚡", "name": "緋紅雷霆鏈", "price": 25, "shape": 3}, {"id": "n_020", "slot": "neck", "icon": "🌊", "name": "雲端海浪巾", "price": 35, "shape": 4}, {"id": "n_021", "slot": "neck", "icon": "🍃", "name": "琉璃竹紋巾", "price": 45, "shape": 5}, {"id": "n_022", "slot": "neck", "icon": "👑", "name": "晨露王室領", "price": 55, "shape": 6}, {"id": "n_023", "slot": "neck", "icon": "🎭", "name": "緋紅小丑領", "price": 65, "shape": 7}, {"id": "n_024", "slot": "neck", "icon": "🧛", "name": "雲端爵士領", "price": 75, "shape": 8}, {"id": "n_025", "slot": "neck", "icon": "🧙", "name": "琉璃符文領", "price": 85, "shape": 9}, {"id": "n_026", "slot": "neck", "icon": "🤖", "name": "晨露機甲圈", "price": 95, "shape": 0}, {"id": "n_027", "slot": "neck", "icon": "🎮", "name": "緋紅像素領", "price": 105, "shape": 1}, {"id": "n_028", "slot": "neck", "icon": "🎵", "name": "雲端音符墜", "price": 115, "shape": 2}, {"id": "n_029", "slot": "neck", "icon": "🔑", "name": "琉璃鑰匙墜", "price": 125, "shape": 3}, {"id": "n_030", "slot": "neck", "icon": "❤️", "name": "晨露愛心墜", "price": 135, "shape": 4}, {"id": "n_031", "slot": "neck", "icon": "♠️", "name": "緋紅撲克結", "price": 145, "shape": 5}, {"id": "n_032", "slot": "neck", "icon": "🏮", "name": "雲端燈籠墜", "price": 25, "shape": 6}, {"id": "n_033", "slot": "neck", "icon": "🎐", "name": "琉璃風鈴墜", "price": 35, "shape": 7}, {"id": "n_034", "slot": "neck", "icon": "🪭", "name": "晨露小扇墜", "price": 45, "shape": 8}, {"id": "n_035", "slot": "neck", "icon": "🐚", "name": "緋紅貝殼鏈", "price": 55, "shape": 9}, {"id": "n_036", "slot": "neck", "icon": "🦋", "name": "雲端蝶翼領", "price": 65, "shape": 0}, {"id": "n_037", "slot": "neck", "icon": "🐉", "name": "琉璃龍紋巾", "price": 75, "shape": 1}, {"id": "n_038", "slot": "neck", "icon": "🦊", "name": "晨露狐火巾", "price": 85, "shape": 2}, {"id": "n_039", "slot": "neck", "icon": "🐱", "name": "緋紅肉球牌", "price": 95, "shape": 3}, {"id": "n_040", "slot": "neck", "icon": "🦴", "name": "雲端名牌圈", "price": 105, "shape": 4}, {"id": "n_041", "slot": "neck", "icon": "💰", "name": "琉璃元寶墜", "price": 115, "shape": 5}, {"id": "n_042", "slot": "neck", "icon": "🪙", "name": "晨露銅錢串", "price": 125, "shape": 6}, {"id": "n_043", "slot": "neck", "icon": "🧁", "name": "緋紅蕾絲領", "price": 135, "shape": 7}, {"id": "n_044", "slot": "neck", "icon": "🍩", "name": "雲端甜甜圈", "price": 145, "shape": 8}, {"id": "n_045", "slot": "neck", "icon": "🍓", "name": "琉璃莓果結", "price": 25, "shape": 9}, {"id": "n_046", "slot": "neck", "icon": "🍵", "name": "晨露抹茶巾", "price": 35, "shape": 0}, {"id": "n_047", "slot": "neck", "icon": "☁️", "name": "緋紅雲朵領", "price": 45, "shape": 1}, {"id": "n_048", "slot": "neck", "icon": "🌈", "name": "雲端彩虹巾", "price": 55, "shape": 2}, {"id": "n_049", "slot": "neck", "icon": "☄️", "name": "琉璃星軌鏈", "price": 65, "shape": 3}, {"id": "n_050", "slot": "neck", "icon": "⚔️", "name": "晨露騎士披", "price": 75, "shape": 4}, {"id": "n_051", "slot": "neck", "icon": "🧿", "name": "緋紅御守袋", "price": 85, "shape": 5}, {"id": "n_052", "slot": "neck", "icon": "📜", "name": "雲端捲軸巾", "price": 95, "shape": 6}, {"id": "n_053", "slot": "neck", "icon": "⏳", "name": "琉璃沙漏墜", "price": 105, "shape": 7}, {"id": "n_054", "slot": "neck", "icon": "🌹", "name": "晨露玫瑰結", "price": 115, "shape": 8}, {"id": "n_055", "slot": "neck", "icon": "🌻", "name": "緋紅葵花結", "price": 125, "shape": 9}, {"id": "n_056", "slot": "neck", "icon": "🧣", "name": "雲端圍巾", "price": 135, "shape": 0}, {"id": "n_057", "slot": "neck", "icon": "🎀", "name": "琉璃領結", "price": 145, "shape": 1}, {"id": "n_058", "slot": "neck", "icon": "📿", "name": "晨露頸鏈", "price": 25, "shape": 2}, {"id": "n_059", "slot": "neck", "icon": "🔔", "name": "緋紅鈴鐺", "price": 35, "shape": 3}, {"id": "n_060", "slot": "neck", "icon": "🏅", "name": "雲端勳章", "price": 45, "shape": 4}, {"id": "n_061", "slot": "neck", "icon": "🛡️", "name": "琉璃護頸", "price": 55, "shape": 5}, {"id": "n_062", "slot": "neck", "icon": "💎", "name": "晨露寶石墜", "price": 65, "shape": 6}, {"id": "n_063", "slot": "neck", "icon": "🌙", "name": "緋紅月牙墜", "price": 75, "shape": 7}, {"id": "n_064", "slot": "neck", "icon": "⭐", "name": "雲端星形墜", "price": 85, "shape": 8}, {"id": "n_065", "slot": "neck", "icon": "🍀", "name": "琉璃草葉結", "price": 95, "shape": 9}, {"id": "n_066", "slot": "neck", "icon": "🌸", "name": "晨露花瓣領", "price": 105, "shape": 0}, {"id": "n_067", "slot": "neck", "icon": "🔥", "name": "緋紅焰紋巾", "price": 115, "shape": 1}, {"id": "n_068", "slot": "neck", "icon": "❄️", "name": "雲端雪花領", "price": 125, "shape": 2}, {"id": "n_069", "slot": "neck", "icon": "⚡", "name": "琉璃雷霆鏈", "price": 135, "shape": 3}, {"id": "n_070", "slot": "neck", "icon": "🌊", "name": "晨露海浪巾", "price": 145, "shape": 4}, {"id": "n_071", "slot": "neck", "icon": "🍃", "name": "緋紅竹紋巾", "price": 25, "shape": 5}, {"id": "n_072", "slot": "neck", "icon": "👑", "name": "雲端王室領", "price": 35, "shape": 6}, {"id": "n_073", "slot": "neck", "icon": "🎭", "name": "琉璃小丑領", "price": 45, "shape": 7}, {"id": "n_074", "slot": "neck", "icon": "🧛", "name": "晨露爵士領", "price": 55, "shape": 8}, {"id": "n_075", "slot": "neck", "icon": "🧙", "name": "緋紅符文領", "price": 65, "shape": 9}, {"id": "n_076", "slot": "neck", "icon": "🤖", "name": "雲端機甲圈", "price": 75, "shape": 0}, {"id": "n_077", "slot": "neck", "icon": "🎮", "name": "琉璃像素領", "price": 85, "shape": 1}, {"id": "n_078", "slot": "neck", "icon": "🎵", "name": "晨露音符墜", "price": 95, "shape": 2}, {"id": "n_079", "slot": "neck", "icon": "🔑", "name": "緋紅鑰匙墜", "price": 105, "shape": 3}, {"id": "n_080", "slot": "neck", "icon": "❤️", "name": "雲端愛心墜", "price": 115, "shape": 4}, {"id": "n_081", "slot": "neck", "icon": "♠️", "name": "琉璃撲克結", "price": 125, "shape": 5}, {"id": "n_082", "slot": "neck", "icon": "🏮", "name": "晨露燈籠墜", "price": 135, "shape": 6}, {"id": "n_083", "slot": "neck", "icon": "🎐", "name": "緋紅風鈴墜", "price": 145, "shape": 7}, {"id": "n_084", "slot": "neck", "icon": "🪭", "name": "雲端小扇墜", "price": 25, "shape": 8}, {"id": "n_085", "slot": "neck", "icon": "🐚", "name": "琉璃貝殼鏈", "price": 35, "shape": 9}, {"id": "n_086", "slot": "neck", "icon": "🦋", "name": "晨露蝶翼領", "price": 45, "shape": 0}, {"id": "n_087", "slot": "neck", "icon": "🐉", "name": "緋紅龍紋巾", "price": 55, "shape": 1}, {"id": "n_088", "slot": "neck", "icon": "🦊", "name": "雲端狐火巾", "price": 65, "shape": 2}, {"id": "n_089", "slot": "neck", "icon": "🐱", "name": "琉璃肉球牌", "price": 75, "shape": 3}, {"id": "n_090", "slot": "neck", "icon": "🦴", "name": "晨露名牌圈", "price": 85, "shape": 4}, {"id": "n_091", "slot": "neck", "icon": "💰", "name": "緋紅元寶墜", "price": 95, "shape": 5}, {"id": "n_092", "slot": "neck", "icon": "🪙", "name": "雲端銅錢串", "price": 105, "shape": 6}, {"id": "n_093", "slot": "neck", "icon": "🧁", "name": "琉璃蕾絲領", "price": 115, "shape": 7}, {"id": "n_094", "slot": "neck", "icon": "🍩", "name": "晨露甜甜圈", "price": 125, "shape": 8}, {"id": "n_095", "slot": "neck", "icon": "🍓", "name": "緋紅莓果結", "price": 135, "shape": 9}, {"id": "n_096", "slot": "neck", "icon": "🍵", "name": "雲端抹茶巾", "price": 145, "shape": 0}, {"id": "n_097", "slot": "neck", "icon": "☁️", "name": "琉璃雲朵領", "price": 25, "shape": 1}, {"id": "n_098", "slot": "neck", "icon": "🌈", "name": "晨露彩虹巾", "price": 35, "shape": 2}, {"id": "n_099", "slot": "neck", "icon": "☄️", "name": "緋紅星軌鏈", "price": 45, "shape": 3}, {"id": "n_100", "slot": "neck", "icon": "⚔️", "name": "雲端騎士披", "price": 55, "shape": 4}, {"id": "sakura_halo", "slot": "back", "icon": "🌺", "name": "櫻花浮輪", "price": 90, "classic": true}, {"id": "star_cape", "slot": "back", "icon": "🌌", "name": "星夜披風", "price": 110, "classic": true}, {"id": "demon_wings", "slot": "back", "icon": "🦇", "name": "紫夜惡魔翼", "price": 130, "classic": true}, {"id": "angel_wings", "slot": "back", "icon": "🪽", "name": "聖白羽翼", "price": 140, "classic": true}, {"id": "rainbow_aura", "slot": "back", "icon": "🌈", "name": "彩虹極光氣場", "price": 160, "classic": true}, {"id": "b_006", "slot": "back", "icon": "🪽", "name": "暖陽羽翼", "price": 60, "shape": 0}, {"id": "b_007", "slot": "back", "icon": "🦇", "name": "糖霜夜翼", "price": 75, "shape": 1}, {"id": "b_008", "slot": "back", "icon": "🦋", "name": "絨毛蝶翼", "price": 90, "shape": 2}, {"id": "b_009", "slot": "back", "icon": "🧚", "name": "冰晶仙翼", "price": 105, "shape": 3}, {"id": "b_010", "slot": "back", "icon": "🌌", "name": "雲端披風", "price": 120, "shape": 4}, {"id": "b_011", "slot": "back", "icon": "🌈", "name": "極光光環", "price": 135, "shape": 5}, {"id": "b_012", "slot": "back", "icon": "🔥", "name": "翡翠焰輪", "price": 150, "shape": 6}, {"id": "b_013", "slot": "back", "icon": "❄️", "name": "海風冰輪", "price": 165, "shape": 7}, {"id": "b_014", "slot": "back", "icon": "⚡", "name": "微光雷輪", "price": 180, "shape": 8}, {"id": "b_015", "slot": "back", "icon": "🌙", "name": "緋紅新月輪", "price": 195, "shape": 9}, {"id": "b_016", "slot": "back", "icon": "☀️", "name": "月影日輪", "price": 210, "shape": 0}, {"id": "b_017", "slot": "back", "icon": "⭐", "name": "星砂星陣", "price": 225, "shape": 1}, {"id": "b_018", "slot": "back", "icon": "☁️", "name": "幻彩祥雲", "price": 60, "shape": 2}, {"id": "b_019", "slot": "back", "icon": "🌊", "name": "森語水幕", "price": 75, "shape": 3}, {"id": "b_020", "slot": "back", "icon": "🌸", "name": "晨露花嵐", "price": 90, "shape": 4}, {"id": "b_021", "slot": "back", "icon": "🍁", "name": "古韻楓陣", "price": 105, "shape": 5}, {"id": "b_022", "slot": "back", "icon": "⚔️", "name": "晴空雙劍匣", "price": 120, "shape": 6}, {"id": "b_023", "slot": "back", "icon": "🛡️", "name": "夜幕聖盾", "price": 135, "shape": 7}, {"id": "b_024", "slot": "back", "icon": "🎸", "name": "皇家結他", "price": 150, "shape": 8}, {"id": "b_025", "slot": "back", "icon": "🎒", "name": "琉璃小書包", "price": 165, "shape": 9}, {"id": "b_026", "slot": "back", "icon": "🚀", "name": "暖陽推進器", "price": 180, "shape": 0}, {"id": "b_027", "slot": "back", "icon": "🎈", "name": "糖霜氣球束", "price": 195, "shape": 1}, {"id": "b_028", "slot": "back", "icon": "☂️", "name": "絨毛油紙傘", "price": 210, "shape": 2}, {"id": "b_029", "slot": "back", "icon": "🏮", "name": "冰晶燈籠陣", "price": 225, "shape": 3}, {"id": "b_030", "slot": "back", "icon": "📜", "name": "雲端古捲軸", "price": 60, "shape": 4}, {"id": "b_031", "slot": "back", "icon": "🪭", "name": "極光大扇", "price": 75, "shape": 5}, {"id": "b_032", "slot": "back", "icon": "💎", "name": "翡翠晶簇", "price": 90, "shape": 6}, {"id": "b_033", "slot": "back", "icon": "🐉", "name": "海風龍翼", "price": 105, "shape": 7}, {"id": "b_034", "slot": "back", "icon": "🦊", "name": "微光九尾影", "price": 120, "shape": 8}, {"id": "b_035", "slot": "back", "icon": "🐈", "name": "緋紅幻尾", "price": 135, "shape": 9}, {"id": "b_036", "slot": "back", "icon": "🎀", "name": "月影大緞帶", "price": 150, "shape": 0}, {"id": "b_037", "slot": "back", "icon": "🔔", "name": "星砂風鈴陣", "price": 165, "shape": 1}, {"id": "b_038", "slot": "back", "icon": "🎵", "name": "幻彩音符環", "price": 180, "shape": 2}, {"id": "b_039", "slot": "back", "icon": "⏳", "name": "森語時光輪", "price": 195, "shape": 3}, {"id": "b_040", "slot": "back", "icon": "🔮", "name": "晨露浮遊球", "price": 210, "shape": 4}, {"id": "b_041", "slot": "back", "icon": "🧿", "name": "古韻法陣", "price": 225, "shape": 5}, {"id": "b_042", "slot": "back", "icon": "🌺", "name": "晴空蓮座", "price": 60, "shape": 6}, {"id": "b_043", "slot": "back", "icon": "🌻", "name": "夜幕花屏", "price": 75, "shape": 7}, {"id": "b_044", "slot": "back", "icon": "🍀", "name": "皇家葉陣", "price": 90, "shape": 8}, {"id": "b_045", "slot": "back", "icon": "☄️", "name": "琉璃彗尾", "price": 105, "shape": 9}, {"id": "b_046", "slot": "back", "icon": "🎭", "name": "暖陽旗幟", "price": 120, "shape": 0}, {"id": "b_047", "slot": "back", "icon": "🚩", "name": "糖霜戰旗", "price": 135, "shape": 1}, {"id": "b_048", "slot": "back", "icon": "🧸", "name": "絨毛小熊包", "price": 150, "shape": 2}, {"id": "b_049", "slot": "back", "icon": "🍰", "name": "冰晶蛋糕包", "price": 165, "shape": 3}, {"id": "b_050", "slot": "back", "icon": "🍵", "name": "雲端茶箱", "price": 180, "shape": 4}, {"id": "b_051", "slot": "back", "icon": "🎮", "name": "極光遊戲機", "price": 195, "shape": 5}, {"id": "b_052", "slot": "back", "icon": "📷", "name": "翡翠相機包", "price": 210, "shape": 6}, {"id": "b_053", "slot": "back", "icon": "📚", "name": "海風書箱", "price": 225, "shape": 7}, {"id": "b_054", "slot": "back", "icon": "🪄", "name": "微光星杖", "price": 60, "shape": 8}, {"id": "b_055", "slot": "back", "icon": "🧲", "name": "緋紅磁環", "price": 75, "shape": 9}, {"id": "b_056", "slot": "back", "icon": "🪽", "name": "月影羽翼", "price": 90, "shape": 0}, {"id": "b_057", "slot": "back", "icon": "🦇", "name": "星砂夜翼", "price": 105, "shape": 1}, {"id": "b_058", "slot": "back", "icon": "🦋", "name": "幻彩蝶翼", "price": 120, "shape": 2}, {"id": "b_059", "slot": "back", "icon": "🧚", "name": "森語仙翼", "price": 135, "shape": 3}, {"id": "b_060", "slot": "back", "icon": "🌌", "name": "晨露披風", "price": 150, "shape": 4}, {"id": "b_061", "slot": "back", "icon": "🌈", "name": "古韻光環", "price": 165, "shape": 5}, {"id": "b_062", "slot": "back", "icon": "🔥", "name": "晴空焰輪", "price": 180, "shape": 6}, {"id": "b_063", "slot": "back", "icon": "❄️", "name": "夜幕冰輪", "price": 195, "shape": 7}, {"id": "b_064", "slot": "back", "icon": "⚡", "name": "皇家雷輪", "price": 210, "shape": 8}, {"id": "b_065", "slot": "back", "icon": "🌙", "name": "琉璃新月輪", "price": 225, "shape": 9}, {"id": "b_066", "slot": "back", "icon": "☀️", "name": "暖陽日輪", "price": 60, "shape": 0}, {"id": "b_067", "slot": "back", "icon": "⭐", "name": "糖霜星陣", "price": 75, "shape": 1}, {"id": "b_068", "slot": "back", "icon": "☁️", "name": "絨毛祥雲", "price": 90, "shape": 2}, {"id": "b_069", "slot": "back", "icon": "🌊", "name": "冰晶水幕", "price": 105, "shape": 3}, {"id": "b_070", "slot": "back", "icon": "🌸", "name": "雲端花嵐", "price": 120, "shape": 4}, {"id": "b_071", "slot": "back", "icon": "🍁", "name": "極光楓陣", "price": 135, "shape": 5}, {"id": "b_072", "slot": "back", "icon": "⚔️", "name": "翡翠雙劍匣", "price": 150, "shape": 6}, {"id": "b_073", "slot": "back", "icon": "🛡️", "name": "海風聖盾", "price": 165, "shape": 7}, {"id": "b_074", "slot": "back", "icon": "🎸", "name": "微光結他", "price": 180, "shape": 8}, {"id": "b_075", "slot": "back", "icon": "🎒", "name": "緋紅小書包", "price": 195, "shape": 9}, {"id": "b_076", "slot": "back", "icon": "🚀", "name": "月影推進器", "price": 210, "shape": 0}, {"id": "b_077", "slot": "back", "icon": "🎈", "name": "星砂氣球束", "price": 225, "shape": 1}, {"id": "b_078", "slot": "back", "icon": "☂️", "name": "幻彩油紙傘", "price": 60, "shape": 2}, {"id": "b_079", "slot": "back", "icon": "🏮", "name": "森語燈籠陣", "price": 75, "shape": 3}, {"id": "b_080", "slot": "back", "icon": "📜", "name": "晨露古捲軸", "price": 90, "shape": 4}, {"id": "b_081", "slot": "back", "icon": "🪭", "name": "古韻大扇", "price": 105, "shape": 5}, {"id": "b_082", "slot": "back", "icon": "💎", "name": "晴空晶簇", "price": 120, "shape": 6}, {"id": "b_083", "slot": "back", "icon": "🐉", "name": "夜幕龍翼", "price": 135, "shape": 7}, {"id": "b_084", "slot": "back", "icon": "🦊", "name": "皇家九尾影", "price": 150, "shape": 8}, {"id": "b_085", "slot": "back", "icon": "🐈", "name": "琉璃幻尾", "price": 165, "shape": 9}, {"id": "b_086", "slot": "back", "icon": "🎀", "name": "暖陽大緞帶", "price": 180, "shape": 0}, {"id": "b_087", "slot": "back", "icon": "🔔", "name": "糖霜風鈴陣", "price": 195, "shape": 1}, {"id": "b_088", "slot": "back", "icon": "🎵", "name": "絨毛音符環", "price": 210, "shape": 2}, {"id": "b_089", "slot": "back", "icon": "⏳", "name": "冰晶時光輪", "price": 225, "shape": 3}, {"id": "b_090", "slot": "back", "icon": "🔮", "name": "雲端浮遊球", "price": 60, "shape": 4}, {"id": "b_091", "slot": "back", "icon": "🧿", "name": "極光法陣", "price": 75, "shape": 5}, {"id": "b_092", "slot": "back", "icon": "🌺", "name": "翡翠蓮座", "price": 90, "shape": 6}, {"id": "b_093", "slot": "back", "icon": "🌻", "name": "海風花屏", "price": 105, "shape": 7}, {"id": "b_094", "slot": "back", "icon": "🍀", "name": "微光葉陣", "price": 120, "shape": 8}, {"id": "b_095", "slot": "back", "icon": "☄️", "name": "緋紅彗尾", "price": 135, "shape": 9}, {"id": "b_096", "slot": "back", "icon": "🎭", "name": "月影旗幟", "price": 150, "shape": 0}, {"id": "b_097", "slot": "back", "icon": "🚩", "name": "星砂戰旗", "price": 165, "shape": 1}, {"id": "b_098", "slot": "back", "icon": "🧸", "name": "幻彩小熊包", "price": 180, "shape": 2}, {"id": "b_099", "slot": "back", "icon": "🍰", "name": "森語蛋糕包", "price": 195, "shape": 3}, {"id": "b_100", "slot": "back", "icon": "🍵", "name": "晨露茶箱", "price": 210, "shape": 4}];
+  const WARDROBE_BY_ID = Object.fromEntries(WARDROBE_ITEMS.map((x) => [x.id, x]));
+  const WD_SLOT_STATE_KEY = { head: "equippedHat", neck: "equippedNeck", back: "equippedBack" };
+  const WD_SLOT_COLOR_KEY = { head: "equippedHatColor", neck: "equippedNeckColor", back: "equippedBackColor" };
+
+  function getWdPalette(colorIdx, defMain, defSub, defAcc) {
+    const idx = Math.max(0, Math.min(9, Number(colorIdx) || 0));
+    const p = WARDROBE_PALETTES[idx];
+    return {
+      main: p.main || defMain,
+      sub:  p.sub  || defSub,
+      acc:  p.acc  || defAcc
+    };
+  }
+
+  function drawWardrobeHead(px, ctx, PIX, x, y, hx, cx, cy, action, t, id, colorIdx) {
+    const item = WARDROBE_BY_ID[id];
+    const hash = id.split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    const OL = "#2b1d28";
+    const op = (lx, ly, w, h, col) => { px(lx - 1, ly - 1, w + 2, h + 2, OL); px(lx, ly, w, h, col); };
+    const palDef = [
+      ["#e11d48","#fb7185","#fef08a"], ["#2563eb","#60a5fa","#e0f2fe"], ["#059669","#34d399","#fef08a"],
+      ["#7c3aed","#c084fc","#fde047"], ["#d97706","#fbbf24","#fffbeb"], ["#db2777","#f9a8d4","#fff1f2"]
+    ][hash % 6];
+    const c = getWdPalette(colorIdx, palDef[0], palDef[1], palDef[2]);
+
+    // Classic 17 — Upgraded with crisp dark outline, shading & highlights
+    if (id === "bow") {
+      const p = getWdPalette(colorIdx, "#f43f5e", "#fda4af", "#fef08a");
+      op(hx + 11, y - 1, 7, 5, p.main); px(hx + 12, y, 3, 2, p.sub);
+      op(hx + 22, y - 1, 7, 5, p.main); px(hx + 25, y, 3, 2, p.sub);
+      op(hx + 18, y, 4, 4, p.acc);
+    } else if (id === "cap") {
+      const p = getWdPalette(colorIdx, "#2563eb", "#60a5fa", "#ffffff");
+      op(hx + 9, y - 3, 22, 6, p.main); px(hx + 11, y - 2, 14, 2, p.sub);
+      op(hx + 20, y + 2, 14, 3, "#1e3a8a"); px(hx + 23, y + 2, 8, 1, p.sub);
+      px(hx + 17, y - 1, 4, 2, p.acc);
+    } else if (id === "tophat") {
+      const p = getWdPalette(colorIdx, "#1e293b", "#475569", "#ef4444");
+      op(hx + 12, y - 10, 16, 11, p.main); px(hx + 14, y - 9, 3, 8, p.sub);
+      px(hx + 12, y - 2, 16, 3, p.acc);
+      op(hx + 7, y + 1, 26, 3, p.main);
+    } else if (id === "sprout") {
+      const p = getWdPalette(colorIdx, "#15803d", "#4ade80", "#bbf7d0");
+      op(hx + 19, y - 6, 2, 7, p.main);
+      op(hx + 13, y - 9, 6, 4, p.sub); px(hx + 14, y - 8, 3, 1, p.acc);
+      op(hx + 21, y - 10, 6, 4, p.sub); px(hx + 22, y - 9, 3, 1, p.acc);
+    } else if (id === "sakura_ring") {
+      const p = getWdPalette(colorIdx, "#f472b6", "#fbcfe8", "#fef08a");
+      for (const ox of [9, 17, 25]) {
+        op(hx + ox, y - 1, 6, 5, p.main); px(hx + ox + 1, y, 4, 3, p.sub); px(hx + ox + 2, y + 1, 2, 2, p.acc);
+      }
+      px(hx + 15, y + 2, 2, 2, "#22c55e"); px(hx + 23, y + 2, 2, 2, "#22c55e");
+    } else if (id === "headset") {
+      const p = getWdPalette(colorIdx, "#ec4899", "#f9a8d4", "#38bdf8");
+      op(hx + 6, y - 1, 28, 3, p.main); px(hx + 10, y - 1, 20, 1, p.sub);
+      op(hx + 1, y + 8, 5, 10, p.main); px(hx + 2, y + 10, 3, 6, p.acc);
+      op(hx + 34, y + 8, 5, 10, p.main); px(hx + 35, y + 10, 3, 6, p.acc);
+    } else if (id === "angel_halo") {
+      const p = getWdPalette(colorIdx, "#facc15", "#fef08a", "#ffffff");
+      const fl = Math.round(Math.sin(t / 8) * 1);
+      op(hx + 10, y - 10 + fl, 20, 4, p.main);
+      px(hx + 13, y - 9 + fl, 14, 2, p.acc);
+      px(hx + 13, y - 8 + fl, 14, 1, "#ffffff");
+    } else if (id === "wing_clip") {
+      const p = getWdPalette(colorIdx, "#a855f7", "#38bdf8", "#fef08a");
+      op(hx + 3, y + 1, 8, 5, p.main); px(hx + 5, y + 2, 4, 2, p.acc);
+      op(hx + 29, y + 1, 8, 5, p.sub); px(hx + 31, y + 2, 4, 2, p.acc);
+    } else if (id === "lace_crown") {
+      const p = getWdPalette(colorIdx, "#f472b6", "#fbcfe8", "#fde047");
+      op(hx + 10, y - 3, 20, 5, p.main);
+      op(hx + 10, y - 8, 4, 5, p.sub); op(hx + 18, y - 10, 4, 7, p.sub); op(hx + 26, y - 8, 4, 5, p.sub);
+      px(hx + 19, y - 7, 2, 2, p.acc); px(hx + 11, y - 5, 2, 2, "#38bdf8"); px(hx + 27, y - 5, 2, 2, "#38bdf8");
+    } else if (id === "chef_hat") {
+      const p = getWdPalette(colorIdx, "#f8fafc", "#cbd5e1", "#ffffff");
+      op(hx + 8, y - 11, 24, 9, p.main); px(hx + 10, y - 10, 5, 6, p.acc); px(hx + 17, y - 10, 5, 6, p.acc); px(hx + 24, y - 10, 5, 6, p.acc);
+      op(hx + 10, y - 1, 20, 4, p.sub); px(hx + 12, y, 16, 1, "#ffffff");
+    } else if (id === "monocle" && action !== "sleep") {
+      const p = getWdPalette(colorIdx, "#facc15", "#fef08a", "#e0f2fe");
+      ctx.strokeStyle = OL; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc((hx + 25.5) * PIX, (y + 13.5) * PIX, 7.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = p.main; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc((hx + 25.5) * PIX, (y + 13.5) * PIX, 7.5, 0, Math.PI * 2); ctx.stroke();
+      px(hx + 30, y + 15, 1, 8, p.main);
+    } else if (id === "wizard_hat") {
+      const p = getWdPalette(colorIdx, "#4338ca", "#6366f1", "#fde047");
+      op(hx + 4, y + 1, 32, 3, p.main);
+      op(hx + 10, y - 5, 20, 6, p.main);
+      op(hx + 14, y - 11, 12, 6, p.sub);
+      op(hx + 18, y - 15, 6, 4, p.sub);
+      px(hx + 11, y - 1, 18, 2, p.acc); px(hx + 18, y - 8, 3, 3, p.acc);
+    } else if (id === "kasa_hat") {
+      const p = getWdPalette(colorIdx, "#b45309", "#f59e0b", "#fef08a");
+      op(hx + 1, y + 1, 38, 4, p.main);
+      op(hx + 7, y - 4, 26, 5, p.sub);
+      op(hx + 14, y - 8, 12, 4, p.acc);
+    } else if (id === "tea_leaf") {
+      const p = getWdPalette(colorIdx, "#15803d", "#22c55e", "#bbf7d0");
+      op(hx + 7, y - 1, 26, 5, p.main); px(hx + 9, y, 22, 2, p.sub);
+      op(hx + 26, y + 1, 9, 4, p.sub); px(hx + 28, y + 2, 5, 1, p.acc);
+    } else if (id === "pirate_patch" && action !== "sleep") {
+      const p = getWdPalette(colorIdx, "#1e293b", "#475569", "#f8fafc");
+      px(hx + 6, y + 10, 28, 2, OL);
+      op(hx + 10, y + 9, 10, 8, p.main); px(hx + 12, y + 10, 3, 2, p.sub);
+    } else if (id === "gold_koban") {
+      const p = getWdPalette(colorIdx, "#eab308", "#fef08a", "#92400e");
+      op(hx + 14, y - 10, 12, 11, p.main);
+      px(hx + 16, y - 8, 8, 7, p.sub);
+      px(hx + 18, y - 5, 4, 2, p.acc);
+    } else if (id === "shades" && action !== "sleep") {
+      const p = getWdPalette(colorIdx, "#0f172a", "#1e293b", "#38bdf8");
+      op(hx + 8, y + 10, 10, 6, p.main);
+      op(hx + 22, y + 10, 10, 6, p.main);
+      px(hx + 18, y + 11, 4, 3, OL);
+      px(hx + 10, y + 11, 3, 2, p.acc); px(hx + 24, y + 11, 3, 2, p.acc);
+    } else if (item) {
+      // 10 high-craft outlined head silhouettes fitted accurately to the cat head
+      const sh = item.shape || 0;
+      const alt = (hash % 3);
+      if (sh === 0) { // Grand Jewelled Crown
+        op(hx + 8, y - 2, 24, 5, c.main);
+        op(hx + 8, y - 8, 5, 6, c.sub); op(hx + 17, y - 11 - (alt === 1 ? 1 : 0), 6, 9, c.sub); op(hx + 27, y - 8, 5, 6, c.sub);
+        px(hx + 10, y - 6, 2, 2, c.acc); px(hx + 19, y - 8, 2, 3, c.acc); px(hx + 29, y - 6, 2, 2, c.acc);
+        px(hx + 10, y, 20, 1, c.acc);
+      } else if (sh === 1) { // Artist Beret with stem & ribbon trim
+        op(hx + 7, y - 5, 26, 7, c.main);
+        px(hx + 10, y - 4, 16, 3, c.sub);
+        px(hx + 12, y - 3, 8, 1, c.acc);
+        op(hx + 18, y - 9, 4, 4, c.sub);
+      } else if (sh === 2) { // Curved Demon / Dragon Horns + headband
+        op(hx + 8, y + 1, 24, 3, c.sub);
+        op(hx + 8, y - 7, 5, 8, c.main); op(hx + 6, y - 10, 4, 4, c.acc);
+        op(hx + 27, y - 7, 5, 8, c.main); op(hx + 30, y - 10, 4, 4, c.acc);
+      } else if (sh === 3) { // Oversized Fluffy Ribbon Bow
+        op(hx + 6, y - 5, 11, 8, c.main); px(hx + 8, y - 3, 6, 3, c.sub);
+        op(hx + 23, y - 5, 11, 8, c.main); px(hx + 26, y - 3, 6, 3, c.sub);
+        op(hx + 17, y - 3, 6, 6, c.acc);
+      } else if (sh === 4) { // Floating Star Halo + twin side sparkles
+        const fl = Math.round(Math.sin(t / 8) * 1);
+        op(hx + 9, y - 10 + fl, 22, 4, c.main); px(hx + 12, y - 9 + fl, 16, 2, c.acc);
+        op(hx + 4, y - 5 - fl, 4, 4, c.sub); op(hx + 32, y - 5 - fl, 4, 4, c.sub);
+      } else if (sh === 5) { // Cozy Knit Beanie with ribbed cuff & pom-pom
+        op(hx + 8, y - 7, 24, 9, c.main); px(hx + 11, y - 6, 10, 4, c.sub);
+        op(hx + 7, y, 26, 4, c.sub); px(hx + 9, y + 1, 22, 1, c.acc);
+        op(hx + 16, y - 12, 8, 6, c.acc);
+      } else if (sh === 6) { // Pilot / Cyber Goggles on forehead/eyes
+        op(hx + 6, y + 1, 28, 3, c.main);
+        if (action !== "sleep") {
+          op(hx + 8, y + 9, 10, 7, c.main); px(hx + 10, y + 10, 6, 5, c.sub); px(hx + 11, y + 11, 2, 2, c.acc);
+          op(hx + 22, y + 9, 10, 7, c.main); px(hx + 24, y + 10, 6, 5, c.sub); px(hx + 25, y + 11, 2, 2, c.acc);
+          px(hx + 18, y + 11, 4, 2, OL);
+        } else {
+          op(hx + 9, y - 2, 9, 5, c.sub); op(hx + 22, y - 2, 9, 5, c.sub);
+        }
+      } else if (sh === 7) { // Tall Festive / Mage Cone Hat
+        op(hx + 4, y + 1, 32, 3, c.main);
+        op(hx + 9, y - 5, 22, 6, c.main);
+        op(hx + 13, y - 11, 14, 6, c.sub);
+        op(hx + 17, y - 15, 6, 4, c.acc);
+        px(hx + 11, y - 1, 18, 2, c.acc);
+      } else if (sh === 8) { // Elegant Sunhat / Wide Brim with bow
+        op(hx + 2, y + 1, 36, 4, c.main);
+        op(hx + 9, y - 6, 22, 7, c.sub);
+        px(hx + 9, y - 1, 22, 2, c.acc);
+        op(hx + 25, y - 3, 6, 4, c.main);
+      } else { // Botanical Flower / Crest Side-Crown
+        op(hx + 8, y + 1, 24, 3, c.sub);
+        op(hx + 22, y - 5, 9, 9, c.main); px(hx + 24, y - 3, 5, 5, c.acc);
+        op(hx + 10, y - 3, 7, 6, c.sub); px(hx + 12, y - 1, 3, 2, c.acc);
+      }
+    }
+  }
+
+  function drawWardrobeNeck(px, ctx, PIX, x, y, hx, cx, cy, action, t, id, colorIdx) {
+    const item = WARDROBE_BY_ID[id];
+    const hash = id.split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    const OL = "#2b1d28";
+    const op = (lx, ly, w, h, col) => { px(lx - 1, ly - 1, w + 2, h + 2, OL); px(lx, ly, w, h, col); };
+    const palDef = [
+      ["#db2777","#f9a8d4","#fef08a"], ["#0284c7","#7dd3fc","#ffffff"], ["#d97706","#fcd34d","#fffbeb"],
+      ["#059669","#6ee7b7","#fef08a"], ["#7c3aed","#c4b5fd","#fbcfe8"], ["#dc2626","#fca5a5","#fef08a"]
+    ][hash % 6];
+    const c = getWdPalette(colorIdx, palDef[0], palDef[1], palDef[2]);
+
+    if (id === "scarf_or") {
+      const p = getWdPalette(colorIdx, "#ea580c", "#fb923c", "#fed7aa");
+      op(x + 8, y + 21, 24, 5, p.main); px(x + 10, y + 22, 20, 2, p.sub);
+      op(x + 24, y + 25, 6, 9, p.main); px(x + 25, y + 27, 4, 4, p.sub); px(x + 24, y + 32, 6, 2, p.acc);
+    } else if (id === "vamp_collar") {
+      const p = getWdPalette(colorIdx, "#450a0a", "#991b1b", "#fde047");
+      op(x + 6, y + 20, 28, 5, p.main); op(x + 4, y + 24, 32, 4, p.sub);
+      op(x + 18, y + 22, 4, 4, p.acc);
+    } else if (id === "bell_red") {
+      const p = getWdPalette(colorIdx, "#dc2626", "#facc15", "#78350f");
+      op(x + 9, y + 21, 22, 4, p.main); px(x + 11, y + 22, 18, 1, "#fca5a5");
+      op(x + 16, y + 24, 8, 8, p.sub); px(x + 18, y + 25, 3, 2, "#fef9c3"); px(x + 19, y + 28, 2, 3, p.acc);
+    } else if (id === "pearl_neck") {
+      const p = getWdPalette(colorIdx, "#cbd5e1", "#ffffff", "#e0f2fe");
+      px(x + 9, y + 22, 22, 2, OL);
+      for (const ox of [9, 14, 19, 24, 28]) {
+        op(x + ox, y + 23 + (ox === 19 ? 1 : 0), 3, 3, p.sub); px(x + ox, y + 23, 1, 1, p.acc);
+      }
+    } else if (id === "ribbon_tie") {
+      const p = getWdPalette(colorIdx, "#be185d", "#ec4899", "#fbcfe8");
+      op(x + 9, y + 21, 22, 3, p.main);
+      op(x + 12, y + 23, 6, 5, p.sub); op(x + 22, y + 23, 6, 5, p.sub);
+      op(x + 18, y + 23, 4, 5, p.acc);
+      op(x + 14, y + 28, 4, 5, p.main); op(x + 22, y + 28, 4, 5, p.main);
+    } else if (item) {
+      const sh = item.shape || 0;
+      if (sh === 0) { // Cozy striped scarf + fringed tail
+        op(x + 7, y + 21, 26, 5, c.main); px(x + 9, y + 22, 22, 2, c.sub);
+        op(x + 23, y + 26, 7, 9, c.main); px(x + 24, y + 28, 5, 2, c.sub); px(x + 23, y + 33, 7, 2, c.acc);
+      } else if (sh === 1) { // Big cute double-tail bow tie
+        op(x + 9, y + 21, 22, 3, c.main);
+        op(x + 11, y + 23, 7, 5, c.sub); op(x + 22, y + 23, 7, 5, c.sub);
+        op(x + 18, y + 23, 4, 5, c.acc);
+      } else if (sh === 2) { // Gemmed necklace with sparkling drop pendant
+        px(x + 9, y + 22, 22, 2, OL); px(x + 10, y + 22, 20, 1, c.sub);
+        op(x + 11, y + 23, 3, 3, c.sub); op(x + 26, y + 23, 3, 3, c.sub);
+        op(x + 17, y + 24, 6, 6, c.main); px(x + 18, y + 25, 4, 4, c.acc);
+      } else if (sh === 3) { // Royal Victorian ruffled collar
+        op(x + 6, y + 21, 28, 4, c.main);
+        for (const ox of [7, 13, 19, 25, 30]) { op(x + ox, y + 24, 4, 4, c.acc); }
+      } else if (sh === 4) { // Folded hero bandana
+        op(x + 8, y + 21, 24, 4, c.main);
+        op(x + 11, y + 25, 18, 3, c.main); op(x + 14, y + 28, 12, 3, c.sub); op(x + 18, y + 30, 4, 3, c.acc);
+      } else if (sh === 5) { // Honour medal / charm collar
+        op(x + 9, y + 21, 22, 4, c.main);
+        op(x + 15, y + 25, 10, 7, c.sub); px(x + 17, y + 26, 6, 5, c.acc);
+      } else if (sh === 6) { // Crisp school / office necktie
+        op(x + 9, y + 21, 22, 3, c.main);
+        op(x + 17, y + 23, 6, 4, c.sub); op(x + 17, y + 27, 6, 7, c.main); px(x + 18, y + 29, 4, 3, c.acc);
+      } else if (sh === 7) { // Twin-bell choker
+        op(x + 8, y + 21, 24, 4, c.main);
+        op(x + 11, y + 25, 5, 5, c.sub); op(x + 24, y + 25, 5, 5, c.sub); op(x + 18, y + 24, 4, 4, c.acc);
+      } else if (sh === 8) { // Velvet mini capelet with brooch
+        op(x + 5, y + 21, 30, 4, c.main); op(x + 7, y + 25, 26, 5, c.sub);
+        op(x + 17, y + 23, 6, 5, c.acc);
+      } else { // Golden chain with crescent/star charm
+        px(x + 8, y + 22, 24, 2, OL); px(x + 9, y + 22, 22, 1, c.acc);
+        op(x + 16, y + 24, 8, 6, c.main); px(x + 18, y + 25, 4, 4, c.acc);
+      }
+    }
+  }
+
+  function drawWardrobeBack(px, ctx, PIX, x, y, hx, cx, cy, action, t, id, colorIdx) {
+    const item = WARDROBE_BY_ID[id];
+    const hash = id.split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    const OL = "#2b1d28";
+    const op = (lx, ly, w, h, col) => { px(lx - 1, ly - 1, w + 2, h + 2, OL); px(lx, ly, w, h, col); };
+    const palDef = [
+      ["#7c3aed","#c084fc","#fef08a"], ["#0284c7","#38bdf8","#e0f2fe"], ["#be185d","#f472b6","#fbcfe8"],
+      ["#047857","#34d399","#d1fae5"], ["#b45309","#f59e0b","#fef08a"], ["#dc2626","#f87171","#fee2e2"]
+    ][hash % 6];
+    const c = getWdPalette(colorIdx, palDef[0], palDef[1], palDef[2]);
+    const fl = Math.round(Math.sin(t / 7) * 1);
+
+    if (id === "angel_wings") {
+      const p = getWdPalette(colorIdx, "#f8fafc", "#bae6fd", "#ffffff");
+      op(x - 14, y + 5 + fl, 16, 6, p.main); op(x - 12, y + 11 + fl, 13, 5, p.sub); op(x - 9, y + 16 + fl, 9, 5, p.acc);
+      op(x + 38, y + 5 + fl, 16, 6, p.main); op(x + 39, y + 11 + fl, 13, 5, p.sub); op(x + 40, y + 16 + fl, 9, 5, p.acc);
+    } else if (id === "demon_wings") {
+      const p = getWdPalette(colorIdx, "#4c1d95", "#7e22ce", "#c084fc");
+      op(x - 15, y + 4 + fl, 17, 5, p.main); op(x - 16, y + 9 + fl, 15, 6, p.sub);
+      op(x - 12, y + 15 + fl, 4, 5, p.main); op(x - 6, y + 15 + fl, 4, 5, p.main);
+      op(x + 38, y + 4 + fl, 17, 5, p.main); op(x + 41, y + 9 + fl, 15, 6, p.sub);
+      op(x + 48, y + 15 + fl, 4, 5, p.main); op(x + 42, y + 15 + fl, 4, 5, p.main);
+    } else if (id === "star_cape") {
+      const p = getWdPalette(colorIdx, "#1e1b4b", "#3730a3", "#fde047");
+      op(x - 8, y + 18, 56, 17, p.main); px(x - 6, y + 20, 52, 13, p.sub);
+      px(x - 8, y + 33, 56, 2, p.acc);
+      px(x + 1, y + 23, 3, 3, p.acc); px(x + 36, y + 26, 3, 3, p.acc); px(x + 18, y + 29, 3, 3, "#ffffff");
+    } else if (id === "rainbow_aura") {
+      const rb = Math.floor(t / 8) % 2;
+      if (colorIdx === 0) {
+        px(x - 6, y + 1 + rb, 52, 38, "rgba(244,114,182,0.28)");
+        px(x - 2, y - 2 - rb, 44, 42, "rgba(56,189,248,0.28)");
+        px(x + 2, y + 4, 36, 30, "rgba(250,204,21,0.28)");
+      } else {
+        px(x - 6, y + 1 + rb, 52, 38, c.main + "55");
+        px(x - 2, y - 2 - rb, 44, 42, c.sub + "44");
+        px(x + 2, y + 4, 36, 30, c.acc + "44");
+      }
+    } else if (id === "sakura_halo") {
+      const p = getWdPalette(colorIdx, "#f472b6", "#fbcfe8", "#fef08a");
+      op(x - 8, y + 2 + fl, 7, 7, p.main); px(x - 6, y + 4 + fl, 3, 3, p.acc);
+      op(x + 41, y + 2 - fl, 7, 7, p.main); px(x + 43, y + 4 - fl, 3, 3, p.acc);
+      op(x - 10, y + 17 - fl, 6, 6, p.sub); op(x + 44, y + 17 + fl, 6, 6, p.sub);
+      op(x + 16, y - 12 + fl, 8, 6, p.main); px(x + 18, y - 10 + fl, 4, 2, p.acc);
+    } else if (item) {
+      const sh = item.shape || 0;
+      if (sh === 0) { // Layered Feathered Wings
+        op(x - 15, y + 5 + fl, 17, 6, c.main); op(x - 12, y + 11 + fl, 13, 5, c.sub); op(x - 8, y + 16 + fl, 8, 4, c.acc);
+        op(x + 38, y + 5 + fl, 17, 6, c.main); op(x + 39, y + 11 + fl, 13, 5, c.sub); op(x + 40, y + 16 + fl, 8, 4, c.acc);
+      } else if (sh === 1) { // Ornate Butterfly Twin Wings
+        op(x - 15, y + 4 + fl, 16, 10, c.main); px(x - 12, y + 6 + fl, 10, 6, c.sub); px(x - 10, y + 8 + fl, 4, 3, c.acc);
+        op(x - 12, y + 16 - fl, 12, 8, c.sub);
+        op(x + 39, y + 4 + fl, 16, 10, c.main); px(x + 42, y + 6 + fl, 10, 6, c.sub); px(x + 46, y + 8 + fl, 4, 3, c.acc);
+        op(x + 40, y + 16 - fl, 12, 8, c.sub);
+      } else if (sh === 2) { // Royal Flowing Cape with gold hem
+        op(x - 9, y + 17, 58, 16, c.main); px(x - 6, y + 19, 52, 12, c.sub); px(x - 8, y + 31, 56, 3, c.acc);
+      } else if (sh === 3) { // Floating Arcane Orbs Trio
+        op(x - 11, y + 4 + fl, 7, 7, c.main); px(x - 9, y + 6 + fl, 3, 3, c.acc);
+        op(x + 44, y + 4 - fl, 7, 7, c.main); px(x + 46, y + 6 - fl, 3, 3, c.acc);
+        op(x + 16, y - 13 + fl, 8, 8, c.sub); px(x + 18, y - 11 + fl, 4, 4, c.acc);
+      } else if (sh === 4) { // Radiant Divine Wheel Halo
+        px(x - 7, y - 1, 54, 38, c.main + "66"); px(x - 3, y + 3, 46, 30, c.sub + "55");
+        op(x - 10, y + 14, 6, 6, c.acc); op(x + 44, y + 14, 6, 6, c.acc);
+        op(x + 17, y - 10, 6, 6, c.acc);
+      } else if (sh === 5) { // Crossed Twin Katanas / Guitar / Scrolls
+        op(x - 11, y + 1, 5, 26, c.main); op(x - 13, y - 1, 9, 4, c.acc);
+        op(x + 46, y + 1, 5, 26, c.sub); op(x + 44, y - 1, 9, 4, c.acc);
+      } else if (sh === 6) { // Cute Twin-Pack / Rocket Thrusters
+        op(x - 10, y + 12, 11, 16, c.main); px(x - 8, y + 14, 7, 6, c.sub); px(x - 7, y + 28, 5, 4 + Math.abs(fl), c.acc);
+        op(x + 39, y + 12, 11, 16, c.main); px(x + 41, y + 14, 7, 6, c.sub); px(x + 42, y + 28, 5, 4 + Math.abs(fl), c.acc);
+      } else if (sh === 7) { // Giant Flowing Sash Ribbons
+        op(x - 12, y + 12, 13, 7, c.main); op(x - 15, y + 19, 7, 14, c.sub); px(x - 10, y + 14, 4, 3, c.acc);
+        op(x + 39, y + 12, 13, 7, c.main); op(x + 48, y + 19, 7, 14, c.sub); px(x + 46, y + 14, 4, 3, c.acc);
+      } else if (sh === 8) { // Fluffy Cloud Cushion Throne
+        op(x - 13, y + 19, 18, 12, c.main); op(x - 8, y + 14, 12, 9, c.sub);
+        op(x + 35, y + 19, 18, 12, c.main); op(x + 36, y + 14, 12, 9, c.sub);
+      } else { // Grand War Banners / Floating Lanterns
+        op(x - 11, y - 1, 4, 32, c.acc); op(x - 16, y + 2, 12, 13, c.main); px(x - 14, y + 5, 8, 5, c.sub);
+        op(x + 47, y - 1, 4, 32, c.acc); op(x + 44, y + 2, 12, 13, c.main); px(x + 46, y + 5, 8, 5, c.sub);
+      }
+    }
+  }
+
+  function initWardrobeUI() {
+    const btn = document.getElementById("btnWardrobe");
+    const modal = document.getElementById("wardrobeModal");
+    if (!btn || !modal) return;
+    let activeSlot = "head";
+    let searchTerm = "";
+    let filterMode = "all";
+    let previewColorBySlot = { head: null, neck: null, back: null };
+
+    function getColorUnlockPrice(item) {
+      if (!item) return 15;
+      return Math.max(10, Math.round((item.price * 0.25) / 5) * 5);
+    }
+    function isColorOwned(itemId, colorIdx) {
+      if (!itemId) return false;
+      const idx = Number(colorIdx) || 0;
+      if (idx === 0) return Array.isArray(meta.ownedOutfits) && meta.ownedOutfits.includes(itemId);
+      return Array.isArray(meta.ownedOutfitColors) && meta.ownedOutfitColors.includes(`${itemId}@${idx}`);
+    }
+
+    function renderWardrobe() {
+      if (!Array.isArray(meta.ownedOutfits)) meta.ownedOutfits = [];
+      if (!Array.isArray(meta.ownedOutfitColors)) meta.ownedOutfitColors = [];
+      const coinsEl = document.getElementById("wardrobeCoins");
+      if (coinsEl) coinsEl.textContent = `🪙 ${state.coins || 0}`;
+      const ownedCountEl = document.getElementById("wdOwnedCount");
+      if (ownedCountEl) ownedCountEl.textContent = `${meta.ownedOutfits.length}/300`;
+
+      const getName = (id, cIdx) => {
+        if (!id || !WARDROBE_BY_ID[id]) return "無";
+        const p = WARDROBE_PALETTES[Math.max(0, Math.min(9, Number(cIdx) || 0))];
+        return `${WARDROBE_BY_ID[id].icon} ${WARDROBE_BY_ID[id].name} (${p.name})`;
+      };
+      const hEl = document.getElementById("wdCurHead");
+      const nEl = document.getElementById("wdCurNeck");
+      const bEl = document.getElementById("wdCurBack");
+      if (hEl) hEl.textContent = getName(state.equippedHat, state.equippedHatColor);
+      if (nEl) nEl.textContent = getName(state.equippedNeck, state.equippedNeckColor);
+      if (bEl) bEl.textContent = getName(state.equippedBack, state.equippedBackColor);
+
+      const preview = document.getElementById("wardrobePreview");
+      if (preview && typeof renderRealCatCanvas === "function") {
+        renderRealCatCanvas(
+          state.currentFormId,
+          {
+            hat: state.equippedHat || "", neck: state.equippedNeck || "", back: state.equippedBack || "",
+            hatC: previewColorBySlot.head !== null ? previewColorBySlot.head : (state.equippedHatColor || 0),
+            neckC: previewColorBySlot.neck !== null ? previewColorBySlot.neck : (state.equippedNeckColor || 0),
+            backC: previewColorBySlot.back !== null ? previewColorBySlot.back : (state.equippedBackColor || 0)
+          },
+          preview,
+          "happy"
+        );
+      }
+
+      // Render 10-color palette swatches for active slot (paid colors 1..9)
+      const colKey = WD_SLOT_COLOR_KEY[activeSlot];
+      const stSlotKey = WD_SLOT_STATE_KEY[activeSlot];
+      const wornId = state[stSlotKey] || "";
+      const wornItem = wornId ? WARDROBE_BY_ID[wornId] : null;
+      const savedColorIdx = Number(state[colKey]) || 0;
+      const shownColorIdx = previewColorBySlot[activeSlot] !== null ? previewColorBySlot[activeSlot] : savedColorIdx;
+      const cPrice = getColorUnlockPrice(wornItem);
+      const pLabel = document.getElementById("wdPaletteLabel");
+      if (pLabel) {
+        const isPrev = previewColorBySlot[activeSlot] !== null && previewColorBySlot[activeSlot] !== savedColorIdx;
+        pLabel.textContent = wornItem
+          ? `🎨 ${wornItem.name}：${WARDROBE_PALETTES[shownColorIdx].name}${isPrev ? "（試色中）" : ""}`
+          : `🎨 請先穿戴一件裝扮再切換配色`;
+      }
+      const pBar = document.getElementById("wardrobePalettes");
+      const buyBar = document.getElementById("wdColorBuyBar");
+      if (pBar) {
+        pBar.innerHTML = WARDROBE_PALETTES.map((p, idx) => {
+          const act = idx === shownColorIdx;
+          const unlocked = wornItem ? isColorOwned(wornId, idx) : (idx === 0);
+          const lockDot = (wornItem && !unlocked)
+            ? `<span style="position:absolute;right:1px;bottom:0px;font-size:8px;line-height:1;filter:drop-shadow(0 0 1px #fff);">🔒</span>`
+            : "";
+          const tip = unlocked ? `${p.name}（已擁有）` : `${p.name}（🪙${cPrice}）`;
+          return `<button type="button" data-wd-col="${idx}" title="${tip}" style="position:relative;height:22px;border-radius:6px;border:${act ? "3px solid #2b1d28" : "1.5px solid #94a3b8"};background:${p.dot};opacity:${(wornItem && !unlocked && !act) ? "0.65" : "1"};cursor:pointer;box-shadow:${act ? "0 0 0 1.5px #fde047 inset" : "none"};padding:0;">${lockDot}</button>`;
+        }).join("");
+        pBar.querySelectorAll("[data-wd-col]").forEach((cb) => {
+          cb.addEventListener("click", () => {
+            const idx = Number(cb.dataset.wdCol) || 0;
+            if (!wornItem) {
+              setSpeech("先買並穿戴一件裝扮，再揀配色啦！");
+              if (typeof sfx === "function") sfx("error");
+              return;
+            }
+            if (isColorOwned(wornId, idx)) {
+              previewColorBySlot[activeSlot] = null;
+              state[colKey] = idx;
+              saveJSON(SAVE_KEY, state);
+              if (typeof renderUI === "function") renderUI();
+              renderWardrobe();
+              if (typeof sfx === "function") sfx("click");
+            } else {
+              previewColorBySlot[activeSlot] = idx;
+              renderWardrobe();
+              if (typeof sfx === "function") sfx("click");
+            }
+          });
+        });
+      }
+      if (buyBar) {
+        if (wornItem && previewColorBySlot[activeSlot] !== null && !isColorOwned(wornId, previewColorBySlot[activeSlot])) {
+          const tIdx = previewColorBySlot[activeSlot];
+          const pName = WARDROBE_PALETTES[tIdx].name;
+          const canBuy = (state.coins || 0) >= cPrice;
+          buyBar.style.display = "flex";
+          buyBar.style.gap = "5px";
+          buyBar.innerHTML = `<button type="button" id="btnBuyWdColor" style="flex:1;font-size:10.5px;font-weight:900;padding:4px 8px;border:2px solid #2b1d28;border-radius:8px;background:${canBuy ? "#fde68a" : "#e2e8f0"};color:#2b1d28;cursor:pointer;">🔓 購買「${pName}」配色 🪙${cPrice}</button><button type="button" id="btnCancelWdColor" style="font-size:10px;font-weight:900;padding:4px 8px;border:2px solid #2b1d28;border-radius:8px;background:#fff;color:#475569;cursor:pointer;">取消試色</button>`;
+          buyBar.querySelector("#btnBuyWdColor")?.addEventListener("click", () => {
+            if ((state.coins || 0) < cPrice) {
+              setSpeech(`金幣唔夠解鎖「${pName}」配色（需要 🪙${cPrice}）`);
+              if (typeof sfx === "function") sfx("error");
+              return;
+            }
+            state.coins -= cPrice;
+            meta.ownedOutfitColors.push(`${wornId}@${tIdx}`);
+            state[colKey] = tIdx;
+            previewColorBySlot[activeSlot] = null;
+            saveJSON(SAVE_KEY, state);
+            saveJSON(META_KEY, meta);
+            if (typeof renderUI === "function") renderUI();
+            renderWardrobe();
+            setSpeech(`🎨 已購買「${wornItem.name}」的「${pName}」配色！`);
+            if (typeof sfx === "function") sfx("coin");
+          });
+          buyBar.querySelector("#btnCancelWdColor")?.addEventListener("click", () => {
+            previewColorBySlot[activeSlot] = null;
+            renderWardrobe();
+          });
+        } else {
+          buyBar.style.display = "none";
+          buyBar.innerHTML = "";
+        }
+      }
+
+      modal.querySelectorAll(".wd-tab").forEach((t) => {
+        const isAct = t.dataset.wdSlot === activeSlot;
+        t.style.background = isAct ? "#fde68a" : "#fff";
+        t.style.color = isAct ? "#2b1d28" : "#475569";
+      });
+
+      const grid = document.getElementById("wardrobeGrid");
+      if (!grid) return;
+      const stateKey = WD_SLOT_STATE_KEY[activeSlot];
+      const equippedId = state[stateKey] || "";
+      const q = searchTerm.trim().toLowerCase();
+      const list = WARDROBE_ITEMS.filter((x) => {
+        if (x.slot !== activeSlot) return false;
+        const owned = meta.ownedOutfits.includes(x.id);
+        if (filterMode === "owned" && !owned) return false;
+        if (filterMode === "unowned" && owned) return false;
+        if (q && !x.name.toLowerCase().includes(q) && !x.id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px 8px;font-size:11px;font-weight:800;color:#64748b;">搵唔到符合條件嘅裝扮</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item) => {
+        const owned = meta.ownedOutfits.includes(item.id);
+        const worn = equippedId === item.id;
+        const borderCol = worn ? "#16a34a" : (owned ? "#2b1d28" : "#94a3b8");
+        const bg = worn ? "#dcfce7" : (owned ? "#fff" : "#f8fafc");
+        const btnLabel = worn ? "除下" : (owned ? "穿戴" : `🪙${item.price}`);
+        const btnBg = worn ? "#fee2e2" : (owned ? "#dbeafe" : ((state.coins || 0) >= item.price ? "#fde68a" : "#e2e8f0"));
+        return `<div style="border:2px solid ${borderCol};border-radius:10px;background:${bg};padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;">
+          <div style="font-size:19px;line-height:1.1;">${item.icon}</div>
+          <div style="font-size:9.5px;font-weight:900;color:#2b1d28;line-height:1.15;min-height:22px;display:flex;align-items:center;justify-content:center;">${item.name}</div>
+          <button type="button" data-wd-act="${item.id}" style="margin-top:1px;width:100%;font-size:9.5px;font-weight:900;padding:3px 0;border:1.5px solid #2b1d28;border-radius:6px;background:${btnBg};color:#2b1d28;cursor:pointer;">${btnLabel}</button>
+        </div>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-wd-act]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = WARDROBE_BY_ID[b.dataset.wdAct];
+          if (!item) return;
+          const sk = WD_SLOT_STATE_KEY[item.slot];
+          const ck = WD_SLOT_COLOR_KEY[item.slot];
+          previewColorBySlot[item.slot] = null;
+          if (!meta.ownedOutfits.includes(item.id)) {
+            if ((state.coins || 0) < item.price) {
+              setSpeech(`金幣唔夠買「${item.name}」（需要 🪙${item.price}）`);
+              if (typeof sfx === "function") sfx("error");
+              return;
+            }
+            state.coins -= item.price;
+            meta.ownedOutfits.push(item.id);
+            state[sk] = item.id;
+            state[ck] = 0;
+            setSpeech(`🛍️ 買咗並換上「${item.name}」（原色已解鎖，其他配色可單獨購買）！`);
+            if (typeof sfx === "function") sfx("coin");
+          } else if (state[sk] === item.id) {
+            state[sk] = "";
+            state[ck] = 0;
+            setSpeech(`除下咗「${item.name}」`);
+            if (typeof sfx === "function") sfx("click");
+          } else {
+            state[sk] = item.id;
+            if (!isColorOwned(item.id, state[ck] || 0)) state[ck] = 0;
+            setSpeech(`✨ 換上「${item.name}」！`);
+            if (typeof sfx === "function") sfx("happy");
+          }
+          saveJSON(SAVE_KEY, state);
+          saveJSON(META_KEY, meta);
+          if (typeof renderUI === "function") renderUI();
+          renderWardrobe();
+        });
+      });
+    }
+
+    modal.querySelectorAll(".wd-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        activeSlot = t.dataset.wdSlot;
+        renderWardrobe();
+      });
+    });
+
+    const sInput = document.getElementById("wdSearchInput");
+    if (sInput) sInput.addEventListener("input", () => { searchTerm = sInput.value || ""; renderWardrobe(); });
+    const fSel = document.getElementById("wdFilterSelect");
+    if (fSel) fSel.addEventListener("change", () => { filterMode = fSel.value || "all"; renderWardrobe(); });
+
+    const randBtn = document.getElementById("btnWardrobeRandom");
+    if (randBtn) {
+      randBtn.addEventListener("click", () => {
+        if (!Array.isArray(meta.ownedOutfits)) meta.ownedOutfits = [];
+        let changed = 0;
+        ["head","neck","back"].forEach((sl) => {
+          const ownedPool = WARDROBE_ITEMS.filter((x) => x.slot === sl && meta.ownedOutfits.includes(x.id));
+          if (ownedPool.length > 0) {
+            const pick = ownedPool[Math.floor(Math.random() * ownedPool.length)];
+            const ownedCols = [0];
+            for (let ci = 1; ci < 10; ci++) {
+              if (isColorOwned(pick.id, ci)) ownedCols.push(ci);
+            }
+            state[WD_SLOT_STATE_KEY[sl]] = pick.id;
+            state[WD_SLOT_COLOR_KEY[sl]] = ownedCols[Math.floor(Math.random() * ownedCols.length)];
+            previewColorBySlot[sl] = null;
+            changed++;
+          }
+        });
+        if (changed === 0) {
+          setSpeech("尚未擁有裝扮，先買一件即可隨機配搭！🎨");
+          if (typeof sfx === "function") sfx("error");
+          return;
+        }
+        saveJSON(SAVE_KEY, state);
+        if (typeof renderUI === "function") renderUI();
+        renderWardrobe();
+        setSpeech("🎲 已從已擁有衣櫃隨機配搭新造型＋配色！");
+        if (typeof sfx === "function") sfx("happy");
+      });
+    }
+
+    const clearBtn = document.getElementById("btnWardrobeClearAll");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        state.equippedHat = ""; state.equippedNeck = ""; state.equippedBack = "";
+        state.equippedHatColor = 0; state.equippedNeckColor = 0; state.equippedBackColor = 0;
+        saveJSON(SAVE_KEY, state);
+        if (typeof renderUI === "function") renderUI();
+        renderWardrobe();
+        setSpeech("已除下全部裝扮！");
+        if (typeof sfx === "function") sfx("click");
+      });
+    }
+
+    btn.addEventListener("click", () => {
+      renderWardrobe();
+      modal.classList.add("open");
+      if (typeof sfx === "function") sfx("click");
+    });
+  }
+  initWardrobeUI();
   // ===== Pure-HTML Features: Items 1, 2, 4, 6, 9 =====
   const CHECKIN_REWARDS = [
     { day: 1, coins: 10, bonus: "" },
@@ -11323,7 +11998,15 @@
     const stats = computeV2Stats(formId, st.habits, st.statPotionBonus);
     const eq = (st.equippedSkills || []).filter((id) => V2_SKILL_BY_ID[id]).slice(0, 4);
     const potionsTotal = Object.values(st.statPotions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-    return { formId, element, stats, equippedSkills: eq, potionsTotal, statPotions: Object.assign({}, st.statPotions) };
+    return {
+      formId, element, stats, equippedSkills: eq, potionsTotal, statPotions: Object.assign({}, st.statPotions),
+      equippedHat: st.equippedHat || "",
+      equippedNeck: st.equippedNeck || "",
+      equippedBack: st.equippedBack || "",
+      equippedHatColor: st.equippedHatColor || 0,
+      equippedNeckColor: st.equippedNeckColor || 0,
+      equippedBackColor: st.equippedBackColor || 0
+    };
   }
 
   function getHallFighterSnapshot(entry) {
@@ -11335,7 +12018,12 @@
         stats: entry.v2.stats,
         equippedSkills: (entry.v2.equippedSkills || []).filter((id) => V2_SKILL_BY_ID[id]).slice(0, 4),
         potionsTotal: entry.v2.potionsTotal || 0,
-        equippedHat: entry.equippedHat || ""
+        equippedHat: entry.equippedHat || "",
+        equippedNeck: entry.equippedNeck || "",
+        equippedBack: entry.equippedBack || "",
+        equippedHatColor: entry.equippedHatColor || 0,
+        equippedNeckColor: entry.equippedNeckColor || 0,
+        equippedBackColor: entry.equippedBackColor || 0
       };
     }
     // 兼容舊 V1 貓神榜紀錄
@@ -11353,7 +12041,13 @@
       element: el,
       stats: computeV2Stats(fid, { feeds: 6, plays: 6, baths: 5, chats: 4, praises: 4, sleeps: 2, scolds: 0 }, {}),
       equippedSkills: baseEq,
-      potionsTotal: 0
+      potionsTotal: 0,
+      equippedHat: entry?.equippedHat || "",
+      equippedNeck: entry?.equippedNeck || "",
+      equippedBack: entry?.equippedBack || "",
+      equippedHatColor: entry?.equippedHatColor || 0,
+      equippedNeckColor: entry?.equippedNeckColor || 0,
+      equippedBackColor: entry?.equippedBackColor || 0
     };
   }
 
@@ -11436,8 +12130,31 @@
     bits <<= 4n; // align to 56 bits (7 bytes)
     const skBytes = [];
     for (let i = 6; i >= 0; i--) skBytes[i] = Number((bits >> BigInt((6 - i) * 8)) & 255n);
+    // v6: +5 bytes packing 3 outfit slots (7-bit index each, 127=none) + 3 color indices (4-bit each) = 33 bits
+    const slotList = (sl) => (typeof WARDROBE_ITEMS !== "undefined" ? WARDROBE_ITEMS.filter((x) => x.slot === sl).map((x) => x.id) : []);
+    const hList = slotList("head"), nList = slotList("neck"), bList = slotList("back");
+    const hIdx = snap.equippedHat ? hList.indexOf(snap.equippedHat) : -1;
+    const nIdx = snap.equippedNeck ? nList.indexOf(snap.equippedNeck) : -1;
+    const bIdx = snap.equippedBack ? bList.indexOf(snap.equippedBack) : -1;
+    const hEnc = hIdx >= 0 ? (hIdx & 127) : 127;
+    const nEnc = nIdx >= 0 ? (nIdx & 127) : 127;
+    const bEnc = bIdx >= 0 ? (bIdx & 127) : 127;
+    const hCol = Math.max(0, Math.min(15, Number(snap.equippedHatColor) || 0));
+    const nCol = Math.max(0, Math.min(15, Number(snap.equippedNeckColor) || 0));
+    const bCol = Math.max(0, Math.min(15, Number(snap.equippedBackColor) || 0));
+    let wdBits = 0n;
+    wdBits = (wdBits << 7n) | BigInt(hEnc);
+    wdBits = (wdBits << 4n) | BigInt(hCol);
+    wdBits = (wdBits << 7n) | BigInt(nEnc);
+    wdBits = (wdBits << 4n) | BigInt(nCol);
+    wdBits = (wdBits << 7n) | BigInt(bEnc);
+    wdBits = (wdBits << 4n) | BigInt(bCol);
+    wdBits <<= 7n; // align 33 bits -> 40 bits (5 bytes)
+    const wdBytes = [];
+    for (let i = 4; i >= 0; i--) wdBytes[i] = Number((wdBits >> BigInt((4 - i) * 8)) & 255n);
+
     const bytes = [
-      5,                                              // version = 5（8-bit 形態 + uint8 藥水數 0-255 + uint16 屬性 + 13-bit 技能）
+      6,                                              // version = 6（含裝束＋配色＋形態＋屬性＋技能＋藥水）
       fIdx & 255,
       eIdx & 7,
       ...u16(s.hp || 760),
@@ -11447,7 +12164,8 @@
       ...u16(s.crit || 10),
       ...u16(s.lck || 8),
       ...skBytes,
-      Math.max(0, Math.min(255, Math.round(snap.potionsTotal || 0)))
+      Math.max(0, Math.min(255, Math.round(snap.potionsTotal || 0))),
+      ...wdBytes
     ];
     bytes.push(calcV2Checksum(bytes));
     return "NP2-" + bytesToBase62(bytes);
@@ -11457,7 +12175,56 @@
     if (!clean.startsWith("NP2-")) return { ok: false, err: "短碼須以 NP2- 開頭" };
     const body = clean.slice(4);
 
-    // 優先解碼最新版 24 bytes（v5：88 形態 + uint8 藥水數 0-255 + uint16 無上限屬性 + 3,700 招技能 + 空位支援）
+    // 優先解碼最新版 29 bytes（v6：含 3 槽裝束＋配色＋88 形態＋藥水數＋屬性＋技能）
+    const bytes29 = base62ToBytes(body, 29);
+    if (bytes29 && bytes29[0] === 6) {
+      const payload = Array.from(bytes29.slice(0, 28));
+      if (calcV2Checksum(payload) !== bytes29[28]) return { ok: false, err: "校驗碼錯誤（可能有打錯字）" };
+      const fIdx = payload[1];
+      if (fIdx >= V2_FORM_IDS.length) return { ok: false, err: "形態編號異常" };
+      const eIdx = payload[2] & 7;
+      if (eIdx >= V2_ELEM_KEYS.length) return { ok: false, err: "屬性編號異常" };
+      const r16 = (i) => (payload[i] << 8) | payload[i + 1];
+      const hp = r16(3), atk = r16(5), def = r16(7), spd = r16(9), crit = r16(11), lck = r16(13);
+      if (hp < 100) return { ok: false, err: "數值異常" };
+      let bits = 0n;
+      for (let i = 15; i <= 21; i++) bits = (bits << 8n) | BigInt(payload[i]);
+      bits >>= 4n;
+      const eq = [];
+      for (let k = 3; k >= 0; k--) {
+        const sVal = Number(bits & 8191n);
+        bits >>= 13n;
+        if (sVal !== 8191 && V2_ALL_SKILLS[sVal]) eq.unshift(V2_ALL_SKILLS[sVal].id);
+      }
+      const potionsTotal = payload[22];
+      let wdBits = 0n;
+      for (let i = 23; i <= 27; i++) wdBits = (wdBits << 8n) | BigInt(payload[i]);
+      wdBits >>= 7n;
+      const bCol = Number(wdBits & 15n); wdBits >>= 4n;
+      const bEnc = Number(wdBits & 127n); wdBits >>= 7n;
+      const nCol = Number(wdBits & 15n); wdBits >>= 4n;
+      const nEnc = Number(wdBits & 127n); wdBits >>= 7n;
+      const hCol = Number(wdBits & 15n); wdBits >>= 4n;
+      const hEnc = Number(wdBits & 127n);
+      const slotList = (sl) => (typeof WARDROBE_ITEMS !== "undefined" ? WARDROBE_ITEMS.filter((x) => x.slot === sl).map((x) => x.id) : []);
+      const hList = slotList("head"), nList = slotList("neck"), bList = slotList("back");
+      const formId = V2_FORM_IDS[fIdx];
+      return {
+        ok: true,
+        cat: {
+          name: EVO_TREE[formId].title, formId, element: V2_ELEM_KEYS[eIdx],
+          stats: { hp, atk, def, spd, crit, lck }, equippedSkills: eq, potionsTotal,
+          equippedHat: (hEnc !== 127 && hList[hEnc]) ? hList[hEnc] : "",
+          equippedNeck: (nEnc !== 127 && nList[nEnc]) ? nList[nEnc] : "",
+          equippedBack: (bEnc !== 127 && bList[bEnc]) ? bList[bEnc] : "",
+          equippedHatColor: Math.min(9, hCol),
+          equippedNeckColor: Math.min(9, nCol),
+          equippedBackColor: Math.min(9, bCol)
+        }
+      };
+    }
+
+    // 兼容舊版 24 bytes（v5）
     const bytes24 = base62ToBytes(body, 24);
     if (bytes24 && bytes24[0] === 5) {
       const payload = Array.from(bytes24.slice(0, 23));
@@ -11932,15 +12699,29 @@
 
   // ------------------------------------------------------------------
   // Helper: Draw TRUE 16-bit pixel Cat God using main drawCat() renderer
-  function renderRealCatCanvas(formId, hat, targetCanvas, action = "happy") {
+  function renderRealCatCanvas(formId, outfit, targetCanvas, action = "happy") {
     if (!targetCanvas) return;
     const pc = targetCanvas.getContext("2d");
     if (!pc) return;
     pc.imageSmoothingEnabled = false;
-    const sForm = state.currentFormId, sHat = state.equippedHat, sSick = state.sick, sPoops = state.poops;
+    const oObj = (outfit && typeof outfit === "object")
+      ? {
+          hat: outfit.hat || "", neck: outfit.neck || "", back: outfit.back || "",
+          hatC: Number(outfit.hatC) || 0, neckC: Number(outfit.neckC) || 0, backC: Number(outfit.backC) || 0
+        }
+      : { hat: (typeof outfit === "string" ? outfit : ""), neck: "", back: "", hatC: 0, neckC: 0, backC: 0 };
+    const sForm = state.currentFormId;
+    const sHat = state.equippedHat, sNeck = state.equippedNeck, sBack = state.equippedBack;
+    const sHatC = state.equippedHatColor, sNeckC = state.equippedNeckColor, sBackC = state.equippedBackColor;
+    const sSick = state.sick, sPoops = state.poops;
     try {
       state.currentFormId = (formId && EVO_TREE[formId]) ? formId : sForm;
-      state.equippedHat = hat || "";
+      state.equippedHat = oObj.hat;
+      state.equippedNeck = oObj.neck;
+      state.equippedBack = oObj.back;
+      state.equippedHatColor = oObj.hatC;
+      state.equippedNeckColor = oObj.neckC;
+      state.equippedBackColor = oObj.backC;
       state.sick = false;
       state.poops = 0;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -11950,6 +12731,11 @@
     } finally {
       state.currentFormId = sForm;
       state.equippedHat = sHat;
+      state.equippedNeck = sNeck;
+      state.equippedBack = sBack;
+      state.equippedHatColor = sHatC;
+      state.equippedNeckColor = sNeckC;
+      state.equippedBackColor = sBackC;
       state.sick = sSick;
       state.poops = sPoops;
     }
@@ -12046,7 +12832,7 @@
       const entry = hallOfFame[i];
       if (!entry) return;
       const snap = getHallFighterSnapshot(entry);
-      renderRealCatCanvas(snap.formId, entry.equippedHat || "", cv, "happy");
+      renderRealCatCanvas(snap.formId, { hat: entry.equippedHat || "", neck: entry.equippedNeck || "", back: entry.equippedBack || "", hatC: entry.equippedHatColor || 0, neckC: entry.equippedNeckColor || 0, backC: entry.equippedBackColor || 0 }, cv, "happy");
     });
 
     list.querySelector("#v2HallFilter")?.addEventListener("change", (e) => {
@@ -12463,12 +13249,12 @@
     if (spA) {
       spA.className = "v2-sprite-wrap v2-sprite-me";
       spA.innerHTML = `<canvas class="v2-sprite-canvas" width="128" height="128"></canvas>`;
-      renderRealCatCanvas(catA.formId, catA.equippedHat || (catA.formId === state.currentFormId ? state.equippedHat : ""), spA.querySelector("canvas"), "happy");
+      const useCurA = (catA.formId === state.currentFormId); renderRealCatCanvas(catA.formId, { hat: catA.equippedHat || (useCurA ? state.equippedHat : ""), neck: catA.equippedNeck || (useCurA ? state.equippedNeck : ""), back: catA.equippedBack || (useCurA ? state.equippedBack : ""), hatC: catA.equippedHatColor ?? (useCurA ? state.equippedHatColor : 0), neckC: catA.equippedNeckColor ?? (useCurA ? state.equippedNeckColor : 0), backC: catA.equippedBackColor ?? (useCurA ? state.equippedBackColor : 0) }, spA.querySelector("canvas"), "happy");
     }
     if (spB) {
       spB.className = "v2-sprite-wrap v2-sprite-foe";
       spB.innerHTML = `<canvas class="v2-sprite-canvas" width="128" height="128"></canvas>`;
-      renderRealCatCanvas(catB.formId, catB.equippedHat || "", spB.querySelector("canvas"), "happy");
+      renderRealCatCanvas(catB.formId, { hat: catB.equippedHat || "", neck: catB.equippedNeck || "", back: catB.equippedBack || "", hatC: catB.equippedHatColor || 0, neckC: catB.equippedNeckColor || 0, backC: catB.equippedBackColor || 0 }, spB.querySelector("canvas"), "happy");
     }
     const auraA = document.getElementById("v2AuraA");
     const auraB = document.getElementById("v2AuraB");
