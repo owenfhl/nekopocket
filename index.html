@@ -1032,7 +1032,7 @@
       </div>
 
       <!-- 16-bit Pixel Stage -->
-      <div class="stage-box" id="stageBox" title="輕點摸摸貓咪">
+      <div class="stage-box" id="stageBox" title="輕點摸摸貓咪（10下+1開心・15下+1精力）">
         <canvas id="gameCanvas" width="320" height="240"></canvas>
         <div class="scanlines"></div>
         <div class="stage-hud-top">
@@ -5514,8 +5514,8 @@
       ];
       const msg = dreams[Math.floor(Math.random() * dreams.length)];
       meta.totalPets = (meta.totalPets || 0) + 1;
-      meta.sleepPetCount = ((meta.sleepPetCount || 0) + 1) % 50;
-      meta.happyPetCount = ((meta.happyPetCount || 0) + 1) % 20;
+      meta.sleepPetCount = ((meta.sleepPetCount || 0) + 1) % 15;
+      meta.happyPetCount = ((meta.happyPetCount || 0) + 1) % 10;
       checkAchievements();
       const gotE = meta.sleepPetCount === 0;
       const gotH = meta.happyPetCount === 0;
@@ -5525,11 +5525,11 @@
       if (gotE && gotH) {
         showToast("💤 輕撫達標！回復 +1 精力、+1 開心");
       } else if (gotE) {
-        showToast(`💤 輕撫滿 50 下！回復 +1 精力（開心 ${meta.happyPetCount}/20）`);
+        showToast(`💤 輕撫滿 15 下！回復 +1 精力（開心 ${meta.happyPetCount}/10）`);
       } else if (gotH) {
-        showToast(`💤 輕撫滿 20 下！回復 +1 開心（精力 ${meta.sleepPetCount}/50）`);
+        showToast(`💤 輕撫滿 10 下！回復 +1 開心（精力 ${meta.sleepPetCount}/15）`);
       } else {
-        showToast(`💤 小睡輕撫中（開心 ${meta.happyPetCount}/20 · 精力 ${meta.sleepPetCount}/50）`);
+        showToast(`💤 小睡輕撫中（開心 ${meta.happyPetCount}/10 · 精力 ${meta.sleepPetCount}/15）`);
       }
       saveJSON(META_KEY, meta);
       setSpeech(msg);
@@ -5602,13 +5602,21 @@
 
     state.habits.praises = (state.habits.praises || 0) + 1;
     meta.totalPets = (meta.totalPets || 0) + 1;
-    meta.happyPetCount = ((meta.happyPetCount || 0) + 1) % 20;
-    if (meta.happyPetCount === 0) {
-      state.happy = clamp(state.happy + 1);
-      saveJSON(SAVE_KEY, state);
-      showToast("💖 輕撫滿 20 下！開心 +1");
+    meta.sleepPetCount = ((meta.sleepPetCount || 0) + 1) % 15;
+    meta.happyPetCount = ((meta.happyPetCount || 0) + 1) % 10;
+    const gotE = meta.sleepPetCount === 0;
+    const gotH = meta.happyPetCount === 0;
+    if (gotE) state.energy = clamp(state.energy + 1);
+    if (gotH) state.happy = clamp(state.happy + 1);
+    if (gotE || gotH) saveJSON(SAVE_KEY, state);
+    if (gotE && gotH) {
+      showToast("💖 輕撫達標！開心 +1、精力 +1");
+    } else if (gotE) {
+      showToast(`⚡ 輕撫滿 15 下！精力 +1（開心 ${meta.happyPetCount}/10）`);
+    } else if (gotH) {
+      showToast(`💖 輕撫滿 10 下！開心 +1（精力 ${meta.sleepPetCount}/15）`);
     } else {
-      showToast(`輕撫中（${meta.happyPetCount}/20 下回 1 開心）`);
+      showToast(`輕撫中（開心 ${meta.happyPetCount}/10 · 精力 ${meta.sleepPetCount}/15）`);
     }
     saveJSON(META_KEY, meta);
     advanceQuest("pet");
@@ -5662,15 +5670,29 @@
     ];
   }
 
+  function getFoodEnergyRange(cost) {
+    if (!cost || cost < 10) return [0, 0];
+    if (cost < 20) return [3, 10];
+    if (cost < 30) return [10, 16];
+    if (cost < 40) return [17, 21];
+    const t = Math.floor(cost / 10) - 3;
+    const minE = 17 + t * 5;
+    const maxE = 21 + t * 4;
+    return [minE, Math.max(minE, maxE)];
+  }
+
   function renderFoodPanel() {
     const foods = getStageFoods();
     const freeRem = Math.max(0, FREE_CARE_COOLDOWN_MS - (Date.now() - (state.lastFreeFeedAt || 0)));
     const freeLabel = freeRem > 0
       ? `🍙 應急小飯糰 (冷卻 ${Math.ceil(freeRem / 60000)}m)`
       : `🍙 免費應急飯糰 (+20飽·4h冷卻)`;
-    foodPanel.innerHTML = foods.map((fd, idx) =>
-      `<button class="food-btn" data-sfood="${idx}">${fd.name} (🪙${fd.cost})</button>`
-    ).join("") + `<button class="food-btn" id="btnFreeFeed" style="grid-column:span 3;background:#dcfce7;border-color:#15803d;" ${freeRem>0?"disabled":""}>${freeLabel}</button>`;
+    foodPanel.innerHTML = foods.map((fd, idx) => {
+      const [eMin, eMax] = getFoodEnergyRange(fd.cost);
+      const eTxt = eMax > 0 ? `・⚡${eMin}-${eMax}` : "";
+      const tip = `飽足+${fd.hunger} · 開心+${fd.happy}${eMax > 0 ? ` · 精力+${eMin}-${eMax}` : ""}`;
+      return `<button class="food-btn" data-sfood="${idx}" title="${tip}">${fd.name} (🪙${fd.cost}${eTxt})</button>`;
+    }).join("") + `<button class="food-btn" id="btnFreeFeed" style="grid-column:span 3;background:#dcfce7;border-color:#15803d;" ${freeRem>0?"disabled":""}>${freeLabel}</button>`;
     const bff = foodPanel.querySelector("#btnFreeFeed");
     if (bff) bff.addEventListener("click", () => {
       if (state.dead) return;
@@ -5705,13 +5727,16 @@
         state.coins -= fd.cost;
         foodPanel.classList.remove("show");
         sfx("eat"); haptic(20);
+        const [eMin, eMax] = getFoodEnergyRange(fd.cost);
+        const rolledEnergy = eMax > 0 ? (eMin + Math.floor(Math.random() * (eMax - eMin + 1))) : (fd.energy || 0);
         state.hunger = clamp(state.hunger + fd.hunger);
         state.happy = clamp(state.happy + fd.happy);
-        state.energy = clamp(state.energy + fd.energy);
+        state.energy = clamp(state.energy + rolledEnergy);
         state.xp += 6;
         state.habits.feeds = (state.habits.feeds || 0) + 1;
         advanceQuest("feed");
-        setSpeech(`${fd.name} (-🪙${fd.cost})！好好味喵～`);
+        showToast(`${fd.name}：飽足+${fd.hunger}・開心+${fd.happy}・精力+${rolledEnergy}`);
+        setSpeech(`${fd.name} (-🪙${fd.cost})！好好味，精力 +${rolledEnergy} 喵～`);
         triggerAction("eat", "kitchen", 5);
       });
     });
@@ -6536,7 +6561,7 @@
     cup_guess:   "跟實魚乾位置，共 7 關越嚟越快，過關遞增獎勵（1–7 關 🪙2–15）！",
     claw_react:  "入場費 🪙3（免精力，每小時限 50 場）！變綠即撳：<280ms 🪙9／<320ms 🪙6／<450ms 🪙3。",
     memory_seq:  "記住隨機閃燈次序（4/6/8 個按鈕），挑戰腦力極限！",
-    trivia_king: "8 大熱門範疇（已去重無重複題幹）＋綜合知識，每局隨機 15 題附難度／劇透／解說（🪙3–15）！"
+    trivia_king: "8 大熱門範疇（已去重）＋綜合知識，每局隨機 15 題（0 精力・🪙3–15）！"
   };
 
   function showGameIntroToast(id) {
@@ -6547,7 +6572,7 @@
 
 
 
-  // === 知識王 8+1 熱門範疇 (每類 5,000 題 · 綜合 40,000 題 · 單一主題零「A同B」· 動漫/電影劇情類70%) ===
+  // === 知識王 8+1 熱門範疇 (綜合 30,470 題 · 單一主題零「A同B」· 動漫/電影劇情類70%) ===
   const TRIVIA_CAT_TARGET = 5000;
   const TRIVIA_CATS = [
     { id: "hk",    ico: "🇭🇰", name: "香港" },
@@ -6863,7 +6888,7 @@
     const lifes = Array.from(new Set(ps.map(x => x[4])));
     const angles = [
       "寵物百科","貓奴常識","飼養指南","品種速查","動物檔案","健康知識","日常照顧","性格觀察","起源探索","壽命參考",
-      "領養必知","寵物問答","動物冷知識","居家相處","毛孩護理","行為解讀","圖鑑測驗","基礎認識","專家提示","新手筆記",
+      "領養必知","寵物問答","動物冷知識","居家相處","毛孩護理","行為解讀","圖鑑測驗","基礎認識","專家知識","新手筆記",
       "飼主考驗","品種特色","動物地理","生命週期","照護貼士","寵物雜談","認識毛孩","科學養寵","常見問題","實戰知識"
     ];
     for (let a = 0; a < angles.length && out.length < TRIVIA_CAT_TARGET; a++) {
@@ -8298,8 +8323,7 @@
               </div>
               <div style="background:#fffdf7;border:2.5px solid #2b1d28;border-radius:12px;padding:10px;font-size:12.5px;font-weight:900;color:#2b1d28;line-height:1.5;min-height:50px;margin-bottom:7px;">${escapeHtml(qText)}</div>
               <div style="display:flex;flex-direction:column;gap:6px;">` +
-              opts.map((o, oi) => `<button type="button" data-tk-opt="${escapeHtml(o)}" style="text-align:left;padding:8px 10px;border:2.5px solid #2b1d28;border-radius:10px;background:#fff;font-size:11.8px;font-weight:800;color:#2b1d28;cursor:pointer;">${["A","B","C","D"][oi]}. ${escapeHtml(o)}</button>`).join("") + `</div>
-              <div id="tkExpBox" style="display:none;margin-top:7px;padding:7px 9px;background:#f8fafc;border:2px dashed #64748b;border-radius:10px;font-size:10.8px;font-weight:700;color:#334155;line-height:1.45;"></div>`;
+              opts.map((o, oi) => `<button type="button" data-tk-opt="${escapeHtml(o)}" style="text-align:left;padding:8px 10px;border:2.5px solid #2b1d28;border-radius:10px;background:#fff;font-size:11.8px;font-weight:800;color:#2b1d28;cursor:pointer;">${["A","B","C","D"][oi]}. ${escapeHtml(o)}</button>`).join("") + `</div>`;
             let locked = false;
             body.querySelectorAll("[data-tk-opt]").forEach(ob => {
               ob.addEventListener("click", () => {
@@ -8312,10 +8336,8 @@
                   ob.style.background = "#fecaca"; sfx("miss");
                   body.querySelectorAll("[data-tk-opt]").forEach(b2 => { if (b2.dataset.tkOpt === ans) b2.style.background = "#bbf7d0"; });
                 }
-                const expEl = body.querySelector("#tkExpBox");
-                if (expEl && qMeta.exp) { expEl.textContent = "💡 " + qMeta.exp; expEl.style.display = "block"; }
                 qi++;
-                regTo(renderQ, 1350);
+                regTo(renderQ, 650);
               });
             });
           };
@@ -10601,7 +10623,7 @@
           "我諗緊一個深奧問題：究竟係我養緊你，定你養緊我？",
           "點解貓咪鍾意推跌枱面啲嘢？因為我想幫地心吸力做測試！",
           "你知道嗎？每隻貓嘅鼻紋都係獨一無二，好似指紋咁！",
-          "考返你呀：三花貓大多數係女仔定男仔？（提示：超過 99% 係女仔！）"
+          "考返你呀：三花貓大多數係女仔定男仔？"
         ]),
         action: "think", scene: "study",
         statDelta: {}
@@ -10752,7 +10774,7 @@
         if (match) {
           result = JSON.parse(match[0]);
         } else {
-          result = { reply: cleaned.slice(0, 60) || "喵嗚～收到你嘅話啦！", action: "happy", scene: "room", statDelta: { happiness: 5 } };
+          result = { reply: cleaned.slice(0, 60) || "喵嗚～收到你嘅話啦！", action: "happy", scene: "room", statDelta: {} };
         }
       } catch (err) {
         showToast("API 連線失敗，已切換示範回應");
@@ -10932,7 +10954,7 @@
     const TIPS = {
       btnFeed: {
         ico: "🐟", title: "餵食小貼士", bg: "linear-gradient(135deg,#fef08a,#fed7aa)",
-        body: "• 餵食會<b>加 HP / 防</b>，但會微減<b>速度</b>。<br/>• 唔夠金幣每 <b>4 小時</b>可領一次免費應急飯糰。<br/>• 開住遊戲遊玩期間，飽足會以 <b>1.6×</b> 較快下降。"
+        body: "• 餵食會<b>加 HP / 防</b>並隨機<b>回精力</b>（$10–19 回 3–10、$20–29 回 10–16、$30–39 回 17–21，愈貴愈多），但會微減<b>速度</b>。<br/>• 亦可透過<b>睡覺</b>、<b>輕撫 15 下 (+1)</b> 或 <b>飛翔小貓每過 5 關 (+1)</b> 回精力。<br/>• 唔夠金幣每 <b>4 小時</b>可領免費應急飯糰；遊玩期間飽足會以 <b>1.6×</b> 較快下降。"
       },
       btnSleep: {
         ico: "🌙", title: "睡覺與保護窗", bg: "linear-gradient(135deg,#dbeafe,#e9d5ff)",
@@ -10948,7 +10970,7 @@
       },
       btnSend: {
         ico: "💬", title: "傾偈隱藏指令", bg: "linear-gradient(135deg,#fbcfe8,#fed7aa)",
-        body: "• 傾偈會<b>加暴 / 幸 / 防</b>，但微減 <b>HP</b>。<br/>• 輸入含「<b>曳、罰、嬲、鬧、打、笨、唔乖</b>」會激嬲貓咪（開心 -8），用來解鎖<b>傲嬌／深淵／叛逆／浪人</b>等隱藏路線！"
+        body: "• AI 傾偈為<b>純對話＋動作＋切景互動</b>，唔會直接改動飽足／開心／精力／健康／經驗。<br/>• 輸入含時間、日期、狀態或簡單算術都會即時回答你！"
       },
       btnShop: {
         ico: "🛍️", title: "技能、藥水與房間佈置", bg: "linear-gradient(135deg,#fde68a,#fbcfe8)",
