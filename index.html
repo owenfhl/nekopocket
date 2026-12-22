@@ -986,12 +986,39 @@
   .god-rank-num { width:28px; height:28px; border-radius:8px; background:#b45309; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .god-rank-num.top1 { background:linear-gradient(135deg,#facc15,#eab308); color:#451a03; border:1.5px solid #78350f; }
   .dex-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
-  .dex-tile { border:2px solid #cbd5e1; border-radius:10px; padding:7px 8px; background:#f8fafc; font-size:10.5px; color:#475569; }
-  .dex-tile.ok { border-color:#16a34a; background:linear-gradient(135deg,#f0fdf4,#dcfce7); color:#14532d; box-shadow:0 2px 0 rgba(22,163,74,0.18); }
-  .dex-stage-pill { display:inline-block; font-size:9px; font-weight:900; padding:1px 5px; border-radius:99px; margin-right:3px; color:#fff; background:#64748b; }
-  .dex-stage-pill.s1 { background:#38bdf8; }
-  .dex-stage-pill.s2 { background:#f59e0b; }
-  .dex-stage-pill.s3 { background:#a855f7; }
+  .dex-toolbar { display:flex; flex-direction:column; gap:5px; margin-bottom:8px; background:#f8fafc; border:2px solid #2b1d28; border-radius:11px; padding:6px; }
+  .dex-pill-row { display:flex; gap:4px; flex-wrap:wrap; }
+  .dex-fpill { flex:1; min-width:48px; padding:5px 4px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-size:10px; font-weight:900; cursor:pointer; text-align:center; }
+  .dex-fpill.active { background:#2b1d28; color:#fef08a; border-color:#2b1d28; }
+  .dex-fpill.st.active { background:#2563eb; color:#fff; border-color:#1d4ed8; }
+  .dex-family-card { background:#fffdf7; border:2.5px solid #2b1d28; border-radius:13px; padding:8px; margin-bottom:9px; box-shadow:0 3px 0 rgba(43,29,40,0.14); }
+  .dex-family-card.fam-k_fluffy { border-color:#ec4899; background:linear-gradient(180deg,#fdf2f8 0%,#fffdf7 46px); }
+  .dex-family-card.fam-k_ginger { border-color:#f59e0b; background:linear-gradient(180deg,#fffbeb 0%,#fffdf7 46px); }
+  .dex-family-card.fam-k_tuxedo { border-color:#4f46e5; background:linear-gradient(180deg,#eef2ff 0%,#fffdf7 46px); }
+  .dex-family-card.fam-k_calico { border-color:#10b981; background:linear-gradient(180deg,#ecfdf5 0%,#fffdf7 46px); }
+  .dex-fam-head { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; }
+  .dex-fam-prog { font-size:10px; font-weight:900; padding:2px 7px; border-radius:99px; background:#2b1d28; color:#fef08a; flex-shrink:0; }
+  .dex-branch { border-left:2.5px solid #cbd5e1; padding-left:7px; margin-left:7px; margin-top:6px; }
+  .dex-elder-list { display:flex; flex-direction:column; gap:5px; margin-top:5px; padding-left:6px; border-left:2px dashed #e2e8f0; margin-left:6px; }
+  .dex-elder-pair { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  .dex-tile { border:2px solid #cbd5e1; border-radius:10px; padding:6px 7px; background:#f8fafc; font-size:10.5px; color:#334155; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .dex-tile.ok { border-color:#16a34a; background:linear-gradient(135deg,#f0fdf4,#dcfce7); color:#14532d; box-shadow:0 2px 0 rgba(22,163,74,0.16); }
+  .dex-tile.rare { border-style:dashed; border-color:#a855f7; background:#faf5ff; color:#4c1d95; }
+  .dex-tile.rare.ok { border-style:solid; border-color:#9333ea; background:linear-gradient(135deg,#faf5ff,#f3e8ff); color:#581c87; box-shadow:0 2px 0 rgba(147,51,234,0.18); }
+  .dex-tile-top { display:flex; align-items:center; gap:3px; flex-wrap:wrap; line-height:1.2; }
+  .dex-tile-name { font-size:11px; font-weight:900; word-break:break-word; }
+  .dex-code { font-size:8.5px; font-weight:900; font-family:ui-monospace,monospace; padding:1px 4px; border-radius:5px; background:rgba(15,23,42,0.08); color:#334155; }
+  .dex-tile.ok .dex-code { background:rgba(22,163,74,0.16); color:#14532d; }
+  .dex-tile.rare .dex-code { background:rgba(147,51,234,0.14); color:#581c87; }
+  .dex-stage-pill { display:inline-block; font-size:8.5px; font-weight:900; padding:1px 5px; border-radius:99px; color:#fff; background:#64748b; flex-shrink:0; }
+  .dex-stage-pill.s1 { background:#0284c7; }
+  .dex-stage-pill.s2 { background:#d97706; }
+  .dex-stage-pill.s3 { background:#7c3aed; }
+  .dex-stage-pill.sr { background:linear-gradient(135deg,#c026d3,#7c3aed); }
+  .dex-cond { font-size:9px; line-height:1.3; padding:2px 5px; border-radius:6px; background:rgba(15,23,42,0.05); color:#475569; font-weight:700; word-break:break-word; }
+  .dex-cond.base { background:#e0f2fe; color:#075985; }
+  .dex-cond.ext { background:#fef3c7; color:#92400e; }
+  .dex-cond.rare { background:#f3e8ff; color:#6b21a8; }
   .ach-tile { display:flex; align-items:center; gap:8px; border:2px solid #cbd5e1; border-radius:11px; padding:7px 9px; margin-bottom:6px; background:#f8fafc; color:#475569; }
   .ach-tile.ok { border-color:#d97706; background:linear-gradient(135deg,#fffbeb,#fef08a); color:#2b1d28; box-shadow:0 2px 0 rgba(217,119,6,0.22); }
   .ach-ico { width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; background:#e2e8f0; }
@@ -1550,7 +1577,8 @@
       </div>
     </div>
     <div class="info-grid" id="statusGrid"></div>
-    <div class="info-grid" id="habitGrid" style="margin-top:6px;"></div>
+    <div style="font-size:11px;font-weight:900;color:#6b5360;margin:8px 0 4px;">📈 育成／進化數值計算</div>
+    <div class="info-grid" id="habitGrid" style="grid-template-columns:repeat(3,1fr);gap:5px;"></div>
     <div class="hint" id="evolutionHint"></div>
     <button class="primary-btn" data-close="statusModal">返回神貓機</button>
   </div>
@@ -2379,11 +2407,11 @@
   </div>
 </div>
 
-<!-- 獨立彈出式對戰現場視窗（貓友中心／神貓關卡共用） -->
-<div class="modal-backdrop" id="battleArenaModal" style="z-index:190;">
-  <div class="modal" style="max-width:410px;padding:12px;background:linear-gradient(180deg,#fffdf7,#fef3c7);">
+<!-- 獨立彈出式對戰現場視窗（神貓關卡／好友對戰雙主題獨立設計） -->
+<div class="modal-backdrop" id="battleArenaModal" style="z-index:190;" data-battle-mode="friend">
+  <div class="modal" id="battleArenaCard" style="max-width:410px;padding:12px;background:linear-gradient(180deg,#fffdf7,#fef3c7);border:3px solid #2b1d28;box-shadow:0 6px 0 rgba(43,29,40,0.35);">
     <h3 style="margin-bottom:6px;">
-      <span>⚔️ 對戰現場</span>
+      <span id="battleModalTitle">🏟️ 貓友鬥獸場</span>
       <button class="close-btn" id="btnBattleModalTopClose" type="button">✕</button>
     </h3>
     <div id="battleArenaPane" style="display:block;">
@@ -2392,7 +2420,7 @@
         <button class="food-btn" type="button" id="btnBattleSpeed" style="font-size:10.5px;padding:3px 8px;">⚡ 速度：1x</button>
       </div>
       <div class="v2-arena" id="v2ArenaStage">
-        <div class="v2-sun"></div>
+        <div id="v2ArenaBgSvg" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"></div><div class="v2-sun" style="display:none;"></div>
         <div class="v2-cloud" style="width:56px;top:16px;left:20px;"></div>
         <div class="v2-cloud" style="width:40px;top:28px;right:118px;animation-duration:21s;"></div>
         <div class="v2-mountain" style="left:10px;"></div>
@@ -2425,9 +2453,10 @@
       <div class="v2-dialog-box" id="battleDialog">準備開戰⋯⋯</div>
       <div class="v2-log" id="battleLog"></div>
       <div id="battleResultBanner" style="display:none;margin-top:6px;padding:7px;border-radius:10px;border:2.5px solid #2b1d28;text-align:center;font-weight:900;font-size:12.5px;"></div>
-      <div style="display:flex;gap:6px;margin-top:6px;">
+      <div id="battleActionRow" style="display:flex;gap:6px;margin-top:6px;">
         <button class="food-btn" type="button" id="btnBattleReplay" style="flex:1;">🔄 重播</button>
         <button class="food-btn" type="button" id="btnBattleSkip" style="flex:1;background:#fef08a;">⏩ 跳過</button>
+        <button class="food-btn" type="button" id="btnBattleRematch" style="flex:1.1;background:linear-gradient(135deg,#93c5fd,#60a5fa);font-weight:900;">⚔️ 再來一場</button>
         <button class="food-btn" type="button" id="btnBattleNextStage" style="display:none;flex:1.25;background:linear-gradient(135deg,#86efac,#22c55e);font-weight:900;">➡️ 下一關</button>
         <button class="food-btn" type="button" id="btnBattleCloseArena" style="flex:1;background:#fca5a5;">✖️ 關閉</button>
       </div>
@@ -3324,65 +3353,63 @@
 
   // Explicit, deterministic evolution conditions for ALL 12 Adults & 36 Elders (zero RNG!)
   const EVO_CONDITIONS = {
-    // Stage 2 (Adults)
-    a_angel:    "清潔≥72 且 開心≥72（非虛弱）",
-    a_chef:     "餵食≥3 次（非虛弱，未達天使）",
-    a_scholar:  "日常均衡 或 虛弱狀態",
-    a_foodie:   "餵食≥玩耍、餵食≥2 且 飽足≥68（非虛弱）",
-    a_dj:       "玩耍≥3 次（非虛弱，未達吃貨）",
-    a_ninja:    "日常均衡 或 虛弱狀態",
-    a_prince:   "日常均衡（未達傲嬌／魔法師）",
-    a_mage:     "傾偈≥讚賞、傾偈≥2 且 清潔≥66（非虛弱）",
-    a_tsundere: "鬧≥2 次 或 清潔<52 或 虛弱狀態",
-    a_lucky:    "金幣≥35 且 開心≥70（或日常均衡）",
-    a_tea:      "餵食≥2 次 且 睡覺≥1 次（未達招財）",
-    a_pirate:   "玩耍≥2 次 且 精力≥60 或 虛弱狀態",
-    // Stage 3 (Elders: unique, balanced target per form!)
-    e_seraph:     "清潔≥78 且 開心≥78",
-    e_healing:    "日常均衡（未達精英／隱藏）",
-    e_fallen:     "虛弱狀態 或 鬧≥2 次",
-    e_masterchef: "餵食≥5 次 且 飽足≥75",
-    e_baker:      "日常均衡",
-    e_midnight:   "睡覺≥2 次 且 飽足<75",
-    e_prof:       "傾偈≥3 次 且 健康≥74",
-    e_astronomer: "日常均衡",
-    e_hermit_ink: "虛弱狀態 或 精力<55",
-    e_sumo:       "飽足≥78 且 餵食≥5 次",
-    e_gourmet:    "日常均衡",
-    e_spicy:      "鬧≥2 次 或 虛弱狀態",
-    e_rockstar:   "玩耍≥4 次 且 開心≥72",
-    e_disco:      "日常均衡",
-    e_retro:      "睡覺≥3 次 或 精力<52",
-    e_shogun:     "玩耍≥4 次 或（健康≥76 且 開心≥70）",
-    e_hermit:     "日常均衡",
-    e_ronin:      "虛弱狀態 或 清潔<55",
-    e_emperor:    "健康≥72 且 讚賞≥1 次",
-    e_duke:       "日常均衡",
-    e_exile:      "虛弱狀態 或 鬧≥1 次 或 精力<52 或 開心<52",
-    e_archmage:   "傾偈≥4 次 且 清潔≥75",
-    e_oracle:     "日常均衡",
-    e_alchemist:  "虛弱狀態 或 飽足<55",
-    e_phantom:    "清潔≥66 且 玩耍≥2 次",
-    e_rebel:      "日常均衡",
-    e_abyss:      "鬧≥3 次 或 虛弱狀態",
-    e_maneki:     "金幣≥55 且 開心≥75",
-    e_daruma:     "日常均衡",
-    e_kurofuku:   "虛弱狀態 或 平均分<66 或 鬧≥2 次",
-    e_tea_master: "餵食≥4 次 且 清潔≥76",
-    e_zen:        "日常均衡",
-    e_tanuki:     "虛弱狀態 或 鬧≥2 次",
-    e_captain:    "玩耍≥5 次 且（金幣≥45 或 開心≥78）",
-    e_explorer:   "日常均衡",
-    e_ghostship:  "虛弱狀態 或 清潔<50"
+    // 幼年 → 成年（達到極端條件即指定進化，否則只在所屬進化樹 3 條路線 1/3 平均隨機 33.3%）
+    a_angel:    "極端：讚賞≥2,000 次（否則本系隨機 33.3%）",
+    a_chef:     "極端：餵食≥60 次（否則本系隨機 33.3%）",
+    a_scholar:  "極端：傾偈≥60 次（否則本系隨機 33.3%）",
+    a_foodie:   "極端：餵食≥60 次（否則本系隨機 33.3%）",
+    a_dj:       "極端：玩耍≥60 次（否則本系隨機 33.3%）",
+    a_ninja:    "極端：對戰≥30 場（否則本系隨機 33.3%）",
+    a_prince:   "極端：洗澡≥20 次 且 讚賞≥2,000 次（否則本系隨機 33.3%）",
+    a_mage:     "極端：飲屬性藥≥15 枝（否則本系隨機 33.3%）",
+    a_tsundere: "極端：鬧貓≥30 次（否則本系隨機 33.3%）",
+    a_lucky:    "極端：金幣≥350（否則本系隨機 33.3%）",
+    a_tea:      "極端：小睡≥40 次（否則本系隨機 33.3%）",
+    a_pirate:   "極端：對戰≥30 場（否則本系隨機 33.3%）",
+    // 成年 → 老年（全部數值條件均為 ≥；餵食上限 ≥80、屬性藥上限 ≥15）
+    e_seraph:     "超極端：清潔≥60 次 且 讚賞≥3,000 次",
+    e_healing:    "保底路線（未達其餘超極端條件）",
+    e_fallen:     "超極端：鬧≥50 次 或（虛弱 且 鬧≥20 次）",
+    e_masterchef: "超極端：餵食≥80 次",
+    e_baker:      "保底路線（未達其餘超極端條件）",
+    e_midnight:   "超極端：小睡≥80 次 且 餵食≥80 次",
+    e_prof:       "超極端：傾偈≥120 次 且 讚賞≥300 次",
+    e_astronomer: "超極端：加速藥≥2 枝 且 屬性藥≥10 枝 且 傾偈≥40 次",
+    e_hermit_ink: "保底路線（未達其餘超極端條件）",
+    e_sumo:       "超極端：餵食≥80 次 且 屬性藥≥15 枝",
+    e_gourmet:    "保底路線（未達其餘超極端條件）",
+    e_spicy:      "超極端：鬧≥100 次",
+    e_rockstar:   "超極端：玩耍≥120 次 且 讚賞≥1,000 次",
+    e_disco:      "保底路線（未達其餘超極端條件）",
+    e_retro:      "超極端：讚賞<500 次 且 治療≥15 次",
+    e_shogun:     "超極端：對戰≥30 場 且 玩耍≥120 次",
+    e_hermit:     "保底路線（未達其餘超極端條件）",
+    e_ronin:      "超極端：鬧≥200 次 或 傾偈=0",
+    e_emperor:    "超極端：讚賞≥3,000 次 且 金幣≥600",
+    e_duke:       "保底路線（未達其餘超極端條件）",
+    e_exile:      "超極端：鬧≥50 次 且 讚賞≥2,000 次",
+    e_archmage:   "超極端：傾偈≥100 次 且 屬性藥≥15 枝",
+    e_oracle:     "保底路線（未達其餘超極端條件）",
+    e_alchemist:  "超極端：屬性藥≥15 枝 且 加速藥≥2 枝",
+    e_phantom:    "超極端：對戰≥50 場 且 玩耍≥80 次",
+    e_rebel:      "保底路線（未達其餘超極端條件）",
+    e_abyss:      "超極端：鬧≥60 次 且 讚賞≥2,000 次",
+    e_maneki:     "超極端：金幣≥800",
+    e_daruma:     "保底路線（未達其餘超極端條件）",
+    e_kurofuku:   "超極端：鬧≥50 次 且 金幣≥500",
+    e_tea_master: "超極端：餵食≥80 次 且 清潔≥50 次",
+    e_zen:        "保底路線（未達其餘超極端條件）",
+    e_tanuki:     "超極端：鬧≥50 次 或（虛弱 且 鬧≥20 次）",
+    e_captain:    "超極端：對戰≥60 場 或 金幣≥800",
+    e_explorer:   "保底路線（未達其餘超極端條件）",
+    e_ghostship:  "超極端：鬧≥55 次 或（虛弱 且 鬧≥25 次）"
   };
 
-  const SECRET_ELDER_IDS = new Set(
-    Object.values(EVO_TREE).filter((v) => v.stage === 2).map((v) => v.children?.[2]).filter(Boolean)
-  );
   const THIRD_ADULT_PREREQ = {};
   Object.values(EVO_TREE).filter((v) => v.stage === 1 && Array.isArray(v.children) && v.children.length >= 3).forEach((k) => {
     THIRD_ADULT_PREREQ[k.children[2]] = [k.children[0], k.children[1]];
   });
+  const SECRET_ELDER_IDS = new Set();
   function isSecretForm(formId) {
     return SECRET_ELDER_IDS.has(formId);
   }
@@ -3393,113 +3420,215 @@
     if (unlocked.includes(formId)) return false;
     return !req.every((id) => unlocked.includes(id));
   }
+  // Deterministic Dex code mapping (No.01 ~ No.88) following EVO_TREE order (lazy init to avoid TDZ)
+  let _dexCodeMap = null;
+  function getDexCode(formId) {
+    if (!_dexCodeMap) {
+      _dexCodeMap = {};
+      let idx = 1;
+      const assign = (id) => {
+        if (id && EVO_TREE[id] && !_dexCodeMap[id]) {
+          _dexCodeMap[id] = `No.${String(idx++).padStart(2, "0")}`;
+        }
+      };
+      const rareMapRef = (typeof V2_ELDER_RARE_MAP === "object" && V2_ELDER_RARE_MAP) ? V2_ELDER_RARE_MAP : {};
+      Object.keys(EVO_TREE).filter((id) => EVO_TREE[id]?.stage === 1).forEach((kid) => {
+        assign(kid);
+        (EVO_TREE[kid].children || []).forEach((aid) => {
+          assign(aid);
+          (EVO_TREE[aid]?.children || []).forEach((eid) => {
+            assign(eid);
+            if (rareMapRef[eid]) assign(rareMapRef[eid]);
+          });
+        });
+      });
+      Object.keys(EVO_TREE).forEach(assign);
+    }
+    return _dexCodeMap[formId] || "No.??";
+  }
+
+  // Distinct reply voice profiles matching every cat's design (local fallback + AI prompt)
+  function getCatVoiceProfile(formId) {
+    let id = formId || state.currentFormId;
+    if (typeof V2_ELDER_RARE_MAP === "object" && V2_ELDER_RARE_MAP) {
+      const baseEntry = Object.entries(V2_ELDER_RARE_MAP).find(([, rid]) => rid === id);
+      if (baseEntry) id = baseEntry[0];
+    }
+    const map = {
+      k_fluffy:     { tag: "軟萌幼貓", style: "奶聲奶氣、粘人愛撒嬌，句尾常帶「喵～」或「嗚喵」", samples: ["毛毛暖笠笠，可唔可以再摸多兩下呀嗚喵～", "我今日好乖呀，有冇小獎勵喵？"] },
+      k_ginger:     { tag: "活力幼貓", style: "貪玩好動、語氣爽快跳脫，鍾意講零食同跑跳", samples: ["好想跑兩個圈放電呀！玩唔玩呀喵！", "聞到零食味呀～係咪有得食？"] },
+      k_tuxedo:     { tag: "小紳士幼貓", style: "禮貌中帶少少倔強，學緊大人扮穩重", samples: ["本小喵今日個蝴蝶結有冇歪呀？", "雖然仲細，但我已經好懂事㗎啦喵。"] },
+      k_calico:     { tag: "好奇幼貓", style: "眼仔碌碌、愛發問同分享小發現", samples: ["啱啱睇到窗外隻蝴蝶，佢飛得好得意喵！", "今日會唔會發生啲好運嘅事呀？"] },
+      a_angel:      { tag: "溫柔天使", style: "溫暖療癒、語氣輕柔體貼，經常祝福同安慰玩家", samples: ["今日辛苦你啦，留喺我身邊歇一歇喵～", "願你今日平平安安、暖笠笠呀✨"] },
+      e_seraph:     { tag: "聖光貓神", style: "莊嚴而溫柔嘅天使長口吻，帶神聖祝福感", samples: ["聖光護佑住你，唔使驚，有本喵喺度。", "今日你嘅善良已經照亮咗成間屋喵。"] },
+      e_healing:    { tag: "溫泉療癒師", style: "慢節奏、溫暖放鬆，常用浸溫泉同蒸氣比喻", samples: ["放鬆肩膀，當自己浸緊暖笠笠溫泉咁唞下啦。", "唔好逼自己太緊，慢慢來最舒服喵。"] },
+      e_fallen:     { tag: "暗夜墮天", style: "冷酷帶少少傲骨，講光與影但暗地關心玩家", samples: ["…光同影我都見慣，係得你我會留低睇下。", "唔好勉強撐住，夜深咗就交畀我守夜。"] },
+      a_chef:       { tag: "甜品主廚", style: "鍾意用烘焙、火候、甜度比喻生活與心情", samples: ["今日心情甜度剛剛好，似新鮮出爐嘅牛角包喵！", "煮嘢要講火候，做人都要留啲時間唞氣。"] },
+      e_masterchef: { tag: "三星御廚", style: "對味覺同品質有自信，熱情又專業", samples: ["呢件事交畀本御廚，保證做到三星水準！", "記住食準時啲，餓壞身子我會心痛㗎。"] },
+      e_baker:      { tag: "烘焙掌門", style: "暖心親切、成日講牛油香同麵團發酵", samples: ["好嘢似發酵麵團咁，急唔來，越等越香喵。", "想唔想聽下今日出爐嘅新口味呀？"] },
+      e_midnight:   { tag: "深夜食堂", style: "深夜治癒系老闆腔，說話簡短溫厚", samples: ["夜深啦，肚餓就講聲，我隨時喺度等你。", "今日累咗就坐低飲啖熱湯，咩都慢慢講。"] },
+      a_scholar:    { tag: "書卷白貓", style: "斯文有條理、鍾意講「依本喵觀察」「從邏輯上」", samples: ["依本喵觀察，你今日嘅精神指數相當唔錯。", "多思考係好事，但記得都要讓腦袋休息下。"] },
+      e_prof:       { tag: "貓界大博士", style: "學術嚴謹但親切，愛用研究、數據同結論語氣", samples: ["根據本博士多年研究，摸貓能有效減壓 100%。", "理論講完，而家最重要係你開心同放鬆。"] },
+      e_astronomer: { tag: "觀星長老", style: "帶星象、星座、夜空詩意嘅哲理語氣", samples: ["今晚星光唔錯，似係會有個好消息靠近喵。", "抬頭望下個天，煩惱喺宇宙入面其實好細。"] },
+      e_hermit_ink: { tag: "水墨隱者", style: "淡泊文雅、簡潔留白似山水畫", samples: ["水墨留白最動人，日子唔使填得太滿。", "靜靜坐陣，答案自然會浮出水面喵。"] },
+      a_foodie:     { tag: "貪食食神", style: "熱情直白、咩話題都可以聯想到美食", samples: ["講起呢樣…不如我哋陣間食啲好西慶祝下？", "開心要食，唔開心更要食飽先有力氣喵！"] },
+      e_sumo:       { tag: "橫綱巨福", style: "豪邁響亮、穩重可靠，帶相撲氣勢", samples: ["哈！企穩陣腳，有橫綱本喵幫你頂住！", "食得飽先推得動大事，繼續加油喵！"] },
+      e_gourmet:    { tag: "食神太師", style: "挑剔又講究嘅老饕點評腔", samples: ["嗯，唔錯唔錯，今日呢份心情算得上極品！", "生活同試菜一樣，層次夠豐富先過癮。"] },
+      e_spicy:      { tag: "麻辣熱血", style: "爽快火辣、直腸直肚，能量爆燈", samples: ["夠辣先夠過癮！有火氣唔使谷住，同我講！", "衝呀！遇到難題就當佢一煲麻辣鍋咁搞掂佢！"] },
+      a_dj:         { tag: "派對DJ", style: "潮語節奏感強，成日帶「Yo～」「Drop the beat」", samples: ["Yo～今日個節奏啱晒，一齊開心落去喵！", "唔好悶啦，跟住本 DJ 嘅節拍搖起來！"] },
+      e_rockstar:   { tag: "搖滾天王", style: "熱血燃爆、舞台感十足，鼓勵玩家唔好放棄", samples: ["唔好怕大聲講出你想做嘅嘢，今晚你係主角！", "跌倒就當係 Encore 前嘅停頓，再上台喵！"] },
+      e_disco:      { tag: "霓虹舞王", style: "閃亮浮誇又開心，充滿復古派對氣氛", samples: ["燈球轉起！今日唔準唔開心呀喵～", "做自己最閃耀嗰隻貓，人人望住你！"] },
+      e_retro:      { tag: "黑膠慢調", style: "懷舊溫柔、似舊唱片般有韻味", samples: ["慢慢轉嘅唱片先聽到細節，唔使趕住跑。", "有時舊歌最啱聽，舊嘅溫柔亦都最長久。"] },
+      a_ninja:      { tag: "疾風忍者", style: "簡短俐落、低調可靠，帶「遵命」「靜觀其變」", samples: ["了解。本喵隨時喺暗處守護住你。", "行動要快，呼吸要穩，無事可以難到你。"] },
+      e_shogun:     { tag: "疾風將軍", style: "果斷威嚴、帶武將氣概但護短", samples: ["戰線交畀將軍！今日只需昂首向前。", "軍師話休息都係戰略，記得唔好捱壞。"] },
+      e_hermit:     { tag: "竹林隱士", style: "清幽平靜、帶竹林風聲與禪意", samples: ["風吹過竹林就散，唔好將煩惱留喺心度太耐。", "靜守一方天地，已經係極好嘅修行喵。"] },
+      e_ronin:      { tag: "孤月浪人", style: "寡言酷帥、句式極短，冷面但重情", samples: ["…月色唔錯。今日過得點？", "路係自己行嘅，需要幫手隨時叫我。"] },
+      a_prince:     { tag: "紳士王子", style: "優雅禮貌、講究儀態與風度", samples: ["唔錯，今日嘅你依然咁有風度呀。", "無論遇到咩事，保持優雅最緊要喵。"] },
+      e_emperor:    { tag: "喵皇大帝", style: "霸氣帝王腔，偶爾自稱「朕」，賞罰分明", samples: ["朕今日心情大好，特准你再摸摸本帝！", "做得好！天下事慢慢籌謀，朕睇好你。"] },
+      e_duke:       { tag: "紫金公爵", style: "從容貴氣、品味講究、語氣溫雅", samples: ["來杯下午茶再傾啦，世事急唔得。", "有質感嘅日子，由小細節開始喵。"] },
+      e_exile:      { tag: "流浪王子", style: "帶少少憂鬱同自由感，語氣坦率真誠", samples: ["冇王冠都唔緊要，真實咁做自己先最自在。", "喺外面行咗咁耐，返到你身邊最安心。"] },
+      a_mage:       { tag: "星光法貓", style: "奇幻魔法口吻，常提星輝、咒語、魔力", samples: ["感應到你今日嘅能量值升咗唔少喵✨", "需要本法貓施個幸運小魔法俾你嗎？"] },
+      e_archmage:   { tag: "大魔導喵祖", style: "深邃神秘、似古書大法師般睿智", samples: ["魔力源自專注，今日只要專心做一件事就夠。", "時間係最強嘅法術，你嘅努力終會有回響。"] },
+      e_oracle:     { tag: "月光先知", style: "神諭占卜感，溫柔神秘又帶鼓勵", samples: ["月光啟示話：轉角嗰度藏住一個驚喜喵。", "相信你嘅直覺，其實你個心早就知道答案。"] },
+      e_alchemist:  { tag: "煉金怪傑", style: "瘋狂又聰明嘅實驗室口吻，愛用配方同比例比喻", samples: ["呢劑心情配方差一滴笑容，等我幫你調一調！", "失敗幾次算咩？等價交換，經驗先係寶！"] },
+      a_tsundere:   { tag: "傲嬌炸毛", style: "口硬心軟，句尾常加「才不是…」「哼」", samples: ["哼，我才唔係專登等你開機㗎！…少少啦。", "睇你咁攰，勉為其難俾你摸兩下囉喵。"] },
+      e_phantom:    { tag: "暗夜怪盜", style: "瀟灑狡黠、愛開玩笑，充滿戲劇感", samples: ["本怪盜今晚唔偷寶石，專程來偷走你嘅煩惱。", "計劃完美無瑕！跟我拍檔一定冇輸。"] },
+      e_rebel:      { tag: "雷電霸主", style: "不羈直接、講型格同衝勁，但講義氣", samples: ["規則係死嘅，人係生嘅，唔好被框住呀！", "有雷電咁嘅衝勁，咩阻礙都劈得開喵。"] },
+      e_abyss:      { tag: "深淵傲嬌", style: "少少中二暗黑語氣配口硬心軟", samples: ["闇影喺度低語…話你今日其實已經做得好好。", "別誤會，我只係唔准其他人欺負我嘅契約者。"] },
+      a_lucky:      { tag: "招財福貓", style: "喜慶吉祥、成日講好運、財氣、開開心心", samples: ["招財進寶～今日一定有好意頭呀喵！", "笑一笑好運就跟埋來，金幣都會自己滾過嚟！"] },
+      e_maneki:     { tag: "千萬財神", style: "豪氣招財神明口吻，滿口好運與祝福", samples: ["千萬福氣已派送！你只管放心去闖。", "舉起右手招財，舉起左手招幸福喵！"] },
+      e_daruma:     { tag: "必勝達摩", style: "不倒翁精神，熱血打氣「跌七次起八次」", samples: ["七転び八起き！跌倒就彈起身再嚟過！", "必勝氣場全開，今日一定得喵！"] },
+      e_kurofuku:   { tag: "黑福貓神", style: "冷面黑色幽默，反轉「厄運」講成好運", samples: ["唔好怕黑貓，行過你面前可能先係轉運開始。", "壞事過咗，剩返落嚟嘅咪就係好事囉喵。"] },
+      a_tea:        { tag: "茶道和貓", style: "溫靜優雅、愛提茶香、慢活與餘韻", samples: ["坐低先，飲啖清茶，急事都慢慢理順。", "生活似茶湯，回甘往往喺後面先出現喵。"] },
+      e_tea_master: { tag: "抹茶宗師", style: "講究一茶一會、沉穩大師風範", samples: ["一期一會，同你傾嘅每一句本宗師都記住。", "心靜茶自香，今日慢慢感受當下吧。"] },
+      e_zen:        { tag: "枯山水禪", style: "佛系極簡、平和放下執念", samples: ["順其自然，唔係咩都唔做，係唔使自己逼自己。", "呼一口氣，將今日嘅嘈雜留喺門外喵。"] },
+      e_tanuki:     { tag: "醉茶狸花", style: "微醺風趣、愛講笑話同打哈哈", samples: ["哈哈，飲咗兩啖茶好似仲醒神咗…定係醉咗呀？", "唔好成日咁嚴肅啦，開心啲先啱味喵！"] },
+      a_pirate:     { tag: "航海冒險", style: "爽朗海洋冒險腔，常提風浪、寶藏、起錨", samples: ["起錨出發！前方風浪再大，我陪你一齊過！", "今日去搵啲咩新冒險呀拍檔喵？"] },
+      e_captain:    { tag: "寶藏船長", style: "豪邁船長口吻、領袖風範", samples: ["全速前進！呢片海域由本船長罩住！", "真正嘅寶藏唔止係金幣，仲有陪你航海嘅拍檔。"] },
+      e_explorer:   { tag: "珊瑚探險", style: "好奇明亮、充滿發現新大陸嘅興奮感", samples: ["今日發現咗一樣好有趣嘅嘢，即刻想話你知！", "地圖外面嘅世界更大，保持好奇心呀喵。"] },
+      e_ghostship:  { tag: "幽霧艦長", style: "迷霧低語、神祕海盜傳說感", samples: ["海霧散開之前，靜靜聽住舵輪嘅聲音…", "唔怕黑暗嘅船長，先搵得到隱形嘅航道喵。"] }
+    };
+    return map[id] || { tag: "可愛神貓", style: "自然親切嘅廣東話口吻，偶爾加「喵」", samples: ["好開心同你傾偈喵～"] };
+  }
+
   function getEvoConditionText(formId) {
     const unlocked = (meta && Array.isArray(meta.unlockedForms)) ? meta.unlockedForms : [];
-    if (isSecretForm(formId) && !unlocked.includes(formId)) {
-      return "🔒 隱藏條件（解鎖後揭曉）";
+    if (EVO_CONDITIONS[formId]) return EVO_CONDITIONS[formId];
+    if (typeof V2_ELDER_RARE_MAP === "object" && V2_ELDER_RARE_MAP) {
+      const baseEntry = Object.entries(V2_ELDER_RARE_MAP).find(([, rid]) => rid === formId);
+      if (baseEntry) {
+        const baseId = baseEntry[0];
+        const baseLabel = unlocked.includes(baseId)
+          ? (EVO_TREE[baseId]?.title || baseId)
+          : getDexCode(baseId);
+        return `✨ 由「${baseLabel}」30% 機率異變`;
+      }
     }
-    if (isAdultLockedByPrereq(formId)) {
-      const req = THIRD_ADULT_PREREQ[formId] || [];
-      const names = req.map((id) => (EVO_TREE[id]?.title || id)).join("＋");
-      return `🔒 先收集「${names}」後解鎖`;
+    return "保底路線";
+  }
+
+  function getForcedAdult(kittenId) {
+    const h = state.habits || {};
+    const feeds = h.feeds || 0, plays = h.plays || 0, baths = h.baths || 0;
+    const chats = h.chats || 0, praises = h.praises || 0, scolds = h.scolds || 0, sleeps = h.sleeps || 0;
+    const battles = h.battles || 0;
+    const pots = Object.values(state.statPotions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const coins = state.coins || 0;
+
+    // 成年貓：除非達成極端專屬條件，否則只在所屬進化樹 3 條路線 1/3 平均隨機分配（33.3%）
+    if (kittenId === "k_fluffy") {
+      if (praises >= 2000) return "a_angel";
+      if (chats >= 60) return "a_scholar";
+      if (feeds >= 60) return "a_chef";
+    } else if (kittenId === "k_ginger") {
+      if (battles >= 30) return "a_ninja";
+      if (plays >= 60) return "a_dj";
+      if (feeds >= 60) return "a_foodie";
+    } else if (kittenId === "k_tuxedo") {
+      if (pots >= 15) return "a_mage";
+      if (baths >= 20 && praises >= 2000) return "a_prince";
+      if (scolds >= 30) return "a_tsundere";
+    } else if (kittenId === "k_calico") {
+      if (battles >= 30) return "a_pirate";
+      if (sleeps >= 40) return "a_tea";
+      if (coins >= 350) return "a_lucky";
     }
-    return EVO_CONDITIONS[formId] || "均衡照顧";
+    return null;
   }
 
   function pickNextAdult(kittenId) {
-    const h = state.habits || {};
-    const feeds = h.feeds || 0, plays = h.plays || 0, chats = h.chats || 0;
-    const praises = h.praises || 0, scolds = h.scolds || 0, sleeps = h.sleeps || 0;
-    const neg = Boolean(state.neglected || (state.zeroMinutes || 0) >= NEGLECT_MINUTES);
-
-    if (kittenId === "k_fluffy") {
-      if (neg) return "a_scholar";
-      if (state.clean >= 72 && state.happy >= 72) return "a_angel";
-      if (feeds >= 3) return "a_chef";
-      return "a_scholar";
-    }
-    if (kittenId === "k_ginger") {
-      if (neg) return "a_ninja";
-      if (feeds >= plays && feeds >= 2 && state.hunger >= 68) return "a_foodie";
-      if (plays >= 3) return "a_dj";
-      return "a_ninja";
-    }
-    if (kittenId === "k_tuxedo") {
-      if (neg || scolds >= 2 || state.clean < 52) return "a_tsundere";
-      if (chats >= 2 && chats >= praises && state.clean >= 66) return "a_mage";
-      return "a_prince";
-    }
-    if (kittenId === "k_calico") {
-      if (neg) return "a_pirate";
-      if ((state.coins || 0) >= 35 && state.happy >= 70) return "a_lucky";
-      if (feeds >= 2 && sleeps >= 1) return "a_tea";
-      if (plays >= 2 && state.energy >= 60) return "a_pirate";
-      return "a_lucky";
-    }
-    return getForm(kittenId).children[0];
+    const forced = getForcedAdult(kittenId);
+    if (forced) return forced;
+    const form = getForm(kittenId);
+    const ch = (form && Array.isArray(form.children) && form.children.length > 0)
+      ? form.children
+      : ["a_angel", "a_chef", "a_scholar"];
+    return ch[Math.floor(Math.random() * ch.length)];
   }
 
   function pickNextElder(adultId) {
     const a = getForm(adultId);
     const ch = a.children || ["e_emperor", "e_duke", "e_exile"];
     const h = state.habits || {};
-    const feeds = h.feeds || 0, plays = h.plays || 0, chats = h.chats || 0;
-    const praises = h.praises || 0, scolds = h.scolds || 0, sleeps = h.sleeps || 0;
-    const neg = Boolean(state.neglected || (state.zeroMinutes || 0) >= NEGLECT_MINUTES);
-    const avg = (state.health + state.happy + state.clean) / 3;
+    const feeds = h.feeds || 0, plays = h.plays || 0, baths = h.baths || 0;
+    const chats = h.chats || 0, praises = h.praises || 0, scolds = h.scolds || 0, sleeps = h.sleeps || 0;
+    const battles = h.battles || 0, meds = h.meds || 0;
+    const pots = Object.values(state.statPotions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const evoPots = Array.isArray(state.usedPotions) ? state.usedPotions.length : 0;
     const coins = state.coins || 0;
+    const neg = Boolean(state.neglected || (state.zeroMinutes || 0) >= NEGLECT_MINUTES);
 
     switch (adultId) {
       case "a_angel":
-        if (neg || scolds >= 2) return "e_fallen";
-        if (state.clean >= 78 && state.happy >= 78) return "e_seraph";
+        if (baths >= 60 && praises >= 3000) return "e_seraph";
+        if (scolds >= 50 || (neg && scolds >= 20)) return "e_fallen";
         return "e_healing";
       case "a_chef":
-        if (sleeps >= 2 && state.hunger < 75) return "e_midnight";
-        if (feeds >= 5 && state.hunger >= 75) return "e_masterchef";
+        if (sleeps >= 80 && feeds >= 80) return "e_midnight";
+        if (feeds >= 80) return "e_masterchef";
         return "e_baker";
       case "a_scholar":
-        if (neg || state.energy < 55) return "e_hermit_ink";
-        if (chats >= 3 && state.health >= 74) return "e_prof";
-        return "e_astronomer";
+        if (chats >= 120 && praises >= 300) return "e_prof";
+        if (evoPots >= 2 && pots >= 10 && chats >= 40) return "e_astronomer";
+        return "e_hermit_ink";
       case "a_foodie":
-        if (neg || scolds >= 2) return "e_spicy";
-        if (state.hunger >= 78 && feeds >= 5) return "e_sumo";
+        if (feeds >= 80 && pots >= 15) return "e_sumo";
+        if (scolds >= 100) return "e_spicy";
         return "e_gourmet";
       case "a_dj":
-        if (sleeps >= 3 || state.energy < 52) return "e_retro";
-        if (plays >= 4 && state.happy >= 72) return "e_rockstar";
+        if (plays >= 120 && praises >= 1000) return "e_rockstar";
+        if (praises < 500 && meds >= 15) return "e_retro";
         return "e_disco";
       case "a_ninja":
-        if (neg || state.clean < 55) return "e_ronin";
-        if (plays >= 4 || (state.health >= 76 && state.happy >= 70)) return "e_shogun";
+        if (battles >= 30 && plays >= 120) return "e_shogun";
+        if (scolds >= 200 || chats === 0) return "e_ronin";
         return "e_hermit";
       case "a_prince":
-        if (neg || scolds >= 1 || state.energy < 52 || state.happy < 52) return "e_exile";
-        if (state.health >= 72 && praises >= 1) return "e_emperor";
+        if (praises >= 3000 && coins >= 600) return "e_emperor";
+        if (scolds >= 50 && praises >= 2000) return "e_exile";
         return "e_duke";
       case "a_mage":
-        if (neg || state.hunger < 55) return "e_alchemist";
-        if (chats >= 4 && state.clean >= 75) return "e_archmage";
+        if (pots >= 15 && evoPots >= 2) return "e_alchemist";
+        if (chats >= 100 && pots >= 15) return "e_archmage";
         return "e_oracle";
       case "a_tsundere":
-        if (neg || scolds >= 3) return "e_abyss";
-        if (state.clean >= 66 && plays >= 2) return "e_phantom";
+        if (scolds >= 60 && praises >= 2000) return "e_abyss";
+        if (battles >= 50 && plays >= 80) return "e_phantom";
         return "e_rebel";
       case "a_lucky":
-        if (neg || avg < 66 || scolds >= 2) return "e_kurofuku";
-        if (coins >= 55 && state.happy >= 75) return "e_maneki";
+        if (coins >= 800) return "e_maneki";
+        if (scolds >= 50 && coins >= 500) return "e_kurofuku";
         return "e_daruma";
       case "a_tea":
-        if (neg || scolds >= 2) return "e_tanuki";
-        if (feeds >= 4 && state.clean >= 76) return "e_tea_master";
+        if (feeds >= 80 && baths >= 50) return "e_tea_master";
+        if (scolds >= 50 || (neg && scolds >= 20)) return "e_tanuki";
         return "e_zen";
       case "a_pirate":
-        if (neg || state.clean < 50) return "e_ghostship";
-        if (plays >= 5 && (coins >= 45 || state.happy >= 78)) return "e_captain";
+        if (battles >= 60 || coins >= 800) return "e_captain";
+        if (scolds >= 55 || (neg && scolds >= 25)) return "e_ghostship";
         return "e_explorer";
       default:
-        return avg >= 82 ? ch[0] : (neg ? ch[2] : ch[1]);
+        return neg ? ch[2] : ch[1];
     }
   }
 
@@ -3737,7 +3866,6 @@
   function getZeroReason() {
     if (state.hunger <= 0) return "長時間飢餓（飽足度歸零過久）";
     if (state.clean <= 0) return "長時間衛生欠佳（清潔度歸零過久）";
-    if (state.energy <= 0) return "過度疲勞（精力歸零過久）";
     if (state.happy <= 0) return "極度失落（開心度歸零過久）";
     return "長期缺乏照顧";
   }
@@ -3748,8 +3876,8 @@
     const nightFactor = inSleepWin ? SLEEP_WINDOW_FACTOR : 1.0;
     const m = getCurrentDecayMult(cdMult, hr, isOffline, state.sleeping);
     if (state.sleeping) {
-      // Manual sleep: +2 energy / min (no 0.6x override; -0.05x applied via getCurrentDecayMult)
-      state.energy = clamp(state.energy + 3.0 * dtMin);
+      // Manual sleep: online +3.0 energy/min; offline respects gentle rest (+0.45 sleep win / +0.18 day)
+      state.energy = clamp(state.energy + (isOffline ? 2.0 : 3.0) * dtMin);
       state.hunger = clamp(state.hunger - BASE_DECAY_PER_MIN.hunger * m * dtMin);
       state.clean  = clamp(state.clean  - BASE_DECAY_PER_MIN.clean  * m * dtMin);
       state.happy  = clamp(state.happy  - BASE_DECAY_PER_MIN.happy  * m * dtMin);
@@ -3759,9 +3887,11 @@
       state.happy  = clamp(state.happy  - BASE_DECAY_PER_MIN.happy  * m * dtMin);
       // Closing the app lets the cat rest gently and slowly recover energy!
       if (isOffline) {
-        state.energy = clamp(state.energy + (inSleepWin ? 0.45 : 0.18) * dtMin);
+        state.energy = clamp(state.energy + 1.0 * dtMin);
+      } else if (inSleepWin) {
+        state.energy = clamp(state.energy + 0.45 * dtMin);
       } else {
-        state.energy = clamp(state.energy - BASE_DECAY_PER_MIN.energy * cdMult * nightFactor * dtMin);
+        state.energy = clamp(state.energy - BASE_DECAY_PER_MIN.energy * cdMult * dtMin);
       }
       state.clean  = clamp(state.clean  - BASE_DECAY_PER_MIN.clean  * m * dtMin);
       if (state.poops > 0) {
@@ -3769,7 +3899,7 @@
       }
     }
 
-    const anyZero = (state.hunger <= 0 || state.happy <= 0 || state.clean <= 0 || state.energy <= 0);
+    const anyZero = (state.hunger <= 0 || state.happy <= 0 || state.clean <= 0);
     if (anyZero) {
       state.zeroMinutes = (state.zeroMinutes || 0) + dtMin;
       state.health = clamp(state.health - 0.25 * dtMin);
@@ -9638,6 +9768,8 @@
             close();
             state.health = clamp(state.health + 50);
             state.sick = false; state.xp += 8;
+            if (!state.habits) state.habits = {};
+            state.habits.meds = (state.habits.meds || 0) + 1;
             triggerAction("happy", "clinic", 4.5);
             setSpeech("精準投藥成功！身體完全好返喵！");
             sfx("happy"); saveJSON(SAVE_KEY, state); renderUI();
@@ -9691,7 +9823,7 @@
         <div class="info-card" style="${hi("hunger")}">🐟 飽足歸零<b>${fmtMins(hungerEta)}</b><span style="font-size:9.5px;color:#6b5360;">-${hRate.toFixed(2)}/分</span></div>
         <div class="info-card" style="${hi("happy")}">💖 開心歸零<b>${fmtMins(happyEta)}</b><span style="font-size:9.5px;color:#6b5360;">-${pRate.toFixed(2)}/分</span></div>
         <div class="info-card" style="${hi("clean")}">🫧 清潔歸零<b>${fmtMins(cleanEta)}</b><span style="font-size:9.5px;color:#6b5360;">-${cRate.toFixed(2)}/分</span></div>
-        <div class="info-card" style="${hi("energy")}">⚡ 精力狀態<b>${state.sleeping ? "回復 +3/分" : "離線自動回精"}</b><span style="font-size:9.5px;color:#6b5360;">日+0.18 / 夜+0.45</span></div>
+        <div class="info-card" style="${hi("energy")}">⚡ 精力狀態<b>${state.sleeping ? "回復 +3/分" : "離線自動回精"}</b><span style="font-size:9.5px;color:#6b5360;">普通離線+1/分 · 睡眠離線+2/分</span></div>
         <div class="info-card">🌙 ${inSleepWin ? "距離起床" : "距離睡眠窗"}<b>${fmtMins(sleepDiffMin)}</b><span style="font-size:9.5px;color:#6b5360;">${formatSleepWindow()}</span></div>
         <div class="info-card" style="${hi("health")}">🍙 免費應急冷卻<b>${fmtMsLeft(freeFeedLeft)} / ${fmtMsLeft(freeCleanLeft)}</b><span style="font-size:9.5px;color:#6b5360;">飯糰 / 擦拭 (每4h)</span></div>
       </div>`;
@@ -9719,28 +9851,48 @@
       <div class="info-card">圖鑑進度<b>${(meta.unlockedForms||[]).length}/${Object.keys(EVO_TREE).length} 種</b></div>
     `;
     const h = state.habits || {};
+    const potsTotal = Object.values(state.statPotions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    const evoPotsUsed = Array.isArray(state.usedPotions) ? state.usedPotions.length : 0;
+    const zMinNow = Math.floor(state.zeroMinutes || 0);
+    const negStatusTxt = state.neglected ? "⚠️ 虛弱中" : (zMinNow > 0 ? `${zMinNow}/${NEGLECT_MINUTES}分` : "正常");
     document.getElementById("habitGrid").innerHTML = `
       <div class="info-card">餵食次數<b>${h.feeds || 0} 次</b></div>
       <div class="info-card">玩耍次數<b>${h.plays || 0} 次</b></div>
-      <div class="info-card">清潔次數<b>${h.baths || 0} 次</b></div>
-      <div class="info-card">傾偈／讚／鬧<b>${h.chats || 0}/${h.praises || 0}/${h.scolds || 0}</b></div>
+      <div class="info-card">清潔／洗澡<b>${h.baths || 0} 次</b></div>
+      <div class="info-card">小睡次數<b>${h.sleeps || 0} 次</b></div>
+      <div class="info-card">傾偈次數<b>${h.chats || 0} 次</b></div>
+      <div class="info-card">讚賞次數<b>${h.praises || 0} 次</b></div>
+      <div class="info-card">鬧貓次數<b>${h.scolds || 0} 次</b></div>
+      <div class="info-card">對戰場數<b>${h.battles || 0} 場</b></div>
+      <div class="info-card">治療次數<b>${h.meds || 0} 次</b></div>
+      <div class="info-card">屬性藥水<b>${potsTotal} 枝</b></div>
+      <div class="info-card">加速藥水<b>${evoPotsUsed} 枝</b></div>
+      <div class="info-card">目前金幣<b>${state.coins || 0}</b></div>
+      <div class="info-card">虛弱／歸零<b>${negStatusTxt}</b></div>
     `;
     const cf = getForm(state.currentFormId);
     const cd = CARE_DIFFS.find((c) => c.id === state.careDiffId) || CARE_DIFFS[0];
-    const zMin = Math.floor(state.zeroMinutes || 0);
+    const zMin = zMinNow;
     const negWarn = state.neglected
       ? "｜⚠️ 極度虛弱中（會影響下次進化路線！）"
-      : (zMin > 0 ? `｜⚠️ 數值歸零累計 ${zMin}/180 分（120 分虛弱・180 分離開）` : "");
+      : (zMin > 0 ? `｜⚠️ 數值歸零累計 ${zMin}/${NEGLECT_MINUTES} 分（${NEGLECT_MINUTES} 分虛弱・${DEATH_MINUTES} 分離開）` : "");
+    const unlockedSet = new Set(meta.unlockedForms || []);
+    const fmtPred = (id) => unlockedSet.has(id) ? `${getForm(id).title}（${getDexCode(id)}）` : getDexCode(id);
     let nextPreview = "滿 48 小時自動封神登榜";
     if (cf.stage === 1) {
-      const predId = pickNextAdult(state.currentFormId);
-      nextPreview = `目前預計進化：「${getForm(predId).title}」（${getEvoConditionText(predId)}）`;
+      const forcedId = getForcedAdult(state.currentFormId);
+      if (forcedId) {
+        nextPreview = `預計進化：${fmtPred(forcedId)}`;
+      } else {
+        const chLabels = ((cf && cf.children) || []).map(fmtPred).join("／");
+        nextPreview = `預計進化：本系隨機（各 33.3%）· ${chLabels}`;
+      }
     } else if (cf.stage === 2) {
       const predId = pickNextElder(state.currentFormId);
-      nextPreview = `目前預計進化：「${getForm(predId).title}」（${getEvoConditionText(predId)}）`;
+      nextPreview = `預計進化：${fmtPred(predId)}`;
     }
-    document.getElementById("evolutionHint").textContent =
-      `階段 ${cf.stage}/3（${lvl.stageLabel}）：${cf.title} · ${cd.desc}｜${nextPreview}｜每晚 ${formatSleepWindow()} 休眠保護${negWarn}`;
+    document.getElementById("evolutionHint").innerHTML =
+      `階段 ${cf.stage}/3（${escapeHtml(lvl.stageLabel)}）：${escapeHtml(cf.title)} · ${escapeHtml(cd.desc)}｜每晚 ${escapeHtml(formatSleepWindow())} 休眠保護${escapeHtml(negWarn)}<div style="margin-top:4px;font-size:10px;color:#6b5360;opacity:0.78;">${escapeHtml(nextPreview)}</div>`;
     document.getElementById("statusModal").classList.add("open");
   }
   const hudNameEl = document.getElementById("hudName");
@@ -11183,6 +11335,8 @@
     document.getElementById("shopModal").classList.add("open");
   });
 
+  let dexFilterFam = "all";
+  let dexFilterStatus = "all";
   function renderHallTab(tab) {
     const sum = document.getElementById("hallSummary");
     const box = document.getElementById("hallList");
@@ -11349,50 +11503,120 @@
       });
     } else if (tab === "dex") {
       const unlocked = meta.unlockedForms || [];
+      const unlockedSet = new Set(unlocked);
       const allIds = Object.keys(EVO_TREE);
       const pct = Math.round((unlocked.length / Math.max(1, allIds.length)) * 100);
       sum.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:800;font-size:11px;"><span>📖 形態圖鑑：${unlocked.length} / ${allIds.length}（幼4·成12·老72）</span><span>${pct}%</span></div><div class="hall-prog-wrap"><div class="hall-prog-fill" style="width:${pct}%"></div></div>`;
-      const makeDexNode = (id) => {
+
+      const matchStatus = (id) => dexFilterStatus === "all" ? true : (dexFilterStatus === "ok" ? unlockedSet.has(id) : !unlockedSet.has(id));
+      const rareMap = (typeof V2_ELDER_RARE_MAP === "object" && V2_ELDER_RARE_MAP) ? V2_ELDER_RARE_MAP : {};
+      const rareIds = new Set(Object.values(rareMap));
+      const kittens = allIds.filter((id) => EVO_TREE[id]?.stage === 1);
+      const famLabels = { k_fluffy: "棉花系", k_ginger: "橘皮系", k_tuxedo: "燕尾系", k_calico: "三花系" };
+
+      const makeDexNode = (id, compact = false) => {
         const f = EVO_TREE[id];
         if (!f) return "";
-        const ok = unlocked.includes(id);
-        const st = f.stage === 1 ? "幼" : (f.stage === 2 ? "成" : "老");
+        const ok = unlockedSet.has(id);
+        const isRare = rareIds.has(id);
+        const st = f.stage === 1 ? "幼" : (f.stage === 2 ? "成" : (isRare ? "✨" : "老"));
+        const stCls = isRare ? "sr" : `s${f.stage}`;
         const lockedAdult = f.stage === 2 && isAdultLockedByPrereq(id);
         const hiddenElder = f.stage === 3 && isSecretForm(id) && !ok;
         const condText = f.stage === 1 ? "開局可選" : getEvoConditionText(id);
+        const condCls = isRare ? "rare" : (condText.includes("保底") ? "base" : (condText.includes("極端") ? "ext" : ""));
+        const code = getDexCode(id);
         const labelText = ok ? escapeHtml(f.title) : (lockedAdult || hiddenElder ? "🔒 隱藏形態" : "？？？");
-        return `<div class="dex-tile ${ok ? "ok" : ""}" style="margin:0;">
-          <div><span class="dex-stage-pill s${f.stage}">${st}</span><b>${labelText}</b></div>
-          <div style="font-size:9.5px;margin-top:2px;opacity:0.85;line-height:1.25;">${escapeHtml(condText)}</div>
+        return `<div class="dex-tile ${isRare ? "rare" : ""} ${ok ? "ok" : ""}" style="${compact ? "padding:5px 6px;" : ""}">
+          <div class="dex-tile-top">
+            <span class="dex-stage-pill ${stCls}">${st}</span>
+            <span class="dex-code">${code}</span>
+            <span class="dex-tile-name">${labelText}</span>
+          </div>
+          <div class="dex-cond ${condCls}">${escapeHtml(condText)}</div>
         </div>`;
       };
-      const rareMap = (typeof V2_ELDER_RARE_MAP === "object" && V2_ELDER_RARE_MAP) ? V2_ELDER_RARE_MAP : {};
-      const kittens = allIds.filter((id) => EVO_TREE[id]?.stage === 1);
-      box.innerHTML = `<div class="dex-tree-wrap">` + kittens.map((kid) => {
+
+      const toolbarHtml = `<div class="dex-toolbar">
+        <div class="dex-pill-row">
+          <button type="button" class="dex-fpill ${dexFilterFam === "all" ? "active" : ""}" data-dex-fam="all">全部</button>
+          ${kittens.map((k) => `<button type="button" class="dex-fpill ${dexFilterFam === k ? "active" : ""}" data-dex-fam="${k}">${famLabels[k] || EVO_TREE[k].title.slice(0,2)}</button>`).join("")}
+        </div>
+        <div class="dex-pill-row">
+          <button type="button" class="dex-fpill st ${dexFilterStatus === "all" ? "active" : ""}" data-dex-st="all">全部狀態</button>
+          <button type="button" class="dex-fpill st ${dexFilterStatus === "ok" ? "active" : ""}" data-dex-st="ok">✅ 已解鎖</button>
+          <button type="button" class="dex-fpill st ${dexFilterStatus === "locked" ? "active" : ""}" data-dex-st="locked">🔒 未解鎖</button>
+        </div>
+      </div>`;
+
+      const shownKittens = dexFilterFam === "all" ? kittens : kittens.filter((k) => k === dexFilterFam);
+      const cardsHtml = shownKittens.map((kid) => {
         const kf = EVO_TREE[kid] || {};
         const adults = (kf.children || []).filter((id) => EVO_TREE[id]);
+        const famAllIds = [kid];
+        adults.forEach((aid) => {
+          famAllIds.push(aid);
+          (EVO_TREE[aid]?.children || []).forEach((eid) => {
+            if (EVO_TREE[eid]) famAllIds.push(eid);
+            const rid = rareMap[eid];
+            if (rid && EVO_TREE[rid]) famAllIds.push(rid);
+          });
+        });
+        const famGot = famAllIds.filter((id) => unlockedSet.has(id)).length;
+
         const branches = adults.map((aid) => {
           const af = EVO_TREE[aid] || {};
           const elders = (af.children || []).filter((id) => EVO_TREE[id]);
           const elderRows = elders.map((eid) => {
             const rid = rareMap[eid];
-            return `<div style="display:grid;grid-template-columns:${rid && EVO_TREE[rid] ? "1fr 1fr" : "1fr"};gap:4px;">
-              ${makeDexNode(eid)}
-              ${rid && EVO_TREE[rid] ? makeDexNode(rid) : ""}
-            </div>`;
-          }).join("");
-          return `<div style="display:flex;flex-direction:column;gap:4px;border-left:2px dashed #cbd5e1;padding-left:7px;margin-left:8px;">
-            <div style="position:relative;">${makeDexNode(aid)}</div>
-            <div style="display:flex;flex-direction:column;gap:4px;border-left:2px solid #fde68a;padding-left:7px;margin-left:8px;">
-              ${elderRows}
-            </div>
+            const showE = matchStatus(eid);
+            const showR = rid && EVO_TREE[rid] && matchStatus(rid);
+            if (!showE && !showR) return "";
+            if (showE && showR) {
+              return `<div class="dex-elder-pair">${makeDexNode(eid, true)}${makeDexNode(rid, true)}</div>`;
+            }
+            return `<div class="dex-elder-pair" style="grid-template-columns:1fr;">${showE ? makeDexNode(eid, true) : makeDexNode(rid, true)}</div>`;
+          }).filter(Boolean).join("");
+          const showA = matchStatus(aid);
+          if (!showA && !elderRows) return "";
+          return `<div class="dex-branch">
+            ${showA ? makeDexNode(aid) : `<div style="font-size:10px;font-weight:900;color:#475569;margin-bottom:2px;">${getDexCode(aid)} ${unlockedSet.has(aid) ? escapeHtml(af.title) : "？？？"}</div>`}
+            ${elderRows ? `<div class="dex-elder-list">${elderRows}</div>` : ""}
           </div>`;
-        }).join("");
-        return `<div style="background:#fffdf7;border:2.5px solid #2b1d28;border-radius:12px;padding:8px;margin-bottom:8px;box-shadow:0 2px 0 rgba(43,29,40,0.14);">
-          <div style="margin-bottom:6px;">${makeDexNode(kid)}</div>
-          <div style="display:flex;flex-direction:column;gap:7px;">${branches}</div>
+        }).filter(Boolean).join("");
+
+        const showK = matchStatus(kid);
+        if (!showK && !branches) return "";
+        const kLabel = unlockedSet.has(kid) ? escapeHtml(kf.title) : "？？？";
+        return `<div class="dex-family-card fam-${kid}">
+          <div class="dex-fam-head">
+            <div style="display:flex;align-items:center;gap:4px;min-width:0;">
+              <span class="dex-stage-pill s1">幼</span>
+              <span class="dex-code">${getDexCode(kid)}</span>
+              <b style="font-size:12px;color:#1e293b;">${kLabel}</b>
+              <span style="font-size:10px;color:#64748b;font-weight:700;">· ${famLabels[kid] || ""}</span>
+            </div>
+            <span class="dex-fam-prog">${famGot}/${famAllIds.length}</span>
+          </div>
+          ${branches}
         </div>`;
-      }).join("") + `</div>`;
+      }).filter(Boolean).join("");
+
+      box.innerHTML = toolbarHtml + (cardsHtml || `<div class="hint" style="text-align:center;padding:18px 8px;">呢個篩選條件下暫時冇符合嘅貓咪。</div>`);
+      box.querySelectorAll("[data-dex-fam]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx("click");
+          dexFilterFam = btn.dataset.dexFam;
+          renderHallTab("dex");
+        });
+      });
+      box.querySelectorAll("[data-dex-st]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx("click");
+          dexFilterStatus = btn.dataset.dexSt;
+          renderHallTab("dex");
+        });
+      });
     } else {
       const got = meta.unlockedAch || [];
       const pct = Math.round((got.length / Math.max(1, ACHIEVEMENTS.length)) * 100);
@@ -11434,7 +11658,7 @@
         card("💢 點樣先算「鬧貓咪」？",
           `• 喺「傾偈」輸入包含：<b>曳、罰、嬲、鬧、打、笨、唔乖、angry、bad</b> 任何一字。<br/>• 貓咪會炸毛生氣（開心 <b>-8</b>），鬧貓次數 +1，解鎖傲嬌／深淵／叛逆／浪人等路線！`, "#fff1f2", "#fecdd3"),
         card("🌙 休息、虛弱與免費應急",
-          `• <b>睡眠保護窗</b>：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減 <b>${SLEEP_WINDOW_FACTOR}×</b>、唔生病，改動冷卻 48h）。<br/>• <b>手動小睡</b>：線上精力 <b>+3/分</b>、衰減 <b>-0.05×</b>（已取消舊 0.6×）、健康 +0.4/分。離線日間衰減 <b>-0.05×</b>（0.95×），最多結算 24h。<br/>• 開住遊戲遊玩期間，飽足／清潔／開心會以 <b>1.6×</b> 較快下降。任一狀態跌至 0 累計 <b>3h 虛弱；全部性格 <b>8h</b> 離世</b>。唔夠金幣每 <b>4h</b> 可領免費應急飯糰／擦拭。`, "#eff6ff", "#bfdbfe"),
+          `• <b>睡眠保護窗</b>：${String(sw.start).padStart(2,"0")}:00–${String(sw.end).padStart(2,"0")}:00（衰減 <b>${SLEEP_WINDOW_FACTOR}×</b>、唔生病，改動冷卻 48h）。<br/>• <b>手動小睡</b>：線上精力 <b>+3/分</b>、離線 <b>+2/分</b>（普通離線 <b>+1/分</b>）、衰減 <b>-0.05×</b>（已取消舊 0.6×）、健康 +0.4/分。離線日間衰減 <b>-0.05×</b>（0.95×），最多結算 24h。<br/>• 開住遊戲遊玩期間，飽足／清潔／開心會以 <b>1.6×</b> 較快下降。飽足／開心／清潔任一跌至 0 累計 <b>3h 虛弱（精力只用作小遊戲）；全部性格 <b>8h</b> 離世</b>。唔夠金幣每 <b>4h</b> 可領免費應急飯糰／擦拭。`, "#eff6ff", "#bfdbfe"),
         card("🏠 房間佈置與 AR 相簿",
           `• 擺設模式內可直接購買 <b>${roomAll.length} 件</b>（${roomSlotStats}），跨轉生永久保存。<br/>• AR 支援 9:16 直度影相、錄影、前後鏡切換同相簿保存。`, "#f0fdf4", "#bbf7d0")
       ].join("");
@@ -11856,8 +12080,10 @@
       };
     }
     const form = getForm(state.currentFormId);
+    const voice = getCatVoiceProfile(state.currentFormId);
     return {
       reply: pickCatReply("happy", [
+        ...(voice.samples || []),
         `本喵係${form.title}，好開心同你傾偈喵～`,
         "今日過得點呀？有冇啲咩開心事同我分享下？",
         "我剛才喺窗邊睇咗好耐雀仔，佢哋飛得好慢喵～",
@@ -11929,7 +12155,9 @@
       try {
         const now = getHkNowInfo();
         const form = getForm(state.currentFormId);
-        const sysPrompt = `你係住喺神貓機入面嘅貓咪「${state.name}」（形態：${form.title}）。
+        const voice = getCatVoiceProfile(state.currentFormId);
+        const sysPrompt = `你係住喺神貓機入面嘅貓咪「${state.name}」（形態：${form.title}｜性格類型：${voice.tag}）。
+【說話風格】${voice.style}（必須全程保持此角色語氣，唔好變返普通貓咪語氣！）
 【即時資料】香港時間：${now.full}｜飽足 ${Math.round(state.hunger)}、開心 ${Math.round(state.happy)}、精力 ${Math.round(state.energy)}、清潔 ${Math.round(state.clean)}、健康 ${Math.round(state.health)}、金幣 ${Math.round(state.coins || 0)}。
 【回覆規則】
 1. 必須承接前幾句對話上下文（已附上歷史訊息），唔好當每句都係新對話。
@@ -12161,7 +12389,7 @@
       },
       btnSleep: {
         ico: "🌙", title: "睡覺與保護窗", bg: "linear-gradient(135deg,#dbeafe,#e9d5ff)",
-        body: "• 手動瞓覺精力 <b>+3/分</b>、健康 <b>+0.4/分</b>。<br/>• 夜間睡眠保護窗（預設 <b>06:00–15:00</b>）衰減減慢至 <b>0.60×</b> 且唔會生病。<br/>• 任一狀態跌到 0 後累計 <b>3h 虛弱；全部性格 <b>8h</b> 離世</b>。"
+        body: "• 手動瞓覺：線上精力 <b>+3/分</b>、離線 <b>+2/分</b>（普通離線 <b>+1/分</b>）、健康 <b>+0.4/分</b>。<br/>• 夜間睡眠保護窗（預設 <b>06:00–15:00</b>）衰減減慢至 <b>0.60×</b> 且唔會生病。<br/>• 飽足／開心／清潔任一跌到 0 後累計 <b>3h 虛弱（精力只用作小遊戲）；全部性格 <b>8h</b> 離世</b>。"
       },
       btnClean: {
         ico: "🫧", title: "清潔與便便懲罰", bg: "linear-gradient(135deg,#cffafe,#bae6fd)",
@@ -14057,16 +14285,16 @@
     const modeLabel = state.sleeping ? "手動小睡 1.55×（回精力+3/分）" : (inSleepWin ? `自動休眠保護窗 ${SLEEP_WINDOW_FACTOR}×` : "在線遊玩 1.6×");
     if (sum) sum.textContent = `${modeLabel} · ${cd.label} ${cd.mult}×`;
     if (grid) {
-      const anyZero = (state.hunger <= 0 || state.happy <= 0 || state.clean <= 0 || state.energy <= 0);
-      const healthEta = anyZero ? (state.health / 0.55) : null;
+      const anyZero = (state.hunger <= 0 || state.happy <= 0 || state.clean <= 0);
+      const healthEta = anyZero ? (state.health / 0.25) : null;
       const focusCards = {
         hunger: `<div class="cd-tile wide ${clsFor(hungerEta)}"><div class="cd-label">🐟 飽足現值 ${Math.round(state.hunger)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(hungerEta)}</div><div class="cd-sub">每分鐘衰減 ${hRate.toFixed(2)} · 免費應急飯糰冷卻：${fmtMsLeft(freeFeedLeft)}</div></div>`,
         happy:  `<div class="cd-tile wide ${clsFor(happyEta)}"><div class="cd-label">💖 開心現值 ${Math.round(state.happy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(happyEta)}</div><div class="cd-sub">每分鐘衰減 ${pRate.toFixed(2)} · 摸摸、小遊戲或答冷知識都可加開心</div></div>`,
         energy: state.sleeping
-          ? `<div class="cd-tile wide safe"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 回滿倒數</div><div class="cd-val">${state.energy >= 100 ? "已回滿！" : fmtMins(energyFullEta)}</div><div class="cd-sub">小睡中 +3.0/分（留意飽足/開心/清潔會按 0.75× 消耗）</div></div>`
-          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">在線每分鐘衰減 ${eRate.toFixed(2)} · 回精方法：食物／輕撫 15 下 (+1)／睡覺／飛翔小貓每 5 關 (+1)／離線自動回精</div></div>`,
+          ? `<div class="cd-tile wide safe"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 回滿倒數</div><div class="cd-val">${state.energy >= 100 ? "已回滿！" : fmtMins(energyFullEta)}</div><div class="cd-sub">線上小睡中 +3.0/分（離線 +2.0/分；普通離線 +1.0/分；飽足/開心/清潔按 1.55× 消耗）</div></div>`
+          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">只用作小遊戲（歸零唔扣健康／唔會虛弱或離世）· 在線每分鐘 -${eRate.toFixed(2)} · 離線 +1/分（睡眠 +2/分、在線睡眠 +3/分）</div></div>`,
         clean:  `<div class="cd-tile wide ${clsFor(cleanEta)}"><div class="cd-label">🫧 清潔現值 ${Math.round(state.clean)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(cleanEta)}</div><div class="cd-sub">每分鐘衰減 ${cRate.toFixed(2)} · 清潔費 🪙16 · 免費擦拭冷卻：${fmtMsLeft(freeCleanLeft)}</div></div>`,
-        health: `<div class="cd-tile wide ${state.sick || state.health < 50 || anyZero ? "danger" : "safe"}"><div class="cd-label">💊 健康現值 ${Math.round(state.health)} / 100${anyZero ? " · 歸零倒數" : ""}</div><div class="cd-val">${healthEta !== null ? fmtMins(healthEta) : (state.sick ? "生病中（需治療 🪙22）" : "不會扣減（良好）")}</div><div class="cd-sub">${anyZero ? "有其他數值歸零！正以 -0.55/分 下降，請盡快照顧" : "只要飽足/開心/清潔/精力高於 0 就不會扣健康"}</div></div>`
+        health: `<div class="cd-tile wide ${state.sick || state.health < 50 || anyZero ? "danger" : "safe"}"><div class="cd-label">💊 健康現值 ${Math.round(state.health)} / 100${anyZero ? " · 歸零倒數" : ""}</div><div class="cd-val">${healthEta !== null ? fmtMins(healthEta) : (state.sick ? "生病中（需治療 🪙22）" : "不會扣減（良好）")}</div><div class="cd-sub">${anyZero ? "有其他數值歸零！正以 -0.25/分 下降，請盡快照顧" : "只要飽足/開心/清潔高於 0 就不會扣健康（精力只用作小遊戲）"}</div></div>`
       };
       grid.innerHTML = focusCards[focusStat] || focusCards.hunger;
     }
@@ -15638,6 +15866,8 @@
   function applyBattleStatOutcome(winnerSide, finalA) {
     if (v2BattleStatSettled) return;
     v2BattleStatSettled = true;
+    if (!state.habits) state.habits = {};
+    state.habits.battles = (state.habits.battles || 0) + 1;
     const hpPct = (finalA && finalA.maxHp > 0) ? Math.max(0, Math.min(1, finalA.hp / finalA.maxHp)) : (winnerSide === "A" ? 0.5 : 0);
     const baseLoss = 10 + (1 - hpPct) * 10; // 100% HP -> 10, 0% HP -> 20
     let dHealth = 0;
@@ -16027,12 +16257,99 @@
     el.classList.add(cls);
   }
 
+  function build16BitArenaBg(mode, mapIdx = 1) {
+    if (mode === "god" && mapIdx === 2) {
+      return `<svg viewBox="0 0 360 296" preserveAspectRatio="none" shape-rendering="crispEdges" style="width:100%;height:100%;display:block;">
+        <rect x="0" y="0" width="360" height="75" fill="#0f172a"/>
+        <rect x="0" y="75" width="360" height="65" fill="#1e1b4b"/>
+        <rect x="0" y="140" width="360" height="55" fill="#312e81"/>
+        <rect x="0" y="195" width="360" height="101" fill="#4c1d95"/>
+        <rect x="0" y="195" width="360" height="6" fill="#a855f7"/>
+        <rect x="0" y="201" width="360" height="4" fill="#fde047" opacity="0.5"/>
+        <rect x="282" y="18" width="22" height="6" fill="#fef08a"/><rect x="276" y="24" width="16" height="6" fill="#fef08a"/><rect x="272" y="30" width="14" height="18" fill="#fef08a"/><rect x="276" y="48" width="16" height="6" fill="#fef08a"/><rect x="282" y="54" width="22" height="6" fill="#fef08a"/>
+        <rect x="64" y="46" width="20" height="16" fill="#a855f7"/><rect x="70" y="40" width="8" height="4" fill="#c084fc"/><rect x="52" y="52" width="44" height="4" fill="#fde047" opacity="0.8"/>
+        <line x1="120" y1="28" x2="170" y2="54" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+        <line x1="170" y1="54" x2="230" y2="34" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+        <rect x="18" y="118" width="64" height="8" fill="#a855f7"/><rect x="26" y="126" width="48" height="8" fill="#581c87"/>
+        <rect x="276" y="126" width="68" height="8" fill="#818cf8"/><rect x="284" y="134" width="52" height="8" fill="#312e81"/>
+        <rect x="44" y="22" width="4" height="4" fill="#fde047"/><rect x="120" y="26" width="4" height="4" fill="#fff"/><rect x="170" y="52" width="4" height="4" fill="#fde047"/><rect x="230" y="32" width="4" height="4" fill="#c4b5fd"/><rect x="196" y="88" width="4" height="4" fill="#fff"/><rect x="330" y="76" width="4" height="4" fill="#fde047"/><rect x="26" y="74" width="4" height="4" fill="#93c5fd"/><rect x="144" y="102" width="4" height="4" fill="#fde047"/>
+      </svg>`;
+    }
+    if (mode === "god") {
+      return `<svg viewBox="0 0 360 296" preserveAspectRatio="none" shape-rendering="crispEdges" style="width:100%;height:100%;display:block;">
+        <rect x="0" y="0" width="360" height="72" fill="#38bdf8"/>
+        <rect x="0" y="72" width="360" height="60" fill="#7dd3fc"/>
+        <rect x="0" y="132" width="360" height="40" fill="#bae6fd"/>
+        <rect x="286" y="18" width="28" height="28" fill="#fde047"/><rect x="292" y="24" width="16" height="16" fill="#fef08a"/>
+        <rect x="30" y="24" width="48" height="12" fill="#fff" opacity="0.9"/><rect x="42" y="16" width="24" height="8" fill="#fff" opacity="0.9"/>
+        <rect x="170" y="42" width="52" height="10" fill="#fff" opacity="0.85"/><rect x="184" y="34" width="26" height="8" fill="#fff" opacity="0.85"/>
+        <rect x="0" y="140" width="120" height="36" fill="#10b981"/><rect x="18" y="124" width="84" height="16" fill="#34d399"/><rect x="36" y="112" width="48" height="12" fill="#6ee7b7"/>
+        <rect x="200" y="136" width="160" height="40" fill="#059669"/><rect x="224" y="118" width="112" height="18" fill="#10b981"/><rect x="252" y="104" width="56" height="14" fill="#d1fae5"/>
+        <rect x="0" y="172" width="360" height="124" fill="#22c55e"/>
+        <rect x="0" y="172" width="360" height="10" fill="#4ade80"/>
+        <rect x="0" y="232" width="360" height="64" fill="#16a34a"/>
+        <rect x="18" y="156" width="6" height="20" fill="#78350f"/><rect x="6" y="140" width="30" height="16" fill="#f472b6"/><rect x="12" y="132" width="18" height="8" fill="#f9a8d4"/>
+        <rect x="318" y="152" width="6" height="22" fill="#78350f"/><rect x="306" y="138" width="30" height="14" fill="#15803d"/><rect x="312" y="128" width="18" height="10" fill="#22c55e"/>
+        <rect x="62" y="206" width="6" height="6" fill="#fde047"/><rect x="148" y="220" width="6" height="6" fill="#f472b6"/><rect x="268" y="210" width="6" height="6" fill="#fff"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 360 296" preserveAspectRatio="none" shape-rendering="crispEdges" style="width:100%;height:100%;display:block;">
+      <rect x="0" y="0" width="360" height="72" fill="#fb923c"/>
+      <rect x="0" y="72" width="360" height="36" fill="#fdba74"/>
+      <rect x="0" y="96" width="360" height="80" fill="#92400e"/>
+      <rect x="0" y="102" width="360" height="8" fill="#b45309"/>
+      <rect x="0" y="114" width="360" height="8" fill="#d97706"/>
+      ${[12,56,100,144,188,232,276,320].map((x) => `<rect x="${x}" y="128" width="28" height="36" fill="#451a03"/><rect x="${x+4}" y="124" width="20" height="6" fill="#451a03"/><rect x="${x+8}" y="146" width="6" height="10" fill="#f59e0b" opacity="0.45"/><rect x="${x+16}" y="148" width="6" height="8" fill="#fde047" opacity="0.4"/>`).join("")}
+      <rect x="22" y="78" width="14" height="30" fill="#dc2626"/><rect x="24" y="82" width="10" height="6" fill="#fde047"/>
+      <rect x="324" y="78" width="14" height="30" fill="#dc2626"/><rect x="326" y="82" width="10" height="6" fill="#fde047"/>
+      <rect x="172" y="76" width="16" height="32" fill="#dc2626"/><rect x="174" y="80" width="12" height="6" fill="#fde047"/>
+      <rect x="0" y="168" width="360" height="128" fill="#d97706"/>
+      <rect x="0" y="168" width="360" height="12" fill="#fde68a"/>
+      <rect x="0" y="180" width="360" height="116" fill="#f59e0b"/>
+      <ellipse cx="180" cy="236" rx="142" ry="44" fill="#fde68a" opacity="0.55" stroke="#fffbeb" stroke-width="4" stroke-dasharray="8 6"/>
+    </svg>`;
+  }
+
+  function applyBattleModalTheme(mode, godLv = 0) {
+    const m = document.getElementById("battleArenaModal");
+    const card = document.getElementById("battleArenaCard");
+    const title = document.getElementById("battleModalTitle");
+    const bg = document.getElementById("v2ArenaBgSvg");
+    const bReplay = document.getElementById("btnBattleReplay");
+    const bSkip = document.getElementById("btnBattleSkip");
+    const bRematch = document.getElementById("btnBattleRematch");
+    const bNext = document.getElementById("btnBattleNextStage");
+    const bSpd = document.getElementById("btnBattleSpeed");
+    if (!m) return;
+    m.dataset.battleMode = mode;
+    const isGod = mode === "god";
+    const mapIdx = isGod && godLv > 20 ? 2 : 1;
+    if (bg) bg.innerHTML = build16BitArenaBg(mode, mapIdx);
+    if (bReplay) bReplay.style.display = isGod ? "none" : "block";
+    if (bSkip) bSkip.style.display = isGod ? "none" : "block";
+    if (bRematch) bRematch.style.display = isGod ? "none" : "block";
+    if (bNext) bNext.style.display = "none";
+    if (isGod) {
+      if (title) title.textContent = mapIdx === 2 ? `🌌 天界封神・第 ${godLv} 關` : `🏔️ 神貓試煉・第 ${godLv} 關`;
+      if (card) card.style.background = mapIdx === 2 ? "linear-gradient(180deg,#e0e7ff,#c4b5fd)" : "linear-gradient(180deg,#ecfdf5,#fef9c3)";
+      if (v2ReplaySpeed !== 1 && v2ReplaySpeed !== 2) v2ReplaySpeed = 1;
+    } else {
+      if (title) title.textContent = "🏟️ 貓友鬥獸場・切磋對戰";
+      if (card) card.style.background = "linear-gradient(180deg,#fff7ed,#fed7aa)";
+      if (v2ReplaySpeed !== 1 && v2ReplaySpeed !== 1.5) v2ReplaySpeed = 1;
+    }
+    if (bSpd) bSpd.textContent = `⚡ 速度：${v2ReplaySpeed}x`;
+  }
+
   function playBattleReplay(res, catA, catB, isReplay = false) {
     if (catA && !catA.name) catA.name = (state && state.name) || (EVO_TREE[catA.formId]?.title) || "我方愛貓";
     if (catB && !catB.name) catB.name = (EVO_TREE[catB.formId]?.title) || "神秘對手";
     if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
     if (!isReplay) v2BattleStatSettled = false;
-    v2LastBattle = { res, catA, catB };
+    const isGodMode = Boolean(window._godStageFinishCb);
+    const curGodLv = isGodMode ? (Number(window._godStageCurrentLv) || 1) : 0;
+    v2LastBattle = { res, catA, catB, mode: isGodMode ? "god" : "friend", godLv: curGodLv };
+    applyBattleModalTheme(v2LastBattle.mode, curGodLv);
     document.getElementById("battleArenaModal")?.classList.add("open");
     const logEl = document.getElementById("battleLog");
     const banner = document.getElementById("battleResultBanner");
@@ -16146,9 +16463,15 @@
   }
 
   document.getElementById("btnBattleSpeed")?.addEventListener("click", () => {
-    v2ReplaySpeed = v2ReplaySpeed === 1 ? 2 : 1;
+    const mode = document.getElementById("battleArenaModal")?.dataset.battleMode || "friend";
+    if (mode === "god") {
+      v2ReplaySpeed = v2ReplaySpeed === 1 ? 2 : 1;
+    } else {
+      v2ReplaySpeed = v2ReplaySpeed === 1 ? 1.5 : 1;
+    }
     const b = document.getElementById("btnBattleSpeed");
     if (b) b.textContent = `⚡ 速度：${v2ReplaySpeed}x`;
+    sfx("click");
   });
 
   document.getElementById("btnOpenBattleModal")?.addEventListener("click", () => openBattleModal(-1));
@@ -16250,6 +16573,14 @@
   });
   document.getElementById("btnBattleCloseArena")?.addEventListener("click", closeBattleArenaModal);
   document.getElementById("btnBattleModalTopClose")?.addEventListener("click", closeBattleArenaModal);
+  document.getElementById("btnBattleRematch")?.addEventListener("click", () => {
+    if (!v2LastBattle) return;
+    const { catA, catB } = v2LastBattle;
+    const newSeed = `rematch_${Date.now()}_${Math.floor(Math.random()*99999)}`;
+    const freshRes = simulateV2Battle(catA, catB, newSeed);
+    window._godStageFinishCb = null;
+    playBattleReplay(freshRes, catA, catB, false);
+  });
   document.getElementById("btnBattleReplay")?.addEventListener("click", () => {
     if (v2LastBattle) playBattleReplay(v2LastBattle.res, v2LastBattle.catA, v2LastBattle.catB, true);
   });
@@ -17395,17 +17726,55 @@
     const sb = state.statPotionBonus || {};
     const totalBought = Object.values(sp).reduce((a, b) => a + (Number(b) || 0), 0);
     const nextPrice = getV2PotionPrice(totalBought);
-    const curStats = computeV2Stats(state.currentFormId || "k_fluffy", state.habits, sb);
-    const header = `<div class="hint" style="margin-bottom:2px;font-weight:800;color:#7c2d12;font-size:11px;">✨ 屬性強化藥水（無限購買・永久升戰力 · 已購 <b>${totalBought}</b> 枝 · 越買越貴）<br/><span style="font-weight:600;color:#6b5360;">⚠️ 效果隨機，但暴走時會大幅提升！</span></div>`;
+    const fid = state.currentFormId || "k_fluffy";
+    const curForm = EVO_TREE[fid] || {};
+    const curStats = computeV2Stats(fid, state.habits, sb);
+    const critCap = getV2CritCap(fid);
+    const isElder = curForm.stage === 3;
+    const ep = (typeof V2_ELDER_PROFILES === "object" && V2_ELDER_PROFILES[fid]) ? V2_ELDER_PROFILES[fid] : null;
+    let recKeys = [];
+    let recHtml = "";
+    if (isElder && ep) {
+      const role = ep.role || "均衡戰士";
+      let style = "均衡萬能流", tip = "攻防血兼顧，配搭技能屬性加成最穩陣。";
+      if (/刺客|狂戰|斬殺|爆|重砲|破甲|突擊|突襲|連打|連斬|暴攻/.test(role)) {
+        style = "高爆發輸出流";
+        recKeys = curStats.crit < critCap ? ["atk", "crit", "spd"] : ["atk", "spd", "hp"];
+        tip = curStats.crit < critCap ? "優先推高攻擊與暴擊（未觸頂），搶先手秒殺脆皮！" : "暴擊已達上限，改推攻擊與速度先手壓制！";
+      } else if (/坦|鐵壁|守|盾|反傷|吸血|冰壁|不屈|龜|療癒|治療/.test(role)) {
+        style = "坦盾續航流";
+        recKeys = ["hp", "def", "atk"];
+        tip = "優先堆高血量與防禦拖入長局，發揮護盾／回復／反傷優勢！";
+      } else if (/幸|賭徒|福運|毒|控|閃|遊俠|敏捷|遊/.test(role)) {
+        style = "閃運消耗流";
+        recKeys = ["lck", "spd", "hp"];
+        tip = "幸運直接提升閃避與暴擊率，配高速可大幅提高容錯同耗血能力！";
+      } else {
+        recKeys = ["atk", "hp", "def"];
+      }
+      const top2 = recKeys.slice(0, 2);
+      const nameMap = Object.fromEntries(V2_STAT_POTIONS.map((p) => [p.key, `${p.icon}${p.name}`]));
+      recHtml = `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2.5px solid #d97706;border-radius:11px;padding:7px 9px;margin-bottom:6px;font-size:10.5px;line-height:1.45;">
+        <div style="font-weight:900;color:#78350f;">🎯 ${escapeHtml(curForm.title || "老年貓神")} 配藥攻略 · <span style="background:#fde047;border:1.5px solid #92400e;border-radius:6px;padding:0 5px;font-size:9.5px;">${escapeHtml(role)} / ${style}</span></div>
+        <div style="color:#451a03;margin-top:2px;">⭐ 推薦優先：<b>${nameMap[top2[0]] || top2[0]}</b> ＋ <b>${nameMap[top2[1]] || top2[1]}</b><br/><span style="color:#78350f;">${tip}</span></div>
+      </div>`;
+    }
+    const header = `<div class="hint" style="margin-bottom:4px;font-weight:800;color:#7c2d12;font-size:11px;">✨ 屬性強化藥水（無限購買・永久升戰力 · 已購 <b>${totalBought}</b> 枝 · 越買越貴）<br/><span style="font-weight:600;color:#6b5360;">⚠️ 效果隨機，但暴走時會大幅提升！</span></div>` + recHtml;
     const rows = V2_STAT_POTIONS.map((pt) => {
       const cnt = sp[pt.key] || 0;
       const bVal = sb[pt.key] || 0;
       const curVal = curStats[pt.key] || 0;
-      const critCapStr = pt.key === "crit" ? `/${getV2CritCap(state.currentFormId || "k_fluffy")}%` : "";
-      const canBuy = (state.coins || 0) >= nextPrice;
-      return `<div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;">
-        <div style="font-size:11px;"><b>${pt.icon} ${pt.name}</b> <span style="color:#6b5360;">(已購 ${cnt} 枝 · 累計 +${bVal} · 目前 ${curVal}${pt.key === "crit" ? "%" : ""}${critCapStr})</span><br/><span style="font-size:10px;color:#6b5360;">${pt.desc}</span></div>
-        <button class="food-btn" type="button" data-god-buy-pot="${pt.key}" style="white-space:nowrap;font-size:11px;padding:7px 9px;font-weight:900;background:${canBuy ? "linear-gradient(135deg,#dcfce7,#4ade80)" : "#e5e7eb"};">🪙${nextPrice}</button>
+      const critCapStr = pt.key === "crit" ? `/${critCap}%` : "";
+      const isCapped = pt.key === "crit" && curVal >= critCap;
+      const rank = recKeys.indexOf(pt.key);
+      const badge = isCapped
+        ? `<span style="background:#e2e8f0;color:#475569;border-radius:5px;padding:1px 4px;font-size:9px;font-weight:800;margin-left:3px;">已滿</span>`
+        : (rank === 0 ? `<span style="background:#fde047;color:#78350f;border:1px solid #d97706;border-radius:5px;padding:0 4px;font-size:9px;font-weight:900;margin-left:3px;">⭐首選</span>`
+          : (rank === 1 ? `<span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:5px;padding:0 4px;font-size:9px;font-weight:800;margin-left:3px;">✨推薦</span>` : ""));
+      const canBuy = (state.coins || 0) >= nextPrice && !isCapped;
+      return `<div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:${rank === 0 && !isCapped ? "#fffbeb" : "#fff"};border-color:${rank === 0 && !isCapped ? "#d97706" : (rank === 1 && !isCapped ? "#f59e0b" : "#2b1d28")};">
+        <div style="font-size:11px;"><b>${pt.icon} ${pt.name}</b>${badge} <span style="color:#6b5360;">(已購 ${cnt} 枝 · 累計 +${bVal} · 目前 ${curVal}${pt.key === "crit" ? "%" : ""}${critCapStr})</span><br/><span style="font-size:10px;color:#6b5360;">${pt.desc}</span></div>
+        <button class="food-btn" type="button" data-god-buy-pot="${pt.key}" ${isCapped ? "disabled" : ""} style="white-space:nowrap;font-size:11px;padding:7px 9px;font-weight:900;background:${canBuy ? "linear-gradient(135deg,#dcfce7,#4ade80)" : "#e5e7eb"};">${isCapped ? "已觸頂" : `🪙${nextPrice}`}</button>
       </div>`;
     }).join("");
     body.innerHTML = header + rows;
