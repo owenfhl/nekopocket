@@ -2428,6 +2428,7 @@
       <div style="display:flex;gap:6px;margin-top:6px;">
         <button class="food-btn" type="button" id="btnBattleReplay" style="flex:1;">🔄 重播</button>
         <button class="food-btn" type="button" id="btnBattleSkip" style="flex:1;background:#fef08a;">⏩ 跳過</button>
+        <button class="food-btn" type="button" id="btnBattleNextStage" style="display:none;flex:1.25;background:linear-gradient(135deg,#86efac,#22c55e);font-weight:900;">➡️ 下一關</button>
         <button class="food-btn" type="button" id="btnBattleCloseArena" style="flex:1;background:#fca5a5;">✖️ 關閉</button>
       </div>
     </div>
@@ -11351,17 +11352,45 @@
       const allIds = Object.keys(EVO_TREE);
       const pct = Math.round((unlocked.length / Math.max(1, allIds.length)) * 100);
       sum.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:800;font-size:11px;"><span>📖 形態圖鑑：${unlocked.length} / ${allIds.length}（幼4·成12·老72）</span><span>${pct}%</span></div><div class="hall-prog-wrap"><div class="hall-prog-fill" style="width:${pct}%"></div></div>`;
-      box.innerHTML = `<div class="dex-grid">` + allIds.map((id) => {
+      const makeDexNode = (id) => {
         const f = EVO_TREE[id];
+        if (!f) return "";
         const ok = unlocked.includes(id);
         const st = f.stage === 1 ? "幼" : (f.stage === 2 ? "成" : "老");
         const lockedAdult = f.stage === 2 && isAdultLockedByPrereq(id);
         const hiddenElder = f.stage === 3 && isSecretForm(id) && !ok;
         const condText = f.stage === 1 ? "開局可選" : getEvoConditionText(id);
         const labelText = ok ? escapeHtml(f.title) : (lockedAdult || hiddenElder ? "🔒 隱藏形態" : "？？？");
-        return `<div class="dex-tile ${ok ? "ok" : ""}">
+        return `<div class="dex-tile ${ok ? "ok" : ""}" style="margin:0;">
           <div><span class="dex-stage-pill s${f.stage}">${st}</span><b>${labelText}</b></div>
-          <div style="font-size:9.5px;margin-top:3px;opacity:0.85;">${escapeHtml(condText)}</div>
+          <div style="font-size:9.5px;margin-top:2px;opacity:0.85;line-height:1.25;">${escapeHtml(condText)}</div>
+        </div>`;
+      };
+      const rareMap = (typeof V2_ELDER_RARE_MAP === "object" && V2_ELDER_RARE_MAP) ? V2_ELDER_RARE_MAP : {};
+      const kittens = allIds.filter((id) => EVO_TREE[id]?.stage === 1);
+      box.innerHTML = `<div class="dex-tree-wrap">` + kittens.map((kid) => {
+        const kf = EVO_TREE[kid] || {};
+        const adults = (kf.children || []).filter((id) => EVO_TREE[id]);
+        const branches = adults.map((aid) => {
+          const af = EVO_TREE[aid] || {};
+          const elders = (af.children || []).filter((id) => EVO_TREE[id]);
+          const elderRows = elders.map((eid) => {
+            const rid = rareMap[eid];
+            return `<div style="display:grid;grid-template-columns:${rid && EVO_TREE[rid] ? "1fr 1fr" : "1fr"};gap:4px;">
+              ${makeDexNode(eid)}
+              ${rid && EVO_TREE[rid] ? makeDexNode(rid) : ""}
+            </div>`;
+          }).join("");
+          return `<div style="display:flex;flex-direction:column;gap:4px;border-left:2px dashed #cbd5e1;padding-left:7px;margin-left:8px;">
+            <div style="position:relative;">${makeDexNode(aid)}</div>
+            <div style="display:flex;flex-direction:column;gap:4px;border-left:2px solid #fde68a;padding-left:7px;margin-left:8px;">
+              ${elderRows}
+            </div>
+          </div>`;
+        }).join("");
+        return `<div style="background:#fffdf7;border:2.5px solid #2b1d28;border-radius:12px;padding:8px;margin-bottom:8px;box-shadow:0 2px 0 rgba(43,29,40,0.14);">
+          <div style="margin-bottom:6px;">${makeDexNode(kid)}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${branches}</div>
         </div>`;
       }).join("") + `</div>`;
     } else {
@@ -15606,16 +15635,18 @@
   let v2LastBattle = null;
   let v2BattleStatSettled = false;
 
-  function applyBattleStatOutcome(winnerSide) {
+  function applyBattleStatOutcome(winnerSide, finalA) {
     if (v2BattleStatSettled) return;
     v2BattleStatSettled = true;
+    const hpPct = (finalA && finalA.maxHp > 0) ? Math.max(0, Math.min(1, finalA.hp / finalA.maxHp)) : (winnerSide === "A" ? 0.5 : 0);
+    const baseLoss = 10 + (1 - hpPct) * 10; // 100% HP -> 10, 0% HP -> 20
     let dHealth = 0;
     let dHappy = 0;
     if (winnerSide === "A") {
-      dHealth = -(5 + Math.floor(Math.random() * 6)); // -5 to -10
+      dHealth = -Math.round(baseLoss * 0.5); // 勝利減半：-5 to -10
       dHappy = 20;
     } else {
-      dHealth = -20;
+      dHealth = -Math.round(baseLoss); // 落敗：-10 to -20
       dHappy = -20;
     }
     state.health = Math.max(0, Math.min(100, (Number(state.health) || 0) + dHealth));
@@ -16009,6 +16040,8 @@
     const dlg = document.getElementById("battleDialog");
     logEl.innerHTML = "";
     banner.style.display = "none";
+    const btnNextSt = document.getElementById("btnBattleNextStage");
+    if (btnNextSt) btnNextSt.style.display = "none";
 
     const spA = document.getElementById("v2SpriteA");
     const spB = document.getElementById("v2SpriteB");
@@ -16051,7 +16084,7 @@
       if (dlg) dlg.textContent = res.winner === "A"
         ? `「${catB.name}」倒下了！「${catA.name}」獲得勝利！`
         : `「${catA.name}」倒下了！「${catB.name}」贏得了對戰⋯⋯`;
-      applyBattleStatOutcome(res.winner);
+      applyBattleStatOutcome(res.winner, res.finalA);
       if (typeof settlePendingWagerIfNeeded === "function") settlePendingWagerIfNeeded(res.winner);
       if (typeof window._godStageFinishCb === "function") {
         const cb = window._godStageFinishCb;
@@ -16207,6 +16240,14 @@
     const res = simulateV2Battle(catA, catB, pairKey);
     playBattleReplay(res, catA, catB);
   });
+  document.getElementById("btnBattleNextStage")?.addEventListener("click", () => {
+    const curLv = Number(window._godStageCurrentLv) || 0;
+    const nextLv = curLv + 1;
+    if (nextLv >= 1 && nextLv <= GOD_STAGES.length) {
+      closeBattleArenaModal();
+      setTimeout(() => runGodStageBattle(nextLv), 60);
+    }
+  });
   document.getElementById("btnBattleCloseArena")?.addEventListener("click", closeBattleArenaModal);
   document.getElementById("btnBattleModalTopClose")?.addEventListener("click", closeBattleArenaModal);
   document.getElementById("btnBattleReplay")?.addEventListener("click", () => {
@@ -16232,7 +16273,7 @@
     banner.textContent = res.winner === "A"
       ? `🏆 我方「${catA.name}」獲勝！（剩 ${res.finalA.hp} HP）`
       : `💥 對方「${catB.name}」獲勝！（剩 ${res.finalB.hp} HP）`;
-    applyBattleStatOutcome(res.winner);
+    applyBattleStatOutcome(res.winner, res.finalA);
     if (typeof settlePendingWagerIfNeeded === "function") settlePendingWagerIfNeeded(res.winner);
   });
 
@@ -17792,8 +17833,18 @@
 
     // Hide God Stage modal and play FULL animated online battle arena!
     document.getElementById("godStageModal")?.classList.remove("open");
+    window._godStageCurrentLv = lv;
     window._godStageFinishCb = (winner) => {
       const won = winner === "A";
+      const btnNextSt = document.getElementById("btnBattleNextStage");
+      if (btnNextSt) {
+        if (won && lv < GOD_STAGES.length) {
+          btnNextSt.style.display = "block";
+          btnNextSt.textContent = `➡️ 第 ${lv + 1} 關`;
+        } else {
+          btnNextSt.style.display = "none";
+        }
+      }
       if (won) {
         if (!meta.godStageCleared || typeof meta.godStageCleared !== "object") meta.godStageCleared = {};
         const firstClear = !meta.godStageCleared[lv];
