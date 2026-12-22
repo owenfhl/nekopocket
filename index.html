@@ -1449,7 +1449,21 @@
       <button class="action-btn" id="btnClean"><span class="ico">🫧</span><span>清潔(🪙16)</span></button>
       <button class="action-btn" id="btnPlay"><span class="ico">🧶</span><span>玩耍(賺幣)</span></button>
       <button class="action-btn" id="btnMed"><span class="ico">💊</span><span>治療(🪙22)</span></button>
-      <button class="action-btn" id="btnCloud" title="好友・探訪・對戰" style="position:relative;"><span class="ico">🐱</span><span>好友</span><span id="cloudUnreadDot" style="display:none;position:absolute;top:4px;right:6px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:1.5px solid #2b1d28;"></span></button>
+      <button class="action-btn" id="btnCloud" title="好友・探訪・對戰" style="position:relative;"><span class="ico" style="display:flex;align-items:center;justify-content:center;height:20px;"><svg width="28" height="20" viewBox="0 0 28 20" shape-rendering="crispEdges" style="display:block;">
+<rect x="12" y="0" width="2" height="2" fill="#fb7185"/><rect x="14" y="0" width="2" height="2" fill="#fb7185"/><rect x="11" y="1" width="6" height="2" fill="#f43f5e"/><rect x="12" y="3" width="4" height="1" fill="#f43f5e"/><rect x="13" y="4" width="2" height="1" fill="#f43f5e"/>
+<rect x="2" y="6" width="2" height="2" fill="#2b1d28"/><rect x="9" y="6" width="2" height="2" fill="#2b1d28"/>
+<rect x="3" y="7" width="1" height="1" fill="#fca5a5"/><rect x="9" y="7" width="1" height="1" fill="#fca5a5"/>
+<rect x="1" y="8" width="11" height="10" fill="#2b1d28"/><rect x="2" y="9" width="9" height="8" fill="#fbbf24"/>
+<rect x="3" y="8" width="7" height="1" fill="#f59e0b"/><rect x="5" y="9" width="3" height="2" fill="#d97706"/>
+<rect x="4" y="12" width="1" height="2" fill="#2b1d28"/><rect x="8" y="12" width="1" height="2" fill="#2b1d28"/>
+<rect x="3" y="14" width="2" height="1" fill="#fb7185"/><rect x="8" y="14" width="2" height="1" fill="#fb7185"/><rect x="6" y="14" width="1" height="1" fill="#2b1d28"/>
+<rect x="17" y="6" width="2" height="2" fill="#2b1d28"/><rect x="24" y="6" width="2" height="2" fill="#2b1d28"/>
+<rect x="18" y="7" width="1" height="1" fill="#f9a8d4"/><rect x="24" y="7" width="1" height="1" fill="#f9a8d4"/>
+<rect x="16" y="8" width="11" height="10" fill="#2b1d28"/><rect x="17" y="9" width="9" height="8" fill="#fffbeb"/>
+<rect x="18" y="8" width="7" height="1" fill="#fde68a"/><rect x="20" y="9" width="3" height="2" fill="#cbd5e1"/>
+<rect x="19" y="12" width="1" height="2" fill="#2b1d28"/><rect x="23" y="12" width="1" height="2" fill="#2b1d28"/>
+<rect x="18" y="14" width="2" height="1" fill="#f9a8d4"/><rect x="23" y="14" width="2" height="1" fill="#f9a8d4"/><rect x="21" y="14" width="1" height="1" fill="#2b1d28"/>
+</svg></span><span>好友</span><span id="cloudUnreadDot" style="display:none;position:absolute;top:4px;right:6px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:1.5px solid #2b1d28;"></span></button>
     </div>
 
     <!-- Chat Panel -->
@@ -1507,7 +1521,7 @@
     <div class="field">
       <label>🌙 自動休眠保護時間（固定 9 小時）</label>
       <select id="inputSleepStart"></select>
-      <div class="hint" id="sleepWindowHint">每 48 小時只可修改一次；期間數值衰減減慢 75% 且唔會突然病重。</div>
+      <div class="hint" id="sleepWindowHint">每 48 小時只可修改一次；期間數值衰減減慢 40%（0.60×）且唔會生病。</div>
     </div>
     <button class="primary-btn" id="btnSaveSettings">儲存設定</button>
     <button class="danger-btn" id="btnResetPet">重置寵物進度</button>
@@ -2344,6 +2358,77 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 16-bit 統一風格確認／輸入視窗（清潔／治療／改名／賭注） -->
+<div class="modal-backdrop" id="nekoDialogModal" style="z-index:220;">
+  <div class="modal" style="max-width:340px;padding:14px;background:linear-gradient(180deg,#fffdf7,#fef3c7);border:3px solid #2b1d28;box-shadow:0 6px 0 rgba(43,29,40,0.35);">
+    <h3 style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed #d6c5a3;padding-bottom:6px;">
+      <span id="nekoDialogTitle" style="font-size:14px;font-weight:900;color:#2b1d28;">確認</span>
+      <button class="close-btn" id="nekoDialogCloseX" type="button">✕</button>
+    </h3>
+    <div id="nekoDialogMsg" style="font-size:12.5px;line-height:1.6;color:#3d2b38;margin-bottom:10px;white-space:pre-line;"></div>
+    <input type="text" id="nekoDialogInput" maxlength="10" style="display:none;width:100%;box-sizing:border-box;padding:8px 10px;border:2.5px solid #2b1d28;border-radius:10px;font-size:13px;font-weight:800;background:#fff;color:#2b1d28;margin-bottom:10px;outline:none;"/>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="food-btn" id="nekoDialogCancel" style="flex:1;padding:8px;font-size:12px;background:#f1f5f9;">取消</button>
+      <button type="button" class="food-btn" id="nekoDialogOk" style="flex:1;padding:8px;font-size:12px;background:linear-gradient(135deg,#fde047,#f59e0b);border-color:#2b1d28;font-weight:900;">確認</button>
+    </div>
+  </div>
+</div>
+
+<!-- 獨立彈出式對戰現場視窗（貓友中心／神貓關卡共用） -->
+<div class="modal-backdrop" id="battleArenaModal" style="z-index:190;">
+  <div class="modal" style="max-width:410px;padding:12px;background:linear-gradient(180deg,#fffdf7,#fef3c7);">
+    <h3 style="margin-bottom:6px;">
+      <span>⚔️ 對戰現場</span>
+      <button class="close-btn" id="btnBattleModalTopClose" type="button">✕</button>
+    </h3>
+    <div id="battleArenaPane" style="display:block;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <span id="battleTurnBadge" style="font-weight:900;font-size:11.5px;color:#2b1d28;">準備就緒</span>
+        <button class="food-btn" type="button" id="btnBattleSpeed" style="font-size:10.5px;padding:3px 8px;">⚡ 速度：1x</button>
+      </div>
+      <div class="v2-arena" id="v2ArenaStage">
+        <div class="v2-sun"></div>
+        <div class="v2-cloud" style="width:56px;top:16px;left:20px;"></div>
+        <div class="v2-cloud" style="width:40px;top:28px;right:118px;animation-duration:21s;"></div>
+        <div class="v2-mountain" style="left:10px;"></div>
+        <div class="v2-mountain" style="right:56px;width:155px;height:60px;top:86px;opacity:0.28;"></div>
+        <div class="v2-hill" style="left:-24px;"></div>
+        <div class="v2-hill" style="right:-14px;width:170px;"></div>
+        <div class="v2-grass" style="left:14px;top:156px;">🌿</div>
+        <div class="v2-grass" style="left:128px;top:168px;">🌸</div>
+        <div class="v2-grass" style="right:24px;top:160px;">🌱</div>
+        <div class="v2-grass" style="left:48%;bottom:66px;">🌼</div>
+        <div class="v2-spark" style="left:28%;bottom:74px;animation-delay:0s;"></div>
+        <div class="v2-spark" style="left:64%;top:96px;animation-delay:1.1s;"></div>
+        <div class="v2-spark" style="left:45%;top:138px;animation-delay:2.2s;"></div>
+        <div class="v2-move-pill" id="v2MovePill"></div>
+        <canvas id="v2VfxCanvas" width="360" height="296" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;"></canvas>
+        <div class="v2-fx-flash" id="v2FxFlash"></div>
+        <div class="v2-plat v2-plat-foe"></div>
+        <div class="v2-aura-ring" id="v2AuraB" style="width:118px;height:30px;right:23px;top:101px;"></div>
+        <div class="v2-plat v2-plat-me"></div>
+        <div class="v2-aura-ring" id="v2AuraA" style="width:126px;height:32px;left:24px;bottom:27px;"></div>
+        <div class="v2-hud v2-hud-foe" id="v2HudB"></div>
+        <div class="v2-sprite-wrap v2-sprite-foe" id="v2SpriteB"></div>
+        <div class="v2-fx-burst" id="v2BurstB" style="right:30px;top:18px;"></div>
+        <div class="v2-fx-ring" id="v2RingB" style="right:42px;top:30px;"></div>
+        <div class="v2-sprite-wrap v2-sprite-me" id="v2SpriteA"></div>
+        <div class="v2-fx-burst" id="v2BurstA" style="left:36px;bottom:34px;"></div>
+        <div class="v2-fx-ring" id="v2RingA" style="left:48px;bottom:46px;"></div>
+        <div class="v2-hud v2-hud-me" id="v2HudA"></div>
+      </div>
+      <div class="v2-dialog-box" id="battleDialog">準備開戰⋯⋯</div>
+      <div class="v2-log" id="battleLog"></div>
+      <div id="battleResultBanner" style="display:none;margin-top:6px;padding:7px;border-radius:10px;border:2.5px solid #2b1d28;text-align:center;font-weight:900;font-size:12.5px;"></div>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button class="food-btn" type="button" id="btnBattleReplay" style="flex:1;">🔄 重播</button>
+        <button class="food-btn" type="button" id="btnBattleSkip" style="flex:1;background:#fef08a;">⏩ 跳過</button>
+        <button class="food-btn" type="button" id="btnBattleCloseArena" style="flex:1;background:#fca5a5;">✖️ 關閉</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   "use strict";
@@ -2756,6 +2841,51 @@
   // Versioned, Forward- & Backward-Compatible Save Migration Engine
   const SAVE_SCHEMA_VERSION = 3;
   function clamp(v, min = 0, max = 100) { return Math.max(min, Math.min(max, Number.isFinite(v) ? v : min)); }
+  function openNekoDialog({ title = "確認", msg = "", isPrompt = false, defaultVal = "", maxLen = 10, okText = "確認", cancelText = "取消", okBg = "linear-gradient(135deg,#fde047,#f59e0b)" }) {
+    return new Promise((resolve) => {
+      const m = document.getElementById("nekoDialogModal");
+      if (!m) { resolve(isPrompt ? null : false); return; }
+      const tEl = document.getElementById("nekoDialogTitle");
+      const msgEl = document.getElementById("nekoDialogMsg");
+      const inp = document.getElementById("nekoDialogInput");
+      const btnOk = document.getElementById("nekoDialogOk");
+      const btnCancel = document.getElementById("nekoDialogCancel");
+      const btnX = document.getElementById("nekoDialogCloseX");
+      tEl.textContent = title;
+      msgEl.textContent = msg;
+      btnOk.textContent = okText;
+      btnOk.style.background = okBg;
+      btnCancel.textContent = cancelText;
+      inp.style.display = isPrompt ? "block" : "none";
+      if (isPrompt) {
+        inp.maxLength = maxLen;
+        inp.value = defaultVal || "";
+        setTimeout(() => { inp.focus(); inp.select(); }, 30);
+      }
+      const finish = (val) => {
+        m.classList.remove("open");
+        btnOk.onclick = null; btnCancel.onclick = null; btnX.onclick = null;
+        inp.onkeydown = null;
+        resolve(val);
+      };
+      btnOk.onclick = () => { sfx("click"); finish(isPrompt ? inp.value : true); };
+      btnCancel.onclick = () => { sfx("click"); finish(isPrompt ? null : false); };
+      btnX.onclick = () => { sfx("click"); finish(isPrompt ? null : false); };
+      if (isPrompt) {
+        inp.onkeydown = (e) => {
+          if (e.key === "Enter") { e.preventDefault(); finish(inp.value); }
+          if (e.key === "Escape") { e.preventDefault(); finish(null); }
+        };
+      }
+      m.classList.add("open");
+    });
+  }
+  function nekoConfirm(title, msg, okText = "確認", okBg) {
+    return openNekoDialog({ title, msg, isPrompt: false, okText, okBg });
+  }
+  function nekoPrompt(title, msg, defaultVal = "", maxLen = 10, okText = "確定改名") {
+    return openNekoDialog({ title, msg, isPrompt: true, defaultVal, maxLen, okText });
+  }
   function migrateSavePayload(parsed) {
     if (!parsed || typeof parsed !== "object") throw new Error("invalid_backup");
     const isWrapped = Boolean(
@@ -3574,7 +3704,7 @@
   const SLEEP_CHANGE_COOLDOWN_MS = 48 * 60 * 60 * 1000; // 48 hours
   function getSleepWindow() {
     const start = (typeof meta.sleepStartHour === "number" && meta.sleepStartHour >= 0 && meta.sleepStartHour <= 23)
-      ? Math.floor(meta.sleepStartHour) : 23;
+      ? Math.floor(meta.sleepStartHour) : 6;
     const end = (start + 9) % 24;
     return { start, end };
   }
@@ -9434,7 +9564,7 @@
     }
   });
 
-  document.getElementById("btnClean").addEventListener("click", () => {
+  document.getElementById("btnClean").addEventListener("click", async () => {
     foodPanel.classList.remove("show");
     diffPanel.classList.remove("show");
     if (state.dead) return;
@@ -9442,7 +9572,7 @@
     if ((state.coins || 0) < cost) {
       const remC = FREE_CARE_COOLDOWN_MS - (Date.now() - (state.lastFreeCleanAt || 0));
       if (remC <= 0) {
-        if (!confirm("金幣唔夠！要唔要用「免費溫水擦拭」（+25清潔・4小時冷卻）？")) return;
+        if (!(await nekoConfirm("🧻 免費溫水擦拭", "金幣唔夠！要唔要用「免費溫水擦拭」？\n（+25 清潔 · 4 小時冷卻）", "用免費擦拭", "linear-gradient(135deg,#bae6fd,#7dd3fc)"))) return;
         state.lastFreeCleanAt = Date.now();
         state.clean = clamp(state.clean + 25);
         state.sleeping = false;
@@ -9464,13 +9594,13 @@
       setSpeech(`無錢買沐浴露啦…免費擦拭仲要等 ${Math.ceil(remC / 60000)} 分鐘～`);
       return;
     }
-    if (!confirm(`確認花費 🪙${cost} 進行清潔？`)) return;
+    if (!(await nekoConfirm("🫧 清潔確認", `確認花費 🪙${cost} 幫貓咪沖涼清潔？\n（清潔會加防 / 速 / 暴，微減攻擊）`, `付費 🪙${cost}`, "linear-gradient(135deg,#a5f3fc,#38bdf8)"))) return;
     state.coins -= cost;
     saveJSON(SAVE_KEY, state);
     startTapMiniGame("clean");
   });
 
-  document.getElementById("btnMed").addEventListener("click", () => {
+  document.getElementById("btnMed").addEventListener("click", async () => {
     foodPanel.classList.remove("show");
     diffPanel.classList.remove("show");
     const cost = 22;
@@ -9480,7 +9610,7 @@
       setSpeech("醫藥費要 🪙22 呀…快啲去賺幣喵！");
       return;
     }
-    if (!confirm(`確認花費 🪙${cost} 進行治療？（精準投藥小遊戲，中 3 次完全康復）`)) return;
+    if (!(await nekoConfirm("💊 治療確認", `確認花費 🪙${cost} 進行精準投藥治療？\n（指針命中綠色區 3 次即可完全康復）`, `開始治療 🪙${cost}`, "linear-gradient(135deg,#fecdd3,#fb7185)"))) return;
     state.coins -= cost;
     saveJSON(SAVE_KEY, state);
     // Distinct Medicine Mini-Game: 精準投藥 (Timing Bar Gauge — 3 hits in the green zone!)
@@ -10820,7 +10950,7 @@
         if (hintEl) hintEl.textContent = `目前：${formatSleepWindow()}。冷卻中（仲要等約 ${remH} 小時先可再改）`;
       } else {
         sleepSel.disabled = false;
-        if (hintEl) hintEl.textContent = `目前：${formatSleepWindow()}。每 48 小時只可修改一次（期間衰減減慢 75%）。`;
+        if (hintEl) hintEl.textContent = `目前：${formatSleepWindow()}。每 48 小時只可修改一次（期間衰減減慢 40%，0.60×）。`;
       }
     }
     const tStr = state.lastSavedAt ? new Date(state.lastSavedAt).toLocaleString("zh-HK") : "剛剛";
@@ -10840,7 +10970,7 @@
 
   const EVO_POTIONS = [
     { id: "pot_evo_s", name: "⚡ 成長加速藥（中級）", desc: "即時推進 +4 小時成長時間（可即時觸發進化檢查）", addMin: 240,  price: 350 },
-    { id: "pot_evo_m", name: "🔥 神速進化藥（高級）", desc: "即時推進 +12 小時成長時間，助幼貓直衝成年！", addMin: 720,  price: 750 },
+    { id: "pot_evo_m", name: "🔥 神神速進化藥（高級）", desc: "即時推進 +12 小時成長時間，助幼貓直衝成年！", addMin: 720,  price: 750 },
     { id: "pot_evo_l", name: "👑 時光躍遷聖藥（傳說）", desc: "即時推進 +24 小時成長時間，直推半個封神週期！", addMin: 1440, price: 1500 }
   ];
   const SHOP_SUB_LABELS = { wall: "牆紙", floor: "地板", rug: "地毯", wallDecor: "牆上", decor: "擺設" };
@@ -11334,7 +11464,7 @@
         card("🎯 任務鏈與隨機加碼",
           `• <b>每日 3 任務</b>：全清可領寶箱 <b>+🪙${QUEST_BONUS_COINS}</b><br/>• <b>隨機高難任務</b>：每次只出 1 個（獎勵 🪙4–6，每日上限 ${RANDOM_QUEST_DAILY_CAP} 次，刷新 🪙${RANDOM_QUEST_REROLL_COST}）`, "#fff7ed", "#fed7aa"),
         card("⏱️ 神速藥劑（每隻貓每款限購 1 次）",
-          `• 成長加速藥 <b>🪙350</b>（+4h） · 神速進化藥 <b>🪙750</b>（+12h） · 時光躍遷聖藥 <b>🪙1,500</b>（+24h）`, "#f5f3ff", "#ddd6fe"),
+          `• 成長加速藥 <b>🪙350</b>（+4h） · 神神速進化藥 <b>🪙750</b>（+12h） · 時光躍遷聖藥 <b>🪙1,500</b>（+24h）`, "#f5f3ff", "#ddd6fe"),
         card("🍽️ 日常開銷",
           `糧食：幼年 <b>🪙10–17</b> · 成年 <b>🪙16–34</b> · 老年 <b>🪙18–38</b><br/>清潔 <b>🪙16</b> · 治療 <b>🪙22</b>`, "#eff6ff", "#bfdbfe")
       ].join("");
@@ -11997,7 +12127,7 @@
       },
       btnSleep: {
         ico: "🌙", title: "睡覺與保護窗", bg: "linear-gradient(135deg,#dbeafe,#e9d5ff)",
-        body: "• 手動瞓覺精力 <b>+3/分</b>、健康 <b>+0.4/分</b>。<br/>• 夜間睡眠保護窗（預設 <b>23:00–08:00</b>）衰減減慢至 <b>0.60×</b> 且唔會生病。<br/>• 任一狀態跌到 0 後累計 <b>3h 虛弱；全部性格 <b>8h</b> 離世</b>。"
+        body: "• 手動瞓覺精力 <b>+3/分</b>、健康 <b>+0.4/分</b>。<br/>• 夜間睡眠保護窗（預設 <b>06:00–15:00</b>）衰減減慢至 <b>0.60×</b> 且唔會生病。<br/>• 任一狀態跌到 0 後累計 <b>3h 虛弱；全部性格 <b>8h</b> 離世</b>。"
       },
       btnClean: {
         ico: "🫧", title: "清潔與便便懲罰", bg: "linear-gradient(135deg,#cffafe,#bae6fd)",
@@ -12041,7 +12171,7 @@
       },
       btnMed: {
         ico: "💊", title: "治療生病貓咪", bg: "linear-gradient(135deg,#fecdd3,#e0f2fe)",
-        body: "• 每次治療花費 <b>🪙22</b>，即刻回復健康並解除生病狀態。<br/>• 夜間睡眠保護窗（23:00–08:00）內貓咪唔會生病。"
+        body: "• 每次治療花費 <b>🪙22</b>，遊玩精準投藥小遊戲（命中綠色區 3 次完全康復）。<br/>• 夜間睡眠保護窗（06:00–15:00）內貓咪唔會生病。"
       },
       btnFlappy: {
         ico: "🪽", title: "飛翔小貓玩法", bg: "linear-gradient(135deg,#bae6fd,#bbf7d0)",
@@ -16786,14 +16916,14 @@
   document.querySelectorAll("[data-ctab]").forEach(btn => {
     btn.addEventListener("click", () => switchCloudMainTab(btn.dataset.ctab));
   });
-  document.getElementById("btnCloudEditPlayerName")?.addEventListener("click", () => {
+  document.getElementById("btnCloudEditPlayerName")?.addEventListener("click", async () => {
     const q = getPlayerNameQuotaInfo();
     if (q.left <= 0) {
       const remMins = Math.ceil(q.waitMs / 60000);
       showToast(`⏳ 每兩日最多改名 2 次（仲要等 ${Math.floor(remMins/60)} 小時 ${remMins%60} 分鐘）`);
       return;
     }
-    const input = prompt(`輸入新玩家名（最多 10 字，兩日內剩餘 ${q.left}/2 次）：`, getMyPlayerName());
+    const input = await nekoPrompt("✏️ 更改玩家名", `輸入新玩家名（最多 10 字，兩日內剩餘 ${q.left}/2 次）：`, getMyPlayerName(), 10, "確定改名");
     if (input === null) return;
     tryChangePlayerName(input);
   });
@@ -17022,7 +17152,7 @@
         showToast(`呢間房賭注係 $${wager}，你金幣唔夠喵！`);
         return;
       }
-      if (!confirm(`呢間係賭注對戰房！\n雙方開戰時各付 🪙${wager}，勝者可得 🪙${wager * 2}。\n確認加入開打？`)) return;
+      if (!(await nekoConfirm("⚔️ 賭注對戰確認", `呢間係賭注對戰房！\n雙方開戰時各付 🪙${wager}，勝者可得 🪙${wager * 2}。\n確認加入開打？`, "加入開打", "linear-gradient(135deg,#fde047,#f97316)"))) return;
     }
     const guestCode = encodeBattleCode(refreshBattleMyPreview());
     await ref.update({ guestCode, guestUid: cloudUser.uid, status: "fighting" });
@@ -17457,19 +17587,73 @@
         <rect x="0" y="4" width="10" height="2" fill="${c}"/>
         <rect x="2" y="2" width="6" height="6" fill="#fff"/>
       </g>`;
+    const pxMtn = (x, y, w, h, c1, c2) =>
+      `<g transform="translate(${x},${y})" shape-rendering="crispEdges">
+        <rect x="0" y="${h-12}" width="${w}" height="12" fill="${c1}"/>
+        <rect x="10" y="${h-26}" width="${w-20}" height="14" fill="${c1}"/>
+        <rect x="22" y="${h-40}" width="${w-44}" height="14" fill="${c1}"/>
+        <rect x="34" y="0" width="${Math.max(12,w-68)}" height="14" fill="${c2}"/>
+      </g>`;
+    const pxIsland = (x, y, w, cTop, cBot) =>
+      `<g transform="translate(${x},${y})" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="${w}" height="6" fill="${cTop}"/>
+        <rect x="4" y="6" width="${w-8}" height="8" fill="${cBot}"/>
+        <rect x="12" y="14" width="${Math.max(10,w-24)}" height="6" fill="${cBot}" opacity="0.8"/>
+      </g>`;
+    const pxShrine = (x, y, cRoof, cBody, cTrim) =>
+      `<g transform="translate(${x},${y})" shape-rendering="crispEdges">
+        <rect x="14" y="0" width="24" height="4" fill="${cTrim}"/>
+        <rect x="6" y="4" width="40" height="6" fill="${cRoof}"/>
+        <rect x="0" y="10" width="52" height="5" fill="${cRoof}"/>
+        <rect x="8" y="15" width="36" height="18" fill="${cBody}"/>
+        <rect x="20" y="21" width="12" height="12" fill="${cTrim}"/>
+        <rect x="4" y="33" width="44" height="5" fill="#2b1d28" opacity="0.4"/>
+      </g>`;
+    const pxRiver = (y) =>
+      `<g shape-rendering="crispEdges">
+        <rect x="0" y="${y}" width="360" height="18" fill="#38bdf8" opacity="0.55"/>
+        <rect x="0" y="${y+2}" width="360" height="4" fill="#bae6fd" opacity="0.7"/>
+        <rect x="18" y="${y+10}" width="24" height="3" fill="#e0f2fe"/>
+        <rect x="208" y="${y+6}" width="30" height="3" fill="#e0f2fe"/>
+        <rect x="286" y="${y+12}" width="20" height="3" fill="#e0f2fe"/>
+      </g>`;
+    const pxFlower = (x, y, c) =>
+      `<g transform="translate(${x},${y})" shape-rendering="crispEdges"><rect x="2" y="0" width="2" height="2" fill="${c}"/><rect x="0" y="2" width="6" height="2" fill="${c}"/><rect x="2" y="2" width="2" height="2" fill="#fef08a"/><rect x="2" y="4" width="2" height="4" fill="#15803d"/></g>`;
     const scenery = isSky
-      ? pxMoon(292, 48) + pxCloud(28, 180, "#6d28d9") + pxCloud(258, 370, "#5b21b6") + pxCloud(42, 600, "#4c1d95") + pxCloud(250, 820, "#6d28d9") + pxCloud(36, 1020, "#5b21b6")
-        + pxPlanet(290, 220) + pxTorii(26, 420, "#a855f7", "#fde047") + pxPlanet(28, 760) + pxTorii(284, 930, "#818cf8", "#fef08a")
-        + Array.from({length: 28}, (_, k) => pxStar((k * 97 + 19) % 330 + 10, (k * 137 + 15) % (H - 30) + 10, k % 2 ? "#fde047" : "#c4b5fd")).join("")
-      : pxCloud(22, 140, "#ffffff") + pxCloud(268, 320, "#ffffff") + pxCloud(30, 540, "#ffffff") + pxCloud(262, 740, "#ffffff") + pxCloud(38, 960, "#ffffff")
-        + pxTorii(292, 96, "#dc2626", "#f59e0b") + pxTree(24, 240, "#15803d", "#22c55e") + pxLantern(306, 420)
-        + pxTree(296, 610, "#be185d", "#f472b6") + pxTorii(22, 780, "#dc2626", "#fde047") + pxTree(28, 990, "#15803d", "#4ade80") + pxLantern(306, 1060);
+      ? `<rect x="0" y="0" width="360" height="240" fill="#0f172a" opacity="0.35"/>`
+        + `<rect x="0" y="240" width="360" height="340" fill="#1e1b4b" opacity="0.22"/>`
+        + `<rect x="0" y="880" width="360" height="300" fill="#581c87" opacity="0.25"/>`
+        + `<line x1="60" y1="90" x2="120" y2="150" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>`
+        + `<line x1="120" y1="150" x2="210" y2="120" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>`
+        + `<line x1="210" y1="120" x2="290" y2="210" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>`
+        + pxShrine(154, 18, "#7c3aed", "#312e81", "#fde047")
+        + pxMoon(286, 48)
+        + pxIsland(18, 260, 74, "#a855f7", "#4c1d95") + pxTorii(32, 234, "#c084fc", "#fde047")
+        + pxIsland(254, 520, 82, "#818cf8", "#312e81") + pxPlanet(280, 482)
+        + pxIsland(20, 760, 76, "#a855f7", "#581c87") + pxPlanet(38, 722)
+        + pxIsland(260, 940, 72, "#7c3aed", "#312e81") + pxTorii(280, 914, "#818cf8", "#fef08a")
+        + pxCloud(22, 160, "#6d28d9") + pxCloud(246, 370, "#5b21b6") + pxCloud(36, 610, "#4c1d95") + pxCloud(244, 810, "#6d28d9") + pxCloud(30, 1040, "#5b21b6")
+        + Array.from({length: 34}, (_, k) => pxStar((k * 97 + 19) % 334 + 10, (k * 137 + 15) % (H - 30) + 10, k % 3 === 0 ? "#fde047" : (k % 2 ? "#c4b5fd" : "#93c5fd"))).join("")
+      : `<rect x="0" y="0" width="360" height="190" fill="#bae6fd" opacity="0.45"/>`
+        + pxMtn(10, 120, 110, 52, "#6ee7b7", "#ecfdf5")
+        + pxMtn(230, 110, 120, 54, "#34d399", "#fefce8")
+        + pxShrine(154, 16, "#dc2626", "#fef3c7", "#f59e0b")
+        + pxRiver(492) + pxRiver(842)
+        + pxCloud(20, 130, "#ffffff") + pxCloud(266, 290, "#ffffff") + pxCloud(24, 540, "#ffffff") + pxCloud(258, 720, "#ffffff") + pxCloud(34, 970, "#ffffff")
+        + pxTorii(292, 178, "#dc2626", "#f59e0b") + pxTorii(20, 790, "#dc2626", "#fde047")
+        + pxTree(24, 240, "#15803d", "#22c55e") + pxTree(50, 260, "#166534", "#4ade80")
+        + pxTree(296, 360, "#be185d", "#f472b6") + pxTree(274, 382, "#db2777", "#f9a8d4")
+        + pxTree(292, 600, "#be185d", "#f472b6") + pxTree(22, 630, "#15803d", "#22c55e")
+        + pxTree(28, 985, "#15803d", "#4ade80") + pxTree(288, 1005, "#15803d", "#22c55e")
+        + pxLantern(306, 420) + pxLantern(30, 440) + pxLantern(306, 815) + pxLantern(30, 1060)
+        + pxFlower(68, 320, "#f472b6") + pxFlower(262, 460, "#fde047") + pxFlower(92, 680, "#fb7185") + pxFlower(250, 910, "#f472b6") + pxFlower(84, 1090, "#fde047");
 
     const svg = `<svg class="gs-map-svg" viewBox="0 0 360 ${H}" preserveAspectRatio="none" shape-rendering="crispEdges">
       ${scenery}
-      <path d="${pathD}" fill="none" stroke="${isSky ? "rgba(15,23,42,0.75)" : "rgba(43,29,40,0.45)"}" stroke-width="22" stroke-linecap="square" stroke-linejoin="miter"/>
-      <path d="${pathD}" fill="none" stroke="${isSky ? "#4c1d95" : "#b45309"}" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
-      <path d="${pathD}" fill="none" stroke="${isSky ? "#ddd6fe" : "#fef08a"}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="${pathD}" fill="none" stroke="${isSky ? "rgba(15,23,42,0.85)" : "#2b1d28"}" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="${pathD}" fill="none" stroke="${isSky ? "#5b21b6" : "#d97706"}" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="${pathD}" fill="none" stroke="${isSky ? "#312e81" : "#b45309"}" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="${pathD}" fill="none" stroke="${isSky ? "#fde047" : "#fef3c7"}" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="square" stroke-linejoin="miter"/>
     </svg>`;
 
     const nodes = mapStages.map((s, i) => {
@@ -17626,59 +17810,5 @@
 
 
 
-<!-- 獨立彈出式對戰現場視窗（貓友中心／神貓關卡共用） -->
-<div class="modal-backdrop" id="battleArenaModal" style="z-index:190;">
-  <div class="modal" style="max-width:410px;padding:12px;background:linear-gradient(180deg,#fffdf7,#fef3c7);">
-    <h3 style="margin-bottom:6px;">
-      <span>⚔️ 對戰現場</span>
-      <button class="close-btn" id="btnBattleModalTopClose" type="button">✕</button>
-    </h3>
-    <div id="battleArenaPane" style="display:block;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-        <span id="battleTurnBadge" style="font-weight:900;font-size:11.5px;color:#2b1d28;">準備就緒</span>
-        <button class="food-btn" type="button" id="btnBattleSpeed" style="font-size:10.5px;padding:3px 8px;">⚡ 速度：1x</button>
-      </div>
-      <div class="v2-arena" id="v2ArenaStage">
-        <div class="v2-sun"></div>
-        <div class="v2-cloud" style="width:56px;top:16px;left:20px;"></div>
-        <div class="v2-cloud" style="width:40px;top:28px;right:118px;animation-duration:21s;"></div>
-        <div class="v2-mountain" style="left:10px;"></div>
-        <div class="v2-mountain" style="right:56px;width:155px;height:60px;top:86px;opacity:0.28;"></div>
-        <div class="v2-hill" style="left:-24px;"></div>
-        <div class="v2-hill" style="right:-14px;width:170px;"></div>
-        <div class="v2-grass" style="left:14px;top:156px;">🌿</div>
-        <div class="v2-grass" style="left:128px;top:168px;">🌸</div>
-        <div class="v2-grass" style="right:24px;top:160px;">🌱</div>
-        <div class="v2-grass" style="left:48%;bottom:66px;">🌼</div>
-        <div class="v2-spark" style="left:28%;bottom:74px;animation-delay:0s;"></div>
-        <div class="v2-spark" style="left:64%;top:96px;animation-delay:1.1s;"></div>
-        <div class="v2-spark" style="left:45%;top:138px;animation-delay:2.2s;"></div>
-        <div class="v2-move-pill" id="v2MovePill"></div>
-        <canvas id="v2VfxCanvas" width="360" height="296" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;"></canvas>
-        <div class="v2-fx-flash" id="v2FxFlash"></div>
-        <div class="v2-plat v2-plat-foe"></div>
-        <div class="v2-aura-ring" id="v2AuraB" style="width:118px;height:30px;right:23px;top:101px;"></div>
-        <div class="v2-plat v2-plat-me"></div>
-        <div class="v2-aura-ring" id="v2AuraA" style="width:126px;height:32px;left:24px;bottom:27px;"></div>
-        <div class="v2-hud v2-hud-foe" id="v2HudB"></div>
-        <div class="v2-sprite-wrap v2-sprite-foe" id="v2SpriteB"></div>
-        <div class="v2-fx-burst" id="v2BurstB" style="right:30px;top:18px;"></div>
-        <div class="v2-fx-ring" id="v2RingB" style="right:42px;top:30px;"></div>
-        <div class="v2-sprite-wrap v2-sprite-me" id="v2SpriteA"></div>
-        <div class="v2-fx-burst" id="v2BurstA" style="left:36px;bottom:34px;"></div>
-        <div class="v2-fx-ring" id="v2RingA" style="left:48px;bottom:46px;"></div>
-        <div class="v2-hud v2-hud-me" id="v2HudA"></div>
-      </div>
-      <div class="v2-dialog-box" id="battleDialog">準備開戰⋯⋯</div>
-      <div class="v2-log" id="battleLog"></div>
-      <div id="battleResultBanner" style="display:none;margin-top:6px;padding:7px;border-radius:10px;border:2.5px solid #2b1d28;text-align:center;font-weight:900;font-size:12.5px;"></div>
-      <div style="display:flex;gap:6px;margin-top:6px;">
-        <button class="food-btn" type="button" id="btnBattleReplay" style="flex:1;">🔄 重播</button>
-        <button class="food-btn" type="button" id="btnBattleSkip" style="flex:1;background:#fef08a;">⏩ 跳過</button>
-        <button class="food-btn" type="button" id="btnBattleCloseArena" style="flex:1;background:#fca5a5;">✖️ 關閉</button>
-      </div>
-    </div>
-  </div>
-</div>
 </body>
 </html>
