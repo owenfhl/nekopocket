@@ -50,6 +50,16 @@
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea, [contenteditable="true"], .v2-code-box, .cloud-code-pill {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -webkit-touch-callout: default;
   }
 
   input, textarea, select {
@@ -14809,6 +14819,29 @@
   // Battle Modal UI 控制器
   // ------------------------------------------------------------------
   let v2LastBattle = null;
+  let v2BattleStatSettled = false;
+
+  function applyBattleStatOutcome(winnerSide) {
+    if (v2BattleStatSettled) return;
+    v2BattleStatSettled = true;
+    let dHealth = 0;
+    let dHappy = 0;
+    if (winnerSide === "A") {
+      dHealth = -(5 + Math.floor(Math.random() * 6)); // -5 to -10
+      dHappy = 20;
+    } else {
+      dHealth = -20;
+      dHappy = -20;
+    }
+    state.health = Math.max(0, Math.min(100, (Number(state.health) || 0) + dHealth));
+    state.happy = Math.max(0, Math.min(100, (Number(state.happy) || 0) + dHappy));
+    saveJSON(SAVE_KEY, state);
+    renderUI();
+    const banner = document.getElementById("battleResultBanner");
+    const tag = `（💊${dHealth}・💖${dHappy > 0 ? "+" + dHappy : dHappy}）`;
+    if (banner) banner.textContent += ` ${tag}`;
+    showToast(winnerSide === "A" ? `🏆 勝利！體力消耗 ${tag}` : `💥 落敗⋯⋯狀態下降 ${tag}`);
+  }
   let v2ReplayTimer = null;
   let v2ReplaySpeed = 1;
 
@@ -15173,8 +15206,9 @@
     el.classList.add(cls);
   }
 
-  function playBattleReplay(res, catA, catB) {
+  function playBattleReplay(res, catA, catB, isReplay = false) {
     if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
+    if (!isReplay) v2BattleStatSettled = false;
     v2LastBattle = { res, catA, catB };
     document.getElementById("cloudModal")?.classList.add("open");
     switchCloudMainTab("pvp");
@@ -15227,6 +15261,7 @@
       if (dlg) dlg.textContent = res.winner === "A"
         ? `「${catB.name}」倒下了！「${catA.name}」獲得勝利！`
         : `「${catA.name}」倒下了！「${catB.name}」贏得了對戰⋯⋯`;
+      applyBattleStatOutcome(res.winner);
       if (typeof settlePendingWagerIfNeeded === "function") settlePendingWagerIfNeeded(res.winner);
     };
     const step = () => {
@@ -15334,7 +15369,7 @@
     playBattleReplay(res, catA, dec.cat);
   });
   document.getElementById("btnBattleReplay")?.addEventListener("click", () => {
-    if (v2LastBattle) playBattleReplay(v2LastBattle.res, v2LastBattle.catA, v2LastBattle.catB);
+    if (v2LastBattle) playBattleReplay(v2LastBattle.res, v2LastBattle.catA, v2LastBattle.catB, true);
   });
   document.getElementById("btnBattleSkip")?.addEventListener("click", () => {
     if (!v2LastBattle) return;
@@ -15356,6 +15391,7 @@
     banner.textContent = res.winner === "A"
       ? `🏆 我方「${catA.name}」獲勝！（剩 ${res.finalA.hp} HP）`
       : `💥 對方「${catB.name}」獲勝！（剩 ${res.finalB.hp} HP）`;
+    applyBattleStatOutcome(res.winner);
     if (typeof settlePendingWagerIfNeeded === "function") settlePendingWagerIfNeeded(res.winner);
   });
 
@@ -16337,6 +16373,11 @@
   if (getActiveFirebaseConfig()) {
     setTimeout(() => { initCloudConnection(false); }, 2000);
   }
+
+  // 防止手機遊玩時誤觸藍色文字選取與長按彈出選單（輸入框同複製短碼保留）
+  const allowSelectEl = (t) => t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], .v2-code-box, .cloud-code-pill');
+  document.addEventListener("selectstart", (e) => { if (!allowSelectEl(e.target)) e.preventDefault(); });
+  document.addEventListener("contextmenu", (e) => { if (!allowSelectEl(e.target)) e.preventDefault(); });
 
   // 初始化確保當前存檔具備 V2 欄位
   ensureV2State(state);
