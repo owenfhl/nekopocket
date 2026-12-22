@@ -2309,6 +2309,11 @@
             <div id="cloudRoomWaitText" style="font-size:10.5px;font-weight:800;color:#15803d;">⏳ 等待對手中⋯⋯</div>
           </div>
         </div>
+        <div class="cloud-card" style="margin-bottom:8px;background:linear-gradient(135deg,#fffbeb,#fef3c7);">
+          <div style="font-weight:900;margin-bottom:4px;">🎲 隨機對手（即時切磋）</div>
+          <div style="font-size:10.5px;color:#78350f;margin-bottom:6px;">免房號即刻配對一隻戰力相近嘅隨機神貓開打（唔扣金幣、唔影響貓糧）。</div>
+          <button type="button" class="cloud-btn" id="btnCloudRandomOpp" style="width:100%;padding:7px;font-size:12px;background:linear-gradient(135deg,#fde047,#f59e0b);border-color:#2b1d28;font-weight:900;">🎲 搵隻隨機對手開打！</button>
+        </div>
         <div class="cloud-card" style="margin-bottom:0;">
           <div style="font-weight:900;margin-bottom:5px;">⚔️ 加入朋友對戰房</div>
           <div class="cloud-row">
@@ -14855,6 +14860,7 @@
     const eq = (st.equippedSkills || []).filter((id) => V2_SKILL_BY_ID[id]).slice(0, 4);
     const potionsTotal = Object.values(st.statPotions || {}).reduce((a, b) => a + (Number(b) || 0), 0);
     return {
+      name: st.name || (EVO_TREE[formId]?.title) || "我的愛貓",
       formId, element, stats, equippedSkills: eq, potionsTotal, statPotions: Object.assign({}, st.statPotions),
       equippedHat: st.equippedHat || "",
       equippedNeck: st.equippedNeck || "",
@@ -15657,13 +15663,18 @@
   }
 
   function switchBattleTab(tab) {
+    if (tab === "arena") {
+      const arenaPane = document.getElementById("battleArenaPane");
+      if (arenaPane) arenaPane.style.display = "block";
+      return;
+    }
     document.querySelectorAll("[data-battle-tab]").forEach((b) => b.classList.toggle("active", b.dataset.battleTab === tab));
     const cloudPane = document.getElementById("battleCloudRoomPane");
     if (cloudPane) cloudPane.style.display = tab === "cloud" ? "block" : "none";
     const setupPane = document.getElementById("battleSetupPane");
     if (setupPane) setupPane.style.display = tab === "setup" ? "block" : "none";
     const arenaPane = document.getElementById("battleArenaPane");
-    if (arenaPane) arenaPane.style.display = tab === "arena" ? "block" : "none";
+    if (arenaPane) arenaPane.style.display = "block";
   }
 
   function getBattleRoster() {
@@ -15986,6 +15997,8 @@
   }
 
   function playBattleReplay(res, catA, catB, isReplay = false) {
+    if (catA && !catA.name) catA.name = (state && state.name) || (EVO_TREE[catA.formId]?.title) || "我方愛貓";
+    if (catB && !catB.name) catB.name = (EVO_TREE[catB.formId]?.title) || "神秘對手";
     if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
     if (!isReplay) v2BattleStatSettled = false;
     v2LastBattle = { res, catA, catB };
@@ -16153,8 +16166,47 @@
   const closeBattleArenaModal = () => {
     if (v2ReplayTimer) { clearInterval(v2ReplayTimer); v2ReplayTimer = null; }
     document.getElementById("battleArenaModal")?.classList.remove("open");
+    const cp = document.getElementById("battleCloudRoomPane");
+    const sp = document.getElementById("battleSetupPane");
+    if (cp && sp && cp.style.display === "none" && sp.style.display === "none") {
+      switchBattleTab("cloud");
+    }
     sfx("click");
   };
+    document.getElementById("btnCloudRandomOpp")?.addEventListener("click", () => {
+    const catA = refreshBattleMyPreview();
+    const myPow = Math.max(400, getCatPowerScore(catA.stats));
+    const names = ["菠蘿包", "凍檸茶", "奶醬多", "小魚丸", "蛋撻仔", "黑糖喵", "流星爪", "阿財", "柚子茶", "豆腐花", "雲吞喵", "紫薯餅", "糯米糍", "虎皮卷"];
+    const pool = (typeof V2_FORM_IDS !== "undefined" && V2_FORM_IDS.length) ? V2_FORM_IDS : ["k_fluffy"];
+    const myStage = EVO_TREE[catA.formId]?.stage || 1;
+    const cand = pool.filter((fid) => (EVO_TREE[fid]?.stage || 1) === myStage);
+    const fId = (cand.length ? cand : pool)[Math.floor(Math.random() * (cand.length ? cand.length : pool.length))];
+    const el = V2_FORM_ELEMENTS[fId] || ["fire","wood","earth","water","thunder"][Math.floor(Math.random()*5)];
+    const scale = 0.88 + Math.random() * 0.24;
+    const baseSt = computeV2Stats(fId, {}, {});
+    const basePow = Math.max(300, getCatPowerScore(baseSt));
+    const ratio = (myPow * scale) / basePow;
+    const foeStats = {
+      hp: Math.round(baseSt.hp * ratio),
+      atk: Math.round(baseSt.atk * ratio),
+      def: Math.round(baseSt.def * ratio),
+      spd: Math.round(baseSt.spd * (0.9 + Math.random()*0.2)),
+      crit: Math.min(getV2CritCap(fId), Math.max(8, Math.round(baseSt.crit + Math.random()*8))),
+      lck: Math.max(6, Math.round(baseSt.lck + Math.random()*6))
+    };
+    const skPool = (typeof V2_BASIC_SKILLS !== "undefined" ? V2_BASIC_SKILLS : []).filter((s) => s.element === el);
+    const eq = [];
+    for (let k = 0; k < 4 && skPool.length; k++) {
+      const pick = skPool[Math.floor(Math.random() * skPool.length)];
+      if (pick && !eq.includes(pick.id)) eq.push(pick.id);
+    }
+    const foeName = names[Math.floor(Math.random() * names.length)] + "（隨機）";
+    const catB = { name: foeName, formId: fId, element: el, stats: foeStats, equippedSkills: eq, potionsTotal: 0, statPotions: {}, equippedHat: "", equippedNeck: "", equippedBack: "", equippedHatColor: 0, equippedNeckColor: 0, equippedBackColor: 0 };
+    const pairKey = `rand_${Date.now()}_${Math.floor(Math.random()*99999)}`;
+    sfx("click");
+    const res = simulateV2Battle(catA, catB, pairKey);
+    playBattleReplay(res, catA, catB);
+  });
   document.getElementById("btnBattleCloseArena")?.addEventListener("click", closeBattleArenaModal);
   document.getElementById("btnBattleModalTopClose")?.addEventListener("click", closeBattleArenaModal);
   document.getElementById("btnBattleReplay")?.addEventListener("click", () => {
