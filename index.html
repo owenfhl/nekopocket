@@ -1018,6 +1018,15 @@
   .dex-cond { font-size:9px; line-height:1.3; padding:2px 5px; border-radius:6px; background:rgba(15,23,42,0.05); color:#475569; font-weight:700; word-break:break-word; }
   .dex-cond.base { background:#e0f2fe; color:#075985; }
   .dex-cond.ext { background:#fef3c7; color:#92400e; }
+  @keyframes nekoBtnWiggle {
+    0%, 72%, 100% { transform: translate(0, 0) rotate(0deg); }
+    76% { transform: translate(-1.5px, 0) rotate(-2deg); }
+    80% { transform: translate(1.5px, 0) rotate(2deg); }
+    84% { transform: translate(-1px, 0) rotate(-1deg); }
+    88% { transform: translate(1px, 0) rotate(1deg); }
+    92% { transform: translate(0, 0) rotate(0deg); }
+  }
+  #btnCloud.has-unread { animation: nekoBtnWiggle 2.4s ease-in-out infinite; }
   .dex-cond.rare { background:#f3e8ff; color:#6b21a8; }
   .ach-tile { display:flex; align-items:center; gap:8px; border:2px solid #cbd5e1; border-radius:11px; padding:7px 9px; margin-bottom:6px; background:#f8fafc; color:#475569; }
   .ach-tile.ok { border-color:#d97706; background:linear-gradient(135deg,#fffbeb,#fef08a); color:#2b1d28; box-shadow:0 2px 0 rgba(217,119,6,0.22); }
@@ -2230,6 +2239,14 @@
         </div>
       </div>
 
+      <div class="cloud-card" id="cloudRecFriendsCard" style="padding:7px 8px;background:#f8fafc;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <b style="font-size:11px;color:#1e293b;">✨ 推薦在線好友（近 4 小時 · 每次 15 位）</b>
+          <button type="button" class="cloud-btn sky" id="btnCloudRefreshRec" style="padding:2px 7px;font-size:10px;">🔄 換一批</button>
+        </div>
+        <div id="cloudRecFriendList" style="display:flex;flex-direction:column;gap:4px;max-height:210px;overflow-y:auto;font-size:10.5px;color:#64748b;">撳「換一批」搜尋近 4 小時有上線嘅玩家！</div>
+      </div>
+
       <div class="cloud-sq-row" id="cloudSocialQuests">
         <button type="button" class="cloud-sq-chip" id="sqVisit" data-sq="visit">👋 摸貓 0 位<br><span>每位 +🪙3</span></button>
         <button type="button" class="cloud-sq-chip" id="sqCare" data-sq="care">🐟 送禮/幫手 0 位<br><span>每位 +🪙4</span></button>
@@ -3113,7 +3130,7 @@
     hunger: 0.23,
     happy:  0.21,
     clean:  0.22,
-    energy: 0.18
+    energy: 0
   };
   const FREE_CARE_COOLDOWN_MS = 4 * 60 * 60 * 1000; // 4 hour cooldown (emergency only, no spamming!)
   const NEGLECT_MINUTES = 180; // 3 hours at 0 -> special weakened state affecting evolution
@@ -3890,8 +3907,6 @@
         state.energy = clamp(state.energy + 1.0 * dtMin);
       } else if (inSleepWin) {
         state.energy = clamp(state.energy + 0.45 * dtMin);
-      } else {
-        state.energy = clamp(state.energy - BASE_DECAY_PER_MIN.energy * cdMult * dtMin);
       }
       state.clean  = clamp(state.clean  - BASE_DECAY_PER_MIN.clean  * m * dtMin);
       if (state.poops > 0) {
@@ -14267,11 +14282,9 @@
     const hRate = BASE_DECAY_PER_MIN.hunger * cd.mult * rateMult;
     const cRate = BASE_DECAY_PER_MIN.clean * cd.mult * rateMult;
     const pRate = BASE_DECAY_PER_MIN.happy * cd.mult * rateMult;
-    const eRate = BASE_DECAY_PER_MIN.energy * cd.mult * (inSleepWin ? SLEEP_WINDOW_FACTOR : 1.0);
     const hungerEta = state.hunger / Math.max(0.01, hRate);
     const cleanEta = state.clean / Math.max(0.01, cRate);
     const happyEta = state.happy / Math.max(0.01, pRate);
-    const energyZeroEta = state.energy / Math.max(0.01, eRate);
     const energyFullEta = (100 - state.energy) / 3.0;
     const freeFeedLeft = Math.max(0, (state.lastFreeFeedAt || 0) + FREE_CARE_COOLDOWN_MS - Date.now());
     const freeCleanLeft = Math.max(0, (state.lastFreeCleanAt || 0) + FREE_CARE_COOLDOWN_MS - Date.now());
@@ -14292,7 +14305,7 @@
         happy:  `<div class="cd-tile wide ${clsFor(happyEta)}"><div class="cd-label">💖 開心現值 ${Math.round(state.happy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(happyEta)}</div><div class="cd-sub">每分鐘衰減 ${pRate.toFixed(2)} · 摸摸、小遊戲或答冷知識都可加開心</div></div>`,
         energy: state.sleeping
           ? `<div class="cd-tile wide safe"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 回滿倒數</div><div class="cd-val">${state.energy >= 100 ? "已回滿！" : fmtMins(energyFullEta)}</div><div class="cd-sub">線上小睡中 +3.0/分（離線 +2.0/分；普通離線 +1.0/分；飽足/開心/清潔按 1.55× 消耗）</div></div>`
-          : `<div class="cd-tile wide ${clsFor(energyZeroEta)}"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(energyZeroEta)}</div><div class="cd-sub">只用作小遊戲（歸零唔扣健康／唔會虛弱或離世）· 在線每分鐘 -${eRate.toFixed(2)} · 離線 +1/分（睡眠 +2/分、在線睡眠 +3/分）</div></div>`,
+          : `<div class="cd-tile wide safe"><div class="cd-label">⚡ 精力現值 ${Math.round(state.energy)} / 100</div><div class="cd-val">不會自動衰減</div><div class="cd-sub">只用作小遊戲消耗（歸零唔扣健康／唔會虛弱或離世）· 離線 +1/分（睡眠 +2/分、在線睡眠 +3/分、保護窗 +0.45/分）</div></div>`,
         clean:  `<div class="cd-tile wide ${clsFor(cleanEta)}"><div class="cd-label">🫧 清潔現值 ${Math.round(state.clean)} / 100 · 歸零倒數</div><div class="cd-val">${fmtMins(cleanEta)}</div><div class="cd-sub">每分鐘衰減 ${cRate.toFixed(2)} · 清潔費 🪙16 · 免費擦拭冷卻：${fmtMsLeft(freeCleanLeft)}</div></div>`,
         health: `<div class="cd-tile wide ${state.sick || state.health < 50 || anyZero ? "danger" : "safe"}"><div class="cd-label">💊 健康現值 ${Math.round(state.health)} / 100${anyZero ? " · 歸零倒數" : ""}</div><div class="cd-val">${healthEta !== null ? fmtMins(healthEta) : (state.sick ? "生病中（需治療 🪙22）" : "不會扣減（良好）")}</div><div class="cd-sub">${anyZero ? "有其他數值歸零！正以 -0.25/分 下降，請盡快照顧" : "只要飽足/開心/清潔高於 0 就不會扣健康（精力只用作小遊戲）"}</div></div>`
       };
@@ -17045,7 +17058,141 @@
       badge.style.display = count > 0 ? "inline-block" : "none";
     }
     if (dot) dot.style.display = count > 0 ? "block" : "none";
+    const cloudBtn = document.getElementById("btnCloud");
+    if (cloudBtn) cloudBtn.classList.toggle("has-unread", count > 0);
   }
+
+  async function sendCloudFriendRequest(targetCode, targetName = "") {
+    const code = String(targetCode || "").trim().toUpperCase();
+    const myCode = ensureMyFriendCode();
+    if (!code || code.length < 4) { showToast("請輸入有效好友碼"); return false; }
+    if (code === myCode) { showToast("唔可以加自己做好友呀喵～"); return false; }
+    if (loadLocalCloudFriends().includes(code)) { showToast("佢已經喺你好友名冊入面啦！"); return false; }
+    if (!cloudDb || !cloudUser) {
+      const ok = await initCloudConnection(false);
+      if (!ok) return false;
+    }
+    try {
+      const inboxRef = cloudDb.collection("visits").doc(code).collection("inbox");
+      // Prevent duplicate pending request from same sender
+      const existingSnap = await inboxRef.where("fromCode", "==", myCode).limit(10).get();
+      let hasPending = false;
+      existingSnap.forEach((doc) => {
+        const d = doc.data();
+        if (d && d.kind === "friend_req" && !d.claimed) hasPending = true;
+      });
+      if (hasPending) {
+        showToast(`你已經向 ${targetName || code} 發過好友要求，等對方確認中～`);
+        return true;
+      }
+      await inboxRef.add({
+        kind: "friend_req",
+        fromCode: myCode,
+        fromName: state.name || EVO_TREE[state.currentFormId]?.title || "神貓",
+        fromPlayerName: getMyPlayerName(),
+        claimed: false,
+        status: "pending",
+        createdAt: Date.now()
+      });
+      sfx("happy");
+      showToast(`📨 已向 ${targetName || code} 發出好友要求，等對方喺信箱接受！`);
+      return true;
+    } catch (e) {
+      showToast("發送好友要求失敗：" + (e.message || "連線錯誤"));
+      return false;
+    }
+  }
+
+  async function loadCloudRecommendedFriends() {
+    const listEl = document.getElementById("cloudRecFriendList");
+    if (!listEl) return;
+    if (!cloudDb) {
+      listEl.innerHTML = `<div style="padding:6px 0;color:#64748b;">需要連線到雲端先可以搜尋在線玩家。</div>`;
+      return;
+    }
+    listEl.innerHTML = `<div style="padding:6px 0;color:#64748b;">搜尋近 4 小時上線嘅玩家中…</div>`;
+    try {
+      const myCode = ensureMyFriendCode();
+      const existing = new Set(loadLocalCloudFriends());
+      existing.add(myCode);
+      const cutoff = Date.now() - 4 * 60 * 60 * 1000;
+      const snap = await cloudDb.collection("players")
+        .where("updatedAt", ">=", cutoff)
+        .orderBy("updatedAt", "desc")
+        .limit(80)
+        .get();
+      const pool = [];
+      snap.forEach((doc) => {
+        const d = doc.data();
+        const code = d && (d.friendCode || doc.id);
+        if (!code || existing.has(code)) return;
+        pool.push(Object.assign({ friendCode: code }, d));
+      });
+      if (!pool.length) {
+        listEl.innerHTML = `<div style="padding:6px 0;color:#64748b;">近 4 小時暫時未有其他未加入嘅在線玩家。</div>`;
+        return;
+      }
+      // Fisher-Yates shuffle then take up to 15
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const picked = pool.slice(0, 15);
+      const now = Date.now();
+      const avatarQueue = [];
+      listEl.innerHTML = picked.map((d) => {
+        const c = d.friendCode;
+        const formTitle = EVO_TREE[d.formId]?.title || d.formId || "神貓";
+        const mins = Math.max(0, Math.round((now - (d.updatedAt || 0)) / 60000));
+        const dotCls = mins <= 10 ? "on" : "away";
+        const cid = `crecav_${c.replace(/[^A-Z0-9]/g, "")}`;
+        avatarQueue.push({ cid, d });
+        return `<div class="cloud-fitem" style="padding:4px 6px;">
+          <div class="cloud-avatar sm"><canvas id="${cid}" width="96" height="96"></canvas><span class="cloud-dot ${dotCls}"></span></div>
+          <div class="cloud-fmeta">
+            <div class="cloud-fname">${d.playerName ? `<span class="cloud-pname" style="margin-right:3px;">${escapeHtml(d.playerName)}</span>` : ""}${escapeHtml(d.name || formTitle)}</div>
+            <div class="cloud-fsub">
+              <span class="cloud-pill">${escapeHtml(formTitle)}</span>
+              <span>${formatCloudAgo(d.updatedAt)}</span>
+            </div>
+          </div>
+          <button type="button" class="cloud-btn pri" data-crec-add="${escapeHtml(c)}" style="padding:3px 7px;font-size:10px;">➕ 加好友</button>
+        </div>`;
+      }).join("");
+      if (typeof renderRealCatCanvas === "function") {
+        avatarQueue.forEach(({ cid, d }) => {
+          const cv = document.getElementById(cid);
+          if (cv) {
+            renderRealCatCanvas(d.formId || "k_fluffy", {
+              hat: d.equippedHat || "", neck: d.equippedNeck || "", back: d.equippedBack || "",
+              hatC: d.equippedHatColor || 0, neckC: d.equippedNeckColor || 0, backC: d.equippedBackColor || 0
+            }, cv, "happy");
+          }
+        });
+      }
+      listEl.querySelectorAll("[data-crec-add]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const code = btn.dataset.crecAdd;
+          btn.disabled = true;
+          btn.textContent = "發送中…";
+          const sent = await sendCloudFriendRequest(code, code);
+          if (sent) {
+            btn.textContent = "已發要求";
+            btn.style.background = "#94a3b8";
+          } else {
+            btn.disabled = false;
+            btn.textContent = "➕ 加好友";
+          }
+        });
+      });
+    } catch (e) {
+      listEl.innerHTML = `<div style="padding:6px 0;color:#b91c1c;">暫時無法讀取推薦名單（${escapeHtml(e.message || "連線錯誤")}）</div>`;
+    }
+  }
+  document.getElementById("btnCloudRefreshRec")?.addEventListener("click", () => {
+    sfx("click");
+    loadCloudRecommendedFriends();
+  });
 
   async function refreshCloudFriends(forceFresh = false) {
     const listEl = document.getElementById("cloudFriendList");
@@ -17236,36 +17383,109 @@
       const pinnedNoteRows = [];
       const normalRows = [];
       let unreadNotesCnt = 0;
+      let autoAddedFriend = false;
       cloudUnclaimedGifts = [];
+      const curFriendsList = loadLocalCloudFriends();
       snap.forEach(doc => {
         const d = doc.data();
         const isReward = (d.kind === "gift" || d.kind === "clean");
         const isNote = (d.kind === "note");
+        const isFriendReq = (d.kind === "friend_req");
+        const isFriendAccept = (d.kind === "friend_accept");
         const isUnclaimed = isReward && !d.claimed;
-        const isUnreadNote = isNote && !d.claimed;
-        if (isUnreadNote) unreadNotesCnt++;
+        const isPendingReq = isFriendReq && !d.claimed;
+        const isUnreadNote = (isNote || isFriendAccept) && !d.claimed;
+        if (isFriendAccept && d.fromCode && !curFriendsList.includes(d.fromCode)) {
+          curFriendsList.push(d.fromCode);
+          autoAddedFriend = true;
+        }
+        if (isUnreadNote || isPendingReq) unreadNotesCnt++;
         const rCoin = Number(d.coins) || (d.kind === "clean" ? 2 : 3);
         if (isUnclaimed) cloudUnclaimedGifts.push({ id: doc.id, coins: rCoin, kind: d.kind });
-        const ico = d.kind === "gift" ? "🐟" : (d.kind === "clean" ? "🫧" : (isNote ? "📝" : (d.kind === "pet" ? "👋" : "🏠")));
+        const ico = isFriendReq ? "🤝" : (isFriendAccept ? "🎉" : (d.kind === "gift" ? "🐟" : (d.kind === "clean" ? "🫧" : (isNote ? "📝" : (d.kind === "pet" ? "👋" : "🏠")))));
         const sender = d.fromPlayerName ? `${escapeHtml(d.fromPlayerName)}（${escapeHtml(d.fromName || d.fromCode)}）` : escapeHtml(d.fromName || d.fromCode);
-        const label = d.kind === "gift" ? `送咗小魚乾 (+🪙${rCoin})`
+        const label = isFriendReq ? "想加你做好友"
+          : (isFriendAccept ? "已接受你嘅好友要求，自動加入好友！"
+          : (d.kind === "gift" ? `送咗小魚乾 (+🪙${rCoin})`
           : (d.kind === "clean" ? `幫你清潔房間 (+🪙${rCoin}・+4🫧)`
           : (isNote ? `留咗便條：「${escapeHtml(String(d.msg || "").slice(0, 20))}」`
-          : (d.kind === "pet" ? "摸咗你隻貓一下" : "嚟探過你")));
-        const actionHtml = isUnclaimed
-          ? `<button type="button" class="cloud-btn pri" data-cclaim="${doc.id}" data-ccoin="${rCoin}" data-ckind="${d.kind}" style="padding:2px 7px;font-size:10px;">領取</button>`
-          : (isUnreadNote
-            ? `<button type="button" class="cloud-btn" data-cread="${doc.id}" style="padding:2px 7px;font-size:10px;background:#fbcfe8;">已讀</button>`
-            : (d.claimed ? `<span style="font-size:10px;font-weight:900;color:#16a34a;">${isNote ? "已讀" : "已領"}</span>` : `<span style="font-size:9.5px;color:#94a3b8;">${formatCloudAgo(d.createdAt)}</span>`));
-        const pinTag = isUnreadNote ? `<span class="cloud-pin-tag">📌置頂</span>` : "";
-        const rowHtml = `<div class="cloud-inbox-row ${isUnreadNote ? "pinned" : (isUnclaimed ? "unread" : "")}">
+          : (d.kind === "pet" ? "摸咗你隻貓一下" : "嚟探過你")))));
+        const actionHtml = isPendingReq
+          ? `<span style="display:flex;gap:3px;flex-shrink:0;">
+              <button type="button" class="cloud-btn pri" data-cfreq-accept="${doc.id}" data-fcode="${escapeHtml(d.fromCode || "")}" data-fname="${escapeHtml(d.fromName || d.fromCode || "")}" style="padding:2px 6px;font-size:10px;">接受</button>
+              <button type="button" class="cloud-btn ghost" data-cfreq-reject="${doc.id}" style="padding:2px 6px;font-size:10px;">拒絕</button>
+            </span>`
+          : (isUnclaimed
+            ? `<button type="button" class="cloud-btn pri" data-cclaim="${doc.id}" data-ccoin="${rCoin}" data-ckind="${d.kind}" style="padding:2px 7px;font-size:10px;">領取</button>`
+            : (isUnreadNote
+              ? `<button type="button" class="cloud-btn" data-cread="${doc.id}" style="padding:2px 7px;font-size:10px;background:#fbcfe8;">已讀</button>`
+              : (d.claimed
+                ? (isFriendReq
+                  ? `<span style="font-size:10px;font-weight:900;color:${d.status === "rejected" ? "#64748b" : "#16a34a"};">${d.status === "rejected" ? "已拒絕" : "已接受"}</span>`
+                  : `<span style="font-size:10px;font-weight:900;color:#16a34a;">${(isNote || isFriendAccept) ? "已讀" : "已領"}</span>`)
+                : `<span style="font-size:9.5px;color:#94a3b8;">${formatCloudAgo(d.createdAt)}</span>`)));
+        const pinTag = (isUnreadNote || isPendingReq) ? `<span class="cloud-pin-tag">📌置頂</span>` : "";
+        const rowHtml = `<div class="cloud-inbox-row ${(isUnreadNote || isPendingReq) ? "pinned" : (isUnclaimed ? "unread" : "")}">
           <span>${pinTag}${ico} <b>${sender}</b> ${label}</span>${actionHtml}
         </div>`;
-        if (isUnreadNote) pinnedNoteRows.push(rowHtml);
+        if (isUnreadNote || isPendingReq) pinnedNoteRows.push(rowHtml);
         else normalRows.push(rowHtml);
       });
+      if (autoAddedFriend) {
+        saveLocalCloudFriends(curFriendsList);
+        refreshCloudFriends(true);
+      }
       setCloudUnreadBadge(cloudUnclaimedGifts.length + unreadNotesCnt);
       el.innerHTML = pinnedNoteRows.concat(normalRows).join("");
+      el.querySelectorAll("[data-cfreq-accept]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.cfreqAccept;
+          const fcode = btn.dataset.fcode;
+          const fname = btn.dataset.fname;
+          const myCode = ensureMyFriendCode();
+          btn.disabled = true;
+          try {
+            await cloudDb.collection("visits").doc(myCode).collection("inbox").doc(id).update({ claimed: true, status: "accepted" });
+            if (fcode && fcode !== myCode) {
+              const arr = loadLocalCloudFriends();
+              if (!arr.includes(fcode)) {
+                arr.push(fcode);
+                saveLocalCloudFriends(arr);
+              }
+              await cloudDb.collection("visits").doc(fcode).collection("inbox").add({
+                kind: "friend_accept",
+                fromCode: myCode,
+                fromName: state.name || EVO_TREE[state.currentFormId]?.title || "神貓",
+                fromPlayerName: getMyPlayerName(),
+                claimed: false,
+                createdAt: Date.now()
+              });
+            }
+            sfx("happy");
+            showToast(`✅ 已接受 ${fname || fcode} 嘅好友要求！`);
+            refreshCloudFriends(true);
+            refreshCloudInbox();
+          } catch (e) {
+            btn.disabled = false;
+            showToast("接受失敗：" + (e.message || "連線錯誤"));
+          }
+        });
+      });
+      el.querySelectorAll("[data-cfreq-reject]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.cfreqReject;
+          btn.disabled = true;
+          try {
+            await cloudDb.collection("visits").doc(ensureMyFriendCode()).collection("inbox").doc(id).update({ claimed: true, status: "rejected" });
+            sfx("click");
+            showToast("已拒絕該好友要求");
+            refreshCloudInbox();
+          } catch (e) {
+            btn.disabled = false;
+            showToast("操作失敗：" + (e.message || "連線錯誤"));
+          }
+        });
+      });
       el.querySelectorAll("[data-cread]").forEach(btn => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.cread;
@@ -17391,11 +17611,8 @@
     if (!ok) return;
     const doc = await cloudDb.collection("players").doc(raw).get();
     if (!doc.exists) { showToast(`搵唔到好友碼 ${raw}`); return; }
-    const arr = loadLocalCloudFriends();
-    if (!arr.includes(raw)) { arr.push(raw); saveLocalCloudFriends(arr); }
-    document.getElementById("cloudAddCode").value = "";
-    showToast(`✅ 已加 ${doc.data().name || raw} 做好友！`);
-    refreshCloudFriends(true);
+    const sent = await sendCloudFriendRequest(raw, doc.data().name || raw);
+    if (sent) document.getElementById("cloudAddCode").value = "";
   });
   function bounceVisitFriend(msg) {
     const fc = document.getElementById("cloudVisitFriendCol");
