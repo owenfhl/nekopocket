@@ -24585,7 +24585,7 @@ function mjUpdateOrientation() {
 function mjStartTicker() {
   if (mjTicker) clearInterval(mjTicker);
   mjTicker = setInterval(() => {
-    if (!mjRoom || !mjRoom.game || mjRoom.status === 'lobby') return;
+    if (!mjRoom || !mjRoom.game || mjRoom.status === 'lobby' || mjRoom.game.phase === 'ended') return;
     mjRenderClocks();
     const now = Date.now();
     if (mjBusy && mjBusyAt > 0 && now - mjBusyAt > 8000) {
@@ -24594,11 +24594,10 @@ function mjStartTicker() {
       mjBusyAt = 0;
     }
     // 0 心跳模式：只保留房主驅動電腦與超時邏輯（mjLeaveRoom 主動離開依然會即時交棒）
-    if (mjRoom.game.phase === 'ended') return;
     if (mjIsHost(mjRoom)) {
       mjHostTick();
     }
-  }, 400);
+  }, 1000);
 }
 
 function mjHostTick() {
