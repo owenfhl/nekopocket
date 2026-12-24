@@ -22235,6 +22235,32 @@ let mjMySeat = -1;
 let mjSelectedTile = null;
 let mjSelectedKey = '';
 let mjShownResultKey = '';
+let mjShownResultReadyKey = '';
+function mjIsDealerWon(prev, dealerSeat) {
+  return !!(prev && prev.result && prev.result.type === 'win' && Array.isArray(prev.result.winners) && prev.result.winners.some(w => w && w.seat === dealerSeat));
+}
+function mjNextReadyCount(room, game) {
+  const ready = (game && Array.isArray(game.nextReady)) ? game.nextReady : [];
+  let count = 0;
+  for (let s = 0; s < 4; s++) {
+    const info = mjSeatInfo(room, s);
+    if (!info || !info.code || mjIsBot(info) || ready[s]) count++;
+  }
+  return count;
+}
+function mjNextReadyAll(room, game) {
+  return mjNextReadyCount(room, game) >= 4;
+}
+function mjNextBtnHTML(room, game, cls) {
+  const my = mjMySeat;
+  const ready = (game && Array.isArray(game.nextReady)) ? game.nextReady : [];
+  const count = mjNextReadyCount(room, game);
+  const myReady = my >= 0 && !!ready[my];
+  if (myReady) {
+    return '<button type="button" class="' + cls + '" data-mj="next" disabled style="opacity:.72;cursor:default;">已準備 (' + count + '/4)・等緊其他玩家…</button>';
+  }
+  return '<button type="button" class="' + cls + '" data-mj="next">下一鋪 ▶ (' + count + '/4)</button>';
+}
 let mjDingMode = false;
 let mjPeekOpen = true; // 叮牌後預設展開偷睇別家手牌
 function mjIsDingSeat(game, s) {
@@ -22352,7 +22378,7 @@ function mjTileHTML(id, extra = '') {
 }
 
 // 暗槓：別人睇唔到牌面（4 隻蓋牌），自己只顯示 3 蓋 1 明方便記住
-function mjMeldHTML(m, cls = 'xs', isOwner = true) {
+function mjMeldHTML(m, cls = 'xs', isOwner = false) {
   if (!m) return '';
   if (m.type === 'kong_closed') {
     const back = `<div class="mj-tile back ${cls}" title="暗槓"></div>`;
@@ -22797,18 +22823,20 @@ function mjFinishFlowerHu(room, game, opt) {
   (game.flowerHuLog = game.flowerHuLog || []).push({ type: kind, winner, target, pts: totalFan, text: msg });
   if (Array.isArray(game.log)) game.log.push(msg);
 
-  // 更新連莊計數
-  if (winner === game.dealer) {
+  // 更新連莊計數：只有莊家贏先連莊
+  const _flowerDealerWon = (winner === game.dealer);
+  if (_flowerDealerWon) {
     room.dealerStreak = (Number(room.dealerStreak) || 0) + 1;
   } else {
     room.dealerStreak = 0;
   }
 
-  // 若已打滿指定局數，自動清帳
+  // 若已打滿指定局數且並非連莊，自動清帳
   const _maxR = Number(room.maxRounds) || 0;
-  if (_maxR > 0 && game.round >= _maxR) {
+  if (_maxR > 0 && game.round >= _maxR && !_flowerDealerWon) {
     mjSettleAllLai(room, game);
   }
+  game.nextReady = [false, false, false, false];
 
   game.result = {
     type: 'win',
@@ -23571,6 +23599,12 @@ function mjApplyClaimMeld(room, game, seat, c, kind) {
 }
 
 function mjFinishDrawGame(room, game) {
+  room.dealerStreak = 0;
+  const _maxR = Number(room.maxRounds) || 0;
+  if (_maxR > 0 && game.round >= _maxR) {
+    mjSettleAllLai(room, game);
+  }
+  game.nextReady = [false, false, false, false];
   game.result = { type: 'draw', winners: [], tile: null, selfDraw: false, loser: null, rob: false, round: game.round };
   game.phase = 'ended';
   game.claim = null;
@@ -23698,18 +23732,20 @@ function mjFinishWin(room, game, opt) {
     }
   });
   mjApplyLaiRound(room, game, roundTxs).forEach(ev => laiEvents.push(ev));
-  // 更新連莊計數：莊家有份贏 → 連莊 +1，否則歸零
-  if (winners.indexOf(game.dealer) >= 0) {
+  // 更新連莊計數：莊家有份贏 → 連莊 +1，否則歸零（非莊家食糊唔會變莊）
+  const _dealerWon = winners.indexOf(game.dealer) >= 0;
+  if (_dealerWon) {
     room.dealerStreak = (Number(room.dealerStreak) || 0) + 1;
   } else {
     room.dealerStreak = 0;
   }
   game.laiEvents = laiEvents;
-  // 若已打滿指定局數，完場自動結清所有暫記拉數
+  // 若已打滿指定局數且並非連莊，完場自動結清所有暫記拉數
   const _maxR = Number(room.maxRounds) || 0;
-  if (_maxR > 0 && game.round >= _maxR) {
+  if (_maxR > 0 && game.round >= _maxR && !_dealerWon) {
     mjSettleAllLai(room, game);
   }
+  game.nextReady = [false, false, false, false];
   if (opt.rob) {
     (game.melds[bySeat] || []).forEach(m => {
       if (m.type === 'kong_added' && m.tile === opt.tile) m.type = 'pong';
@@ -24366,6 +24402,7 @@ function mjOpenRoom(code, seed) {
   mjSelectedTile = null;
   mjDingMode = false;
   mjShownResultKey = '';
+  mjShownResultReadyKey = '';
   const el = document.getElementById('mjGame');
   if (el) el.classList.add('open');
   mjLockLandscape();
@@ -24498,6 +24535,7 @@ function mjCloseRoom() {
   mjSelectedTile = null;
   mjDingMode = false;
   mjShownResultKey = '';
+  mjShownResultReadyKey = '';
   mjHostBeatLast = 0;
   mjHostBeatInFlight = false;
   mjLastSeenBeatVal = 0;
@@ -24936,17 +24974,41 @@ function mjActNextRound() {
   mjTx((room) => {
     if (!room.seats || room.seats.filter(s => !!s).length < 4) { reason = '要四位朋友齊人先可以開局'; return false; }
     const prev = room.game;
-    if (prev && prev.phase !== 'ended') { reason = '呢局仲未完'; return false; }
-    let nextDealer = (Number(room.dealer) || 0);
-    if (prev && prev.result && prev.result.type === 'win' && prev.result.winners && prev.result.winners.length) {
-      nextDealer = prev.result.winners[0].seat;
-    } else if (prev && prev.result && prev.result.type === 'draw') {
-      nextDealer = mjNextSeat(room, nextDealer);
+    if (!prev || prev.phase !== 'ended') { reason = '呢局仲未完'; return false; }
+    const my = (room.seats || []).findIndex(s => s && s.code === ensureMyFriendCode());
+    if (my < 0) { reason = '你唔喺座位入面'; return false; }
+    const prevDealer = (prev.dealer !== undefined && prev.dealer !== null)
+      ? Number(prev.dealer)
+      : (Number(room.dealer) || 0);
+    const dealerWon = mjIsDealerWon(prev, prevDealer);
+    const curRound = Math.max(1, Number(prev.round) || Number(room.round) || 1);
+    const maxR = Number(room.maxRounds) || 0;
+    if (maxR > 0 && curRound >= maxR && !dealerWon) { reason = '已打滿全部局數'; return false; }
+
+    prev.nextReady = Array.isArray(prev.nextReady) ? prev.nextReady.slice(0, 4) : [false, false, false, false];
+    prev.nextReady[my] = true;
+    for (let s = 0; s < 4; s++) {
+      const info = mjSeatInfo(room, s);
+      if (mjIsBot(info)) prev.nextReady[s] = true;
     }
-    room.round = (Number(room.round) || 1) + 1;
-    room.dealer = nextDealer;
-    room.game = mjNewGame(room, room.round, nextDealer);
-    room.status = 'playing';
+
+    if (mjNextReadyAll(room, prev)) {
+      let nextDealer = prevDealer;
+      let nextRound = curRound;
+      if (dealerWon) {
+        // 連莊：莊家不變，圈數維持不變（廣東牌制）
+        nextDealer = prevDealer;
+      } else {
+        // 非莊家食糊或流局：莊家順延至下一家，圈數推進 +1，連莊歸零
+        nextDealer = mjNextSeat(room, prevDealer);
+        nextRound = curRound + 1;
+        room.dealerStreak = 0;
+      }
+      room.round = nextRound;
+      room.dealer = nextDealer;
+      room.game = mjNewGame(room, nextRound, nextDealer);
+      room.status = 'playing';
+    }
     room.updatedAt = Date.now();
     return true;
   }).then(ok => { if (!ok && reason) mjToast(reason); });
@@ -25627,7 +25689,7 @@ function mjPlateHTML(room, game, seat, opts) {
     scoreHtml + '</div>';
 }
 
-function mjMeldsHTML(melds, cls, isOwner = true) {
+function mjMeldsHTML(melds, cls, isOwner = false) {
   if (!melds || !melds.length) return '';
   return melds.map(m => mjMeldHTML(m, cls, isOwner)).join('');
 }
@@ -25665,7 +25727,7 @@ function mjOtherSeatHTML(room, game, seat, layout) {
   const plate = mjPlateHTML(room, game, seat, { short: side ? 5 : 8 });
   let meldHtml = '';
   if (room.status !== 'lobby' && game) {
-    const melds = mjMeldsHTML(game.melds && game.melds[seat], 'xs') + mjFlowersHTML(game.flowers && game.flowers[seat]);
+    const melds = mjMeldsHTML(game.melds && game.melds[seat], 'xs', false) + mjFlowersHTML(game.flowers && game.flowers[seat]);
     if (melds) meldHtml = '<div class="mj-melds-row">' + melds + '</div>';
   }
   if (top && (backsHtml || meldHtml)) {
@@ -25761,16 +25823,22 @@ function mjRender() {
   if (resEl) {
     if (game && game.phase === 'ended' && room.status !== 'lobby') {
       const key = (room.code || '') + ':' + (game.round || 0) + ':' + (game.result ? game.result.type : '') + ':' + (game.result && game.result.winners ? game.result.winners.map(w => w.seat + '-' + w.fan).join(',') : '');
-      if (mjShownResultKey !== key) {
+      const readyKey = (Array.isArray(game.nextReady) ? game.nextReady : []).map(x => x ? '1' : '0').join('');
+      const isNewResult = mjShownResultKey !== key;
+      if (isNewResult || mjShownResultReadyKey !== (key + '|' + readyKey)) {
         mjShownResultKey = key;
+        mjShownResultReadyKey = key + '|' + readyKey;
         resEl.innerHTML = mjResultHTML(room, game);
         resEl.classList.add('show');
-        if (game.result && game.result.type === 'win') { sfx('happy'); mjFxBurst('win'); }
-        else sfx('miss');
+        if (isNewResult) {
+          if (game.result && game.result.type === 'win') { sfx('happy'); mjFxBurst('win'); }
+          else sfx('miss');
+        }
       }
     } else {
       if (resEl.classList.contains('show')) { resEl.classList.remove('show'); resEl.innerHTML = ''; }
       mjShownResultKey = '';
+  mjShownResultReadyKey = '';
     }
   }
 
@@ -25966,8 +26034,11 @@ function mjClickTile(id, key, rawIdx) {
 function mjActionsHTML(room, game, my) {
   if (room.status === 'lobby' || !game) return '';
   if (game.phase === 'ended') {
-    if (mjIsHost(room)) return '<button type="button" class="mj-act play" data-mj="next">下一局 ▶</button>';
-    return '<span class="mj-wait">等待房主開始下一局…</span>';
+    const _maxR = Number(room.maxRounds) || 0;
+    const _dealerWon = mjIsDealerWon(game, game.dealer);
+    const _isFinal = _maxR > 0 && game.round >= _maxR && !_dealerWon;
+    if (_isFinal) return '<span class="mj-wait">已打滿全部局數</span>';
+    return mjNextBtnHTML(room, game, 'mj-act play');
   }
   const parts = [];
   if (game.robSevenOffer && (game.robSevenOffer.winner === my || game.robSevenOffer.oneSeat === my)) {
@@ -26199,7 +26270,8 @@ function mjResultHTML(room, game) {
   if (!r) return '';
   const wins = ['東', '南', '西', '北'];
   const maxR = Number(room.maxRounds) || 0;
-  const isFinal = maxR > 0 && game.round >= maxR;
+  const dealerWon = mjIsDealerWon(game, game.dealer);
+  const isFinal = maxR > 0 && game.round >= maxR && !dealerWon;
   const dStreak = Math.max(0, Number(room.dealerStreak) || 0);
   const dealerName = escapeHtml(mjShort(mjSeatName(room, game.dealer), 6));
   const scores = room.scores || [0, 0, 0, 0];
@@ -26230,6 +26302,7 @@ function mjResultHTML(room, game) {
       headTxt = (r.winners && r.winners.length > 1) ? '🎉 雙／三響食胡！' : '🎉 食胡！';
       subTxt = escapeHtml(mjSeatName(room, r.loser)) + ' 出銃';
     }
+    subTxt += dealerWon ? '・莊家連莊（圈數維持）' : '・下局順延下一家做莊';
   }
 
   let body = '';
@@ -26397,10 +26470,8 @@ function mjResultHTML(room, game) {
 
   // 底部固定按鈕列
   const btns = [];
-  if (mjIsHost(room)) {
-    if (!isFinal) btns.push('<button type="button" class="mj-mini-btn pri" data-mj="next">下一局 ▶</button>');
-  } else {
-    btns.push('<span class="mj-wait">等待房主開始下一局…</span>');
+  if (!isFinal) {
+    btns.push(mjNextBtnHTML(room, game, 'mj-mini-btn pri'));
   }
   btns.push('<button type="button" class="mj-mini-btn" data-mj="copyLog" style="background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;border-color:#0369a1;">📋 紀錄</button>');
   btns.push('<button type="button" class="mj-mini-btn" data-mj="leave" style="background:linear-gradient(180deg,#cbd5e1,#94a3b8);color:#0f172a;border-color:#475569;">離開</button>');
