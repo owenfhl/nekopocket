@@ -23430,6 +23430,7 @@ function mjCatDiceHTML(roll, isRolling, seed) {
 // ---- 莊家手動按鍵擲換牌骰子（第一次／第二次共用）----
 function mjActRollSwapDice() {
   let reason = '';
+  let _rolledTs = 0;
   mjTx((r, g) => {
     if (!g || g.phase !== 'swaproll' || !g.swap) return false;
     const my = mjFindMySeat(r);
@@ -23437,6 +23438,7 @@ function mjActRollSwapDice() {
     if (g.swap.roll > 0) return false;
     const roll = 1 + Math.floor(Math.random() * 6);
     const now = Date.now();
+    _rolledTs = now;
     g.swap.roll = roll;
     g.swap.rolledAt = now;
     g.swap.deadline = now + 2800;
@@ -23445,13 +23447,7 @@ function mjActRollSwapDice() {
     return true;
   }).then(ok => {
     if (ok) {
-      sfx('click');
-      mjHaptic(28);
-      if (typeof mjPlayTileClackSfx === 'function') {
-        setTimeout(() => { try { mjPlayTileClackSfx(false, false); } catch (e) {} }, 860);
-        setTimeout(() => { try { mjPlayTileClackSfx(false, false); } catch (e) {} }, 1150);
-        setTimeout(() => { try { mjPlayTileClackSfx(false, false); } catch (e) {} }, 1400);
-      }
+      mjHaptic(32);
       setTimeout(() => { if (mjRoom && mjIsHost(mjRoom)) mjHostTick(); }, 2850);
     } else if (reason) {
       mjToast(reason);
@@ -25619,6 +25615,7 @@ function mjGetAudioCtx() {
     if (!AC) return null;
     if (typeof audioCtx !== 'undefined') {
       audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
     if (!window._mjFallbackCtx) window._mjFallbackCtx = new AC();
@@ -25674,36 +25671,183 @@ function mjPlayTileClackSfx(isDing, isHot) {
   const ctx = mjGetAudioCtx();
   if (!ctx) return;
   if (!isDing && !isHot) {
-    // 普通出牌：保持輕柔唔刺耳
-    mjPlayNoiseTick(ctx, 1850, 2.2, 0.038, 0.085);
-    mjPlayTone(ctx, 165, 0.065, 'triangle', 0.072, 78);
+    // 普通出牌：手機喇叭都清晰聽到嘅脆響拍枱聲
+    mjPlayNoiseTick(ctx, 1850, 1.1, 0.065, 0.65);
+    mjPlayNoiseTick(ctx, 880, 1.2, 0.055, 0.48);
+    mjPlayTone(ctx, 460, 0.09, 'triangle', 0.36, 150);
+    mjPlayTone(ctx, 190, 0.095, 'sine', 0.32, 82);
     return;
   }
   if (isHot) {
     // 天叮／地叮：震撼重拍（配合 mj-hot-shake 震動＋旋轉光環）
-    mjPlayNoiseTick(ctx, 2400, 1.5, 0.07, 0.24);
-    mjPlayNoiseTick(ctx, 1100, 1.8, 0.09, 0.18);
-    mjPlayTone(ctx, 138, 0.34, 'sine', 0.24, 36);       // 沉實低音爆擊
-    mjPlayTone(ctx, 210, 0.16, 'triangle', 0.18, 62);   // 厚重木桌拍響
+    mjPlayNoiseTick(ctx, 2400, 1.5, 0.075, 0.32);
+    mjPlayNoiseTick(ctx, 1100, 1.8, 0.09, 0.24);
+    mjPlayTone(ctx, 138, 0.34, 'sine', 0.30, 36);       // 沉實低音爆擊
+    mjPlayTone(ctx, 210, 0.16, 'triangle', 0.24, 62);   // 厚重木桌拍響
     // 電光上揚五聲金鈴掃弦
     [587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, idx) => {
       setTimeout(() => {
-        mjPlayTone(ctx, f, idx === 4 ? 0.42 : 0.18, idx < 2 ? 'triangle' : 'sine', idx === 4 ? 0.085 : 0.06);
+        mjPlayTone(ctx, f, idx === 4 ? 0.42 : 0.18, idx < 2 ? 'triangle' : 'sine', idx === 4 ? 0.10 : 0.072);
       }, idx * 42);
     });
     setTimeout(() => {
-      mjPlayTone(ctx, 1760, 0.38, 'sine', 0.048);
+      mjPlayTone(ctx, 1760, 0.38, 'sine', 0.06);
     }, 240);
   } else {
     // 普通叮：清脆重拍＋低音下沉＋雙音金鈴
-    mjPlayNoiseTick(ctx, 2150, 1.9, 0.055, 0.17);
-    mjPlayTone(ctx, 118, 0.22, 'sine', 0.16, 44);       // 結實低音衝擊
-    mjPlayTone(ctx, 185, 0.11, 'triangle', 0.13, 72);
+    mjPlayNoiseTick(ctx, 2150, 1.85, 0.058, 0.26);
+    mjPlayTone(ctx, 118, 0.22, 'sine', 0.24, 44);       // 結實低音衝擊
+    mjPlayTone(ctx, 185, 0.11, 'triangle', 0.20, 72);
     setTimeout(() => {
-      mjPlayTone(ctx, 987.77, 0.2, 'sine', 0.065);
-      mjPlayTone(ctx, 1479.98, 0.24, 'sine', 0.045);
+      mjPlayTone(ctx, 987.77, 0.2, 'sine', 0.08);
+      mjPlayTone(ctx, 1479.98, 0.24, 'sine', 0.06);
     }, 32);
   }
+}
+
+// 擬真物理建模麻將骰子音效（非諧波亞克力共鳴＋短距木枱房間早期反射＋自然絨布摩擦）
+function mjPlayDiceRollSfx() {
+  if (typeof soundOn !== 'undefined' && !soundOn) return;
+  if (mjAudioCfg.muteAll) return;
+  const ctx = mjGetAudioCtx();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); }
+  const t0 = ctx.currentTime;
+
+  // 母線壓縮 + 極短房間木枱早期反射（營造真實空間距離感，唔再乾扁貼耳）
+  const dry = ctx.createGain();
+  dry.gain.setValueAtTime(0.92, t0);
+  const comp = ctx.createDynamicsCompressor ? ctx.createDynamicsCompressor() : null;
+  const out = comp || ctx.destination;
+  if (comp) {
+    comp.threshold.setValueAtTime(-10, t0);
+    comp.knee.setValueAtTime(12, t0);
+    comp.ratio.setValueAtTime(5, t0);
+    comp.attack.setValueAtTime(0.002, t0);
+    comp.release.setValueAtTime(0.07, t0);
+    comp.connect(ctx.destination);
+  }
+  dry.connect(out);
+
+  // 兩道極短早期反射（24ms／52ms 經低通模擬木枱同牆壁吸收）
+  const makeTap = (delaySec, gainVal, lpFreq) => {
+    try {
+      const d = ctx.createDelay(0.1);
+      d.delayTime.setValueAtTime(delaySec, t0);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(lpFreq, t0);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(gainVal, t0);
+      dry.connect(d); d.connect(lp); lp.connect(g); g.connect(out);
+    } catch (e) {}
+  };
+  makeTap(0.024, 0.22, 2400);
+  makeTap(0.052, 0.11, 1500);
+
+  // 共用噪音緩衝
+  const sr = ctx.sampleRate;
+  const mkNoise = (dur) => {
+    const len = Math.max(1, Math.floor(sr * dur));
+    const buf = ctx.createBuffer(1, len, sr);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    return buf;
+  };
+  const nBuf = mkNoise(0.28);
+
+  // 單次真實亞克力／密胺麻將骰子撞擊絨布＋木枱底板
+  const dieClack = (delay, intensity, toneScale) => {
+    const t = t0 + delay;
+    const v = Math.max(0.04, Math.min(1, intensity));
+    const p = toneScale || 1;
+    // 1) 硬殼瞬態（3.8kHz–5.2kHz 窄帶極短「噠」）
+    try {
+      const s = ctx.createBufferSource();
+      s.buffer = nBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime((3600 + Math.random() * 900) * p, t);
+      bp.Q.setValueAtTime(2.6, t);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.68 * v, t + 0.0012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.015);
+      s.connect(bp); bp.connect(g); g.connect(dry);
+      s.start(t); s.stop(t + 0.022);
+    } catch (e) {}
+
+    // 2) 非諧波硬質骰身模態（1.0 : 1.71 : 2.84 — 似真實骰仔而非電子音）
+    [[860, 0.28, 0.028], [1470, 0.18, 0.020], [2440, 0.12, 0.013]].forEach(([f, amp, dur]) => {
+      try {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        const jitter = 0.96 + Math.random() * 0.08;
+        osc.frequency.setValueAtTime(f * p * jitter, t);
+        osc.frequency.exponentialRampToValueAtTime(f * p * jitter * 0.88, t + dur);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(amp * v, t + 0.0015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g); g.connect(dry);
+        osc.start(t); osc.stop(t + dur + 0.008);
+      } catch (e) {}
+    });
+
+    // 3) 絨布吸收過嘅木枱底層悶響
+    try {
+      const s = ctx.createBufferSource();
+      s.buffer = nBuf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(420 * p, t);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.55 * v, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
+      s.connect(lp); lp.connect(g); g.connect(dry);
+      s.start(t); s.stop(t + 0.056);
+    } catch (e) {}
+  };
+
+  // 真實絨布摩擦聲（貓手捧起／骰子滑停）
+  const feltBrush = (delay, dur, fStart, fEnd, vol) => {
+    try {
+      const t = t0 + delay;
+      const s = ctx.createBufferSource();
+      s.buffer = nBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.setValueAtTime(0.95, t);
+      bp.frequency.setValueAtTime(fStart, t);
+      bp.frequency.exponentialRampToValueAtTime(fEnd, t + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + dur * 0.28);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(bp); bp.connect(g); g.connect(dry);
+      s.start(t); s.stop(t + dur + 0.018);
+    } catch (e) {}
+  };
+
+  // ---- 貼合真實物理節奏與 1.8s 動畫關鍵幀 ----
+  // 0.23s（13%）：貓手正式貼到骰子瞬間輕擦＋輕微拿起
+  feltBrush(0.17, 0.10, 420, 680, 0.22);
+  dieClack(0.235, 0.18, 1.12);
+
+  // 0.44s（25%）：甩手出手空氣擦聲（短促乾淨，唔浮誇）
+  feltBrush(0.43, 0.16, 520, 1480, 0.28);
+
+  // 0.86s（48%）：首次重擊綠色麻將枱（雙接觸：先角撞、18ms 後平面拍實）
+  dieClack(0.855, 0.45, 1.16);
+  dieClack(0.875, 1.0, 0.96);
+  feltBrush(0.88, 0.09, 640, 320, 0.26);
+
+  // 1.15s（64%）：第 2 下彈跳落枱（單次乾淨回響）
+  dieClack(1.150, 0.56, 1.06);
+
+  // 1.40s（78%）：最後一下輕微停定「答」一聲，即刻收音（停定零多餘尾音）
+  dieClack(1.400, 0.28, 1.10);
 }
 
 // ============== 生成式演進麻雀 BGM（超過 5 分鐘唔會重複：多和弦進行 × 4 樂章 × 動態樂器層次） ==============
@@ -25918,7 +26062,7 @@ function mjBgmStop() {
   if (typeof startBgmIfEnabled === 'function') startBgmIfEnabled();
 }
 
-let mjFxState = { disc: -1, turn: -1, hand: -1, phase: '', ding: [false, false, false, false], chaseTs: -1 };
+let mjFxState = { disc: -1, turn: -1, hand: -1, phase: '', ding: [false, false, false, false], chaseTs: -1, diceRollTs: -1 };
 function mjFxInit() {
   const c = mjEl('mjFx');
   if (!c) return;
@@ -26134,6 +26278,8 @@ function mjEmitFx(room, game) {
   }
   if (game.phase === 'discard' && game.turn === mjMySeat && mjFxState.turn !== game.turn) sfx('click');
   if (mjFxState.hand >= 0 && myHand > mjFxState.hand && game.phase === 'discard' && game.turn === mjMySeat) sfx('click');
+  const _curDiceTs = (game.swap && Number(game.swap.rolledAt)) || 0;
+  if (game.phase === 'swaproll' && _curDiceTs === 0) mjFxState.diceRollTs = 0;
   if (game.lastChaseAlert && game.lastChaseAlert.ts && game.lastChaseAlert.ts !== mjFxState.chaseTs) {
     if (mjFxState.chaseTs >= 0) {
       mjToast(game.lastChaseAlert.text);
@@ -26490,8 +26636,19 @@ function mjRenderMe(room, game) {
     }
     sfEl.classList.toggle('show', !!sfHtml);
     sfEl.classList.toggle('on-table', !!(game && room.status !== 'lobby' && game.phase === 'swaproll'));
-    if (sfHtml) mjSetHTML(sfEl, sfHtml);
-    else mjSetHTML(sfEl, '');
+    const _didRenderSF = sfHtml ? mjSetHTML(sfEl, sfHtml) : (mjSetHTML(sfEl, ''), false);
+    if (_didRenderSF && game && game.phase === 'swaproll' && game.swap && game.swap.roll > 0) {
+      const _rk = (Number(game.swap.round) || Number(game.swapRound) || 1) + ':' + (Number(game.swap.rolledAt) || 0) + ':' + game.swap.roll;
+      if (mjFxState.diceRollTs !== _rk) {
+        mjFxState.diceRollTs = _rk;
+        if (Math.abs(Date.now() - (Number(game.swap.rolledAt) || Date.now())) < 5000) {
+          requestAnimationFrame(() => {
+            mjPlayDiceRollSfx();
+            mjHaptic([24, 30, 18]);
+          });
+        }
+      }
+    }
   }
   const peekEl = mjEl('mjPeekPanel');
   if (peekEl) {
@@ -27070,7 +27227,7 @@ function mjBindEvents() {
     if (act === 'addBot') { mjActAddBot(Number(t.dataset.seat)); return; }
     if (act === 'fillBots') { mjActFillBots(); return; }
     if (act === 'rmBot') { mjActRemoveBot(Number(t.dataset.seat)); return; }
-    if (act === 'rollSwapDice') { mjActRollSwapDice(); return; }
+    if (act === 'rollSwapDice') { const _c = mjGetAudioCtx(); if (_c && _c.state === 'suspended') _c.resume().catch(() => {}); mjActRollSwapDice(); return; }
     if (act === 'chooseSwap') { mjActChooseSwapCount(t.dataset.n); return; }
     if (act === 'swapPick') { mjActSwapDrawPick(t.dataset.owner, t.dataset.idx); return; }
     if (act === 'swap2Yes') { mjActSwap2Decision(true); return; }
