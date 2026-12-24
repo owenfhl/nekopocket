@@ -2461,7 +2461,8 @@
   .mj-tags{display:flex;gap:.16em;}
   .mj-tag{font-size:.54em;line-height:1.35;padding:0 .28em;border-radius:.24em;font-weight:900;color:#fff;background:#0f766e;white-space:nowrap;}
   .mj-tag.ding{background:linear-gradient(180deg,#38bdf8,#0369a1);color:#fff;border:1px solid #e0f2fe;font-size:10px;padding:1px 5px;}
-  .mj-tag.dealer{background:linear-gradient(180deg,#ffd84d,#e5a11b);color:#3a2408;}
+  .mj-tag.dealer{background:linear-gradient(180deg,#f5d061,#d49b24);color:#2b1a04;border:1px solid #7a520c;font-size:.6em;line-height:1.3;padding:0 .38em;border-radius:.28em;letter-spacing:.03em;}
+  .mj-plate.is-dealer{border-color:rgba(245,208,97,.78);}
   /* 其他玩家叮牌：成個名牌亮起光框＋高對比角標，全場一眼睇到 */
   .mj-plate.is-ding{
     border:2px solid #38bdf8;
@@ -22244,6 +22245,17 @@ function mjDealerBonusFan(room) {
   const st = Math.max(0, Number(room && room.dealerStreak) || 0);
   return Math.min(11, 1 + 2 * st); // 1 / 3 / 5 / 7 / 9 / 11 (最大 11)
 }
+function mjCircleText(roundNo, maxRounds) {
+  const r = Math.max(1, Number(roundNo) || 1);
+  const circleNo = Math.floor((r - 1) / 4) + 1;
+  const subNo = ((r - 1) % 4) + 1;
+  const windName = ['東', '南', '西', '北'][(circleNo - 1) % 4];
+  const maxR = Number(maxRounds) || 0;
+  const maxC = maxR > 0 ? Math.max(1, Math.round(maxR / 4)) : 0;
+  return maxC > 0
+    ? ('第 ' + circleNo + '/' + maxC + ' 圈・' + windName + subNo)
+    : ('第 ' + circleNo + ' 圈・' + windName + subNo);
+}
 let mjSwapPicked = []; // [{id, idx}]
 let mjHandView = [];
 let mjBotLastAct = 0;
@@ -25590,7 +25602,11 @@ function mjPlateHTML(room, game, seat, opts) {
   const name = filled ? (info.playerName || info.catName || info.code) : '空位';
   const sc = (room.scores && room.scores[seat]) || 0;
   const wins = ['東', '南', '西', '北'];
-  const isDealer = !!(game && game.dealer === seat);
+  const dealerSeat = (game && game.dealer !== undefined && game.dealer !== null)
+    ? Number(game.dealer)
+    : Number(room.dealer || 0);
+  const isDealer = !!(room.status !== 'lobby' && !isNaN(dealerSeat) && dealerSeat === seat);
+  const dStreak = Math.max(0, Number(room && room.dealerStreak) || 0);
   const formId = (info && info.formId) || 'k_fluffy';
   const nm = mjShort(name, o.short || 7);
   const isTianDing = !!(game && game.tianDing && game.tianDing[seat]);
@@ -25599,15 +25615,14 @@ function mjPlateHTML(room, game, seat, opts) {
   const isHotDing = !!(isTianDing || isDeiDing);
   const dingTxt = isTianDing ? '⚡天叮' : (isDeiDing ? '🔥地叮' : '🔔已叮');
   let tags = '';
-  if (isDealer) tags += '<span class="mj-tag dealer">莊</span>';
+  if (isDealer) tags += '<span class="mj-tag dealer">' + (dStreak > 0 ? ('莊·連' + dStreak) : '莊') + '</span>';
   if (isAnyDing) tags += '<span class="mj-tag ding">' + (isTianDing ? '天叮' : (isDeiDing ? '地叮' : '叮')) + '</span>';
-  if (filled && room.seats && room.seats[0] && room.seats[0].code === info.code) tags += '<span class="mj-tag">房主</span>';
   const scoreHtml = room.scores ? `<span class="mj-score ${sc < 0 ? 'neg' : ''}">${mjScoreText(sc)}</span>` : '';
   const dingBadge = isAnyDing ? '<span class="mj-ding-badge' + (isHotDing ? ' hot' : '') + '">' + dingTxt + '</span>' : '';
   const ava = filled
     ? `<span class="mj-ava"><canvas width="72" height="72" data-ava="${escapeHtml(formId)}"></canvas><span class="mj-wind${isDealer ? ' dealer' : ''}">${wins[seat] || '東'}</span></span>`
     : '<span class="mj-ava" style="display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:.8em;">?</span>';
-  return '<div class="mj-plate' + (active ? ' active' : '') + (isAnyDing ? ' is-ding' : '') + (isHotDing ? ' is-hot-ding' : '') + '">' + dingBadge + ava +
+  return '<div class="mj-plate' + (active ? ' active' : '') + (isDealer ? ' is-dealer' : '') + (isAnyDing ? ' is-ding' : '') + (isHotDing ? ' is-hot-ding' : '') + '">' + dingBadge + ava +
     '<span class="mj-plate-body"><span class="mj-name">' + escapeHtml(nm) + '</span>' + (tags ? '<span class="mj-tags">' + tags + '</span>' : '') + '</span>' +
     scoreHtml + '</div>';
 }
@@ -25691,7 +25706,7 @@ function mjRender() {
   mjFxInit();
 
   mjSetText('mjHeadRoom', '房號 ' + (room.code || '----'));
-  const roundTxt = room.status === 'lobby' ? '等待開局' : ('第 ' + (game ? game.round : (room.round || 1)) + ' 局');
+  const roundTxt = room.status === 'lobby' ? '等待開局' : mjCircleText(game ? game.round : (room.round || 1), room.maxRounds);
   mjSetText('mjHeadRound', roundTxt);
   mjSetText('mjDialRound', roundTxt);
 
@@ -26124,10 +26139,11 @@ function mjLobbyHTML(room) {
     '<div class="mj-code-row"><span class="mj-code-label">房號</span><span class="mj-code">' + escapeHtml(room.code || '----') + '</span>' +
     '<span class="mj-code-btns">' + codeBtns + '</span></div>' +
     '<div class="mj-lobby-opts">' +
-      '<div class="mj-opt-grp"><span class="mj-opt-lbl">局數</span>' +
-        [4, 8, 16, 0].map(n => {
+      '<div class="mj-opt-grp"><span class="mj-opt-lbl">圈數</span>' +
+        [1, 2, 4, 8, 12, 0].map(c => {
+          const v = c * 4;
           const cur = (room.maxRounds === undefined ? 0 : Number(room.maxRounds));
-          return '<button type="button" class="mj-opt-btn' + (cur === n ? ' on' : '') + '" data-mj="setOpt" data-k="maxRounds" data-v="' + n + '"' + (isHost ? '' : ' disabled') + '>' + (n === 0 ? '無限' : (n + ' 局')) + '</button>';
+          return '<button type="button" class="mj-opt-btn' + (cur === v ? ' on' : '') + '" data-mj="setOpt" data-k="maxRounds" data-v="' + v + '"' + (isHost ? '' : ' disabled') + '>' + (c === 0 ? '無限' : (c + ' 圈')) + '</button>';
         }).join('') +
       '</div>' +
       '<div class="mj-opt-grp"><span class="mj-opt-lbl">出牌</span>' +
@@ -26219,7 +26235,7 @@ function mjResultHTML(room, game) {
   let body = '';
   body += '<div class="mj-rs-hero ' + heroCls + '">' +
     '<div class="mj-rs-pills">' +
-      '<span class="mj-rs-pill">第 ' + game.round + (maxR > 0 ? (' / ' + maxR) : '') + ' 局</span>' +
+      '<span class="mj-rs-pill">' + mjCircleText(game.round, maxR) + '（第 ' + game.round + ' 局）</span>' +
       '<span class="mj-rs-pill dealer">莊：' + dealerName + (dStreak > 0 ? ('・連' + dStreak) : '') + '</span>' +
       (r.eightFlowers || r.flowerHu ? '<span class="mj-rs-pill" style="border-color:#f472b6;color:#fce7f3;">🌺 花胡局</span>' : '') +
     '</div>' +
@@ -26293,7 +26309,7 @@ function mjResultHTML(room, game) {
       '<b class="mj-rs-sc ' + (row.sc < 0 ? 'neg' : 'pos') + '">' + mjScoreText(row.sc) + '</b>' +
     '</div>';
   });
-  body += '<div class="mj-rs-sec-tit"><span>總分排行</span><span>' + (maxR > 0 ? ('共 ' + maxR + ' 局') : '無限局') + '</span></div>' +
+  body += '<div class="mj-rs-sec-tit"><span>總分排行</span><span>' + (maxR > 0 ? ('共 ' + Math.round(maxR / 4) + ' 圈（' + maxR + ' 局）') : '無限圈') + '</span></div>' +
     '<div class="mj-rs-board">' + boardTopHtml + '</div>';
 
   // ===== 港式台牌正宗「拉／踢半」記帳面板（V12）=====
@@ -26376,7 +26392,7 @@ function mjResultHTML(room, game) {
 
   if (isFinal) {
     const champ = ranked[0];
-    body += '<div class="mj-rs-final">🏆 已完成全部 ' + maxR + ' 局！全場冠軍：' + escapeHtml(mjSeatName(room, champ.seat)) + '（' + mjScoreText(champ.sc) + ' 分）</div>';
+    body += '<div class="mj-rs-final">🏆 已完成全部 ' + Math.round(maxR / 4) + ' 圈（' + maxR + ' 局）！全場冠軍：' + escapeHtml(mjSeatName(room, champ.seat)) + '（' + mjScoreText(champ.sc) + ' 分）</div>';
   }
 
   // 底部固定按鈕列
