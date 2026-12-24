@@ -2674,6 +2674,226 @@
   .mj-dealer-pill{display:inline-flex;align-items:center;gap:.2em;background:linear-gradient(180deg,#b91c1c,#7f1d1d);border:1.5px solid #fde047;color:#fef9c3;padding:.12em .48em;border-radius:999px;font-size:.64em;font-weight:900;}
 
   /* ============== 換牌浮動卡（橫向 3 欄大盲牌・不遮手牌） ============== */
+  .mj-swap-float.on-table{
+    background:transparent !important;border:0 !important;box-shadow:none !important;
+    padding:4px !important;pointer-events:none;overflow:visible !important;
+  }
+  .mj-swap-float.on-table .mj-catdie-btn{pointer-events:auto;}
+  .mj-swap-float.on-table .sf-title{
+    display:inline-block;margin:0 auto;padding:3px 12px;border-radius:999px;
+    background:rgba(5,28,21,0.78);border:1.5px solid rgba(253,224,71,0.65);
+    color:#fef9c3;font-size:.86em;text-shadow:0 1px 2px rgba(0,0,0,.7);
+  }
+  .mj-swap-float.on-table .sf-sub{
+    display:inline-block;margin:0 auto;padding:2px 10px;border-radius:999px;
+    background:rgba(5,28,21,0.72);color:#e2e8f0;font-size:.78em;
+  }
+  .mj-catdie-shadow{
+    position:absolute;left:50%;bottom:12px;width:62px;height:18px;
+    transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.18) 52%, rgba(0,0,0,0) 76%);
+    pointer-events:none;z-index:1;will-change:transform,opacity;
+  }
+  .mj-catdie-shadow.idle{
+    animation:mjCatShadowIdle 2.2s ease-in-out infinite;
+  }
+  .mj-catdie-shadow.rolling{
+    animation:mjCatShadowRoll 1.8s linear forwards;
+  }
+  @keyframes mjCatShadowIdle{
+    0%,100%{transform:translateX(-50%) scale(1);opacity:0.86;animation-timing-function:ease-in-out;}
+    50%{transform:translateX(-50%) scale(0.84);opacity:0.56;animation-timing-function:ease-in-out;}
+  }
+  @keyframes mjCatShadowRoll{
+    0%{transform:translateX(-50%) scale(1);opacity:0.82;animation-timing-function:ease-in-out;}
+    14%{transform:translateX(-42%) scale(1.02);opacity:0.85;animation-timing-function:ease-in-out;}
+    25%{transform:translateX(-30%) scale(1.08);opacity:0.9;animation-timing-function:cubic-bezier(.16,.88,.32,1);}
+    37%{transform:translateX(-82%) scale(0.42);opacity:0.24;animation-timing-function:cubic-bezier(.55,.06,.95,.42);}
+    48%{transform:translateX(-68%) scale(1.12);opacity:0.92;animation-timing-function:cubic-bezier(.18,.84,.36,1);}
+    56%{transform:translateX(-60%) scale(0.68);opacity:0.46;animation-timing-function:cubic-bezier(.55,.06,.95,.42);}
+    64%{transform:translateX(-55%) scale(1.04);opacity:0.88;animation-timing-function:cubic-bezier(.18,.84,.36,1);}
+    71%{transform:translateX(-52%) scale(0.84);opacity:0.64;animation-timing-function:cubic-bezier(.55,.06,.95,.42);}
+    78%{transform:translateX(-50%) scale(1.02);opacity:0.88;animation-timing-function:ease-out;}
+    100%{transform:translateX(-50%) scale(1.04);opacity:0.9;animation-timing-function:ease-out;}
+  }
+  .mj-catdie-stage{
+    position:relative;width:196px;height:132px;margin:4px auto 2px;
+    perspective:660px;display:flex;align-items:center;justify-content:center;
+    overflow:visible;image-rendering:pixelated;
+  }
+  .mj-catdie-stage.rolling{
+    animation:mjCatStageImpact 1.8s linear forwards;
+  }
+  @keyframes mjCatStageImpact{
+    0%,46%{transform:translateY(0);}
+    48%{transform:translateY(3px);}
+    51%{transform:translateY(-1.5px);}
+    54%,100%{transform:translateY(0);}
+  }
+  .mj-catdie-btn{
+    appearance:none;background:transparent;border:0;padding:4px 10px 6px;margin:0 auto;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
+    color:#fde047;font-weight:800;font-size:.92em;letter-spacing:.03em;
+    transition:transform .14s cubic-bezier(.22,.85,.32,1);
+  }
+  .mj-catdie-btn:hover{transform:scale(1.06);}
+  .mj-catdie-btn:active{transform:scale(0.93);}
+  .mj-catdie-btn .tap-hint{
+    background:linear-gradient(180deg,#fde047,#f59e0b);color:#2a1810;
+    border:2px solid #2a1810;border-radius:999px;padding:3px 13px;
+    box-shadow:0 3px 0 #92400e;animation:mjCatHintPulse 1.35s ease-in-out infinite;
+  }
+  @keyframes mjCatHintPulse{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-2px);}
+  }
+  .mj-catdie-ears{
+    position:absolute;top:0px;left:50%;transform:translateX(-50%);
+    width:68px;height:18px;pointer-events:none;z-index:2;
+    display:flex;justify-content:space-between;
+  }
+  .mj-catdie-ears.rolling{
+    animation:mjCatEarsSync 1.8s linear forwards;
+  }
+  @keyframes mjCatEarsSync{
+    0%,18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+    26%,76%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(0.7);}
+    86%{opacity:1;transform:translateX(-50%) translateY(-3px) scale(1.08);}
+    93%{opacity:1;transform:translateX(-50%) translateY(1px) scale(0.98);}
+    100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+  }
+  .mj-catdie-ear{
+    position:relative;width:0;height:0;
+    border-left:11px solid transparent;border-right:11px solid transparent;
+    border-bottom:17px solid #2a1810;
+  }
+  .mj-catdie-ear::before{
+    content:'';position:absolute;left:-8px;top:3px;width:0;height:0;
+    border-left:8px solid transparent;border-right:8px solid transparent;
+    border-bottom:13px solid #fbbf24;
+  }
+  .mj-catdie-ear::after{
+    content:'';position:absolute;left:-4px;top:7px;width:0;height:0;
+    border-left:4px solid transparent;border-right:4px solid transparent;
+    border-bottom:8px solid #fda4af;
+  }
+  .mj-catdie-cube{
+    position:relative;width:68px;height:68px;
+    transform-style:preserve-3d;
+    transform:rotateX(-18deg) rotateY(22deg);
+    z-index:2;will-change:transform;
+  }
+  .mj-catdie-cube.idle{
+    animation:mjCatDieIdle 2.2s ease-in-out infinite;
+  }
+  .mj-catdie-cube.rolling{
+    animation:mjCatDieTumble 1.8s linear forwards;
+  }
+  @keyframes mjCatDieIdle{
+    0%,100%{transform:translateY(-4px) rotateX(-18deg) rotateY(22deg);}
+    50%{transform:translateY(-10px) rotateX(-12deg) rotateY(-22deg);}
+  }
+  @keyframes mjCatDieTumble{
+    0%{transform:translate(0,-4px) scale(1,1) rotateX(-16deg) rotateY(20deg) rotateZ(0deg);animation-timing-function:ease-in-out;}
+    14%{transform:translate(6px,2px) scale(1.03,0.97) rotateX(-22deg) rotateY(14deg) rotateZ(8deg);animation-timing-function:ease-in-out;}
+    25%{transform:translate(16px,10px) scale(1.1,0.9) rotateX(-26deg) rotateY(4deg) rotateZ(16deg);animation-timing-function:cubic-bezier(.16,.88,.32,1);}
+    37%{transform:translate(var(--x1, -36px),var(--y1, -54px)) scale(0.96,1.08) rotateX(calc(var(--rx, 0deg) + var(--sx1, 420deg))) rotateY(calc(var(--ry, 0deg) + var(--sy1, 310deg))) rotateZ(var(--sz1, 120deg));animation-timing-function:cubic-bezier(.55,.06,.95,.42);}
+    48%{transform:translate(var(--x2, -20px),9px) scale(1.12,0.88) rotateX(calc(var(--rx, 0deg) + var(--sx2, 260deg))) rotateY(calc(var(--ry, 0deg) + var(--sy2, 190deg))) rotateZ(var(--sz2, 60deg));animation-timing-function:cubic-bezier(.18,.84,.36,1);}
+    56%{transform:translate(var(--x3, -12px),var(--y2, -24px)) scale(0.96,1.06) rotateX(calc(var(--rx, 0deg) + var(--sx3, 140deg))) rotateY(calc(var(--ry, 0deg) + var(--sy3, 100deg))) rotateZ(var(--sz3, -28deg));animation-timing-function:cubic-bezier(.55,.06,.95,.42);}
+    64%{transform:translate(var(--x4, -6px),6px) scale(1.07,0.93) rotateX(calc(var(--rx, 0deg) + var(--sx4, 65deg))) rotateY(calc(var(--ry, 0deg) + var(--sy4, 48deg))) rotateZ(var(--sz4, 14deg));animation-timing-function:cubic-bezier(.18,.84,.36,1);}
+    71%{transform:translate(var(--x5, -3px),-8px) scale(0.98,1.03) rotateX(calc(var(--rx, 0deg) + 20deg)) rotateY(calc(var(--ry, 0deg) + 12deg)) rotateZ(var(--rz, 0deg));animation-timing-function:cubic-bezier(.55,.06,.95,.42);}
+    79%{transform:translate(0,2px) scale(1.02,0.98) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(calc(var(--rz, 0deg) + 3deg));animation-timing-function:ease-out;}
+    88%{transform:translate(0,-1px) scale(1,1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(calc(var(--rz, 0deg) - 1deg));animation-timing-function:ease-out;}
+    100%{transform:translate(0,0) scale(1,1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));}
+  }
+  .mj-catdie-paw-arm{
+    position:absolute;right:-32px;bottom:-36px;width:108px;height:108px;
+    pointer-events:none;z-index:4;transform-origin:86% 90%;
+    filter:drop-shadow(-4px 5px 0 rgba(0,0,0,0.42));
+    will-change:transform,opacity;
+    animation:mjCatPawThrow 1.8s linear forwards;
+  }
+  @keyframes mjCatPawThrow{
+    0%{transform:translate(106px,74px) rotate(44deg) scale(0.92);opacity:0;animation-timing-function:cubic-bezier(.22,.85,.32,1);}
+    13%{transform:translate(-22px,0px) rotate(6deg) scale(1.02,1.02);opacity:1;animation-timing-function:ease-in-out;}
+    25%{transform:translate(16px,22px) rotate(32deg) scale(0.94,1.08);opacity:1;animation-timing-function:cubic-bezier(.08,.96,.2,1);}
+    33%{transform:translate(-72px,-62px) rotate(-54deg) scale(1.18,0.88);opacity:1;animation-timing-function:cubic-bezier(.2,.84,.32,1);}
+    41%{transform:translate(-84px,-74px) rotate(-62deg) scale(1.06,0.96);opacity:1;animation-timing-function:ease-in-out;}
+    54%{transform:translate(-38px,-24px) rotate(-22deg) scale(0.98,1.02);opacity:0.92;animation-timing-function:ease-in;}
+    70%{transform:translate(108px,76px) rotate(42deg) scale(0.9);opacity:0;}
+    100%{transform:translate(108px,76px) rotate(42deg) scale(0.9);opacity:0;}
+  }
+  .mj-catdie-whoosh{
+    position:absolute;left:50%;top:50%;width:130px;height:96px;
+    transform:translate(-58%,-64%);pointer-events:none;z-index:3;
+    opacity:0;animation:mjCatWhoosh 0.48s cubic-bezier(.16,.88,.32,1) 0.42s forwards;
+  }
+  @keyframes mjCatWhoosh{
+    0%{opacity:0;transform:translate(-36%,-40%) scale(0.55) rotate(-16deg);}
+    35%{opacity:1;transform:translate(-64%,-68%) scale(1.06) rotate(-24deg);}
+    100%{opacity:0;transform:translate(-84%,-88%) scale(1.2) rotate(-30deg);}
+  }
+  .mj-catdie-ring{
+    position:absolute;left:50%;bottom:8px;width:44px;height:14px;
+    transform:translateX(-68%) scale(0.4);border-radius:50%;
+    border:3px solid rgba(253,224,71,0.9);pointer-events:none;z-index:1;
+    opacity:0;animation:mjCatRing 0.56s cubic-bezier(.18,.84,.36,1) 0.84s forwards;
+  }
+  @keyframes mjCatRing{
+    0%{opacity:0.95;transform:translateX(-68%) scale(0.45);}
+    100%{opacity:0;transform:translateX(-68%) scale(2.4);}
+  }
+  .mj-catdie-dust{
+    position:absolute;left:calc(50% - 34px);bottom:10px;width:54px;height:18px;
+    pointer-events:none;z-index:1;opacity:0;
+    animation:mjCatDustPuff 0.5s ease-out 0.84s forwards;
+  }
+  .mj-catdie-dust.b2{
+    left:calc(50% - 20px);transform:scale(0.68);
+    animation:mjCatDustPuff 0.4s ease-out 1.14s forwards;
+  }
+  @keyframes mjCatDustPuff{
+    0%{opacity:0;transform:translateY(2px) scale(0.45);}
+    26%{opacity:0.95;transform:translateY(-2px) scale(1.08);}
+    100%{opacity:0;transform:translateY(-12px) scale(1.55);}
+  }
+  .mj-catdie-sparkle{
+    position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;
+    animation:mjCatSparkle 0.72s cubic-bezier(.18,.84,.36,1) 1.44s forwards;
+  }
+  @keyframes mjCatSparkle{
+    0%{opacity:0;transform:scale(0.55);}
+    35%{opacity:1;transform:scale(1.08);}
+    100%{opacity:0;transform:scale(1.32);}
+  }
+  .mj-catdie-face{
+    position:absolute;inset:0;width:68px;height:68px;box-sizing:border-box;
+    background:#fffdf2;border:3px solid #2a1810;border-radius:11px;
+    box-shadow:inset -4px -4px 0 #e7d3a7, inset 3px 3px 0 #ffffff;
+    display:flex;align-items:center;justify-content:center;
+    padding:4px;backface-visibility:hidden;
+  }
+  .mj-catdie-face svg{width:100%;height:100%;display:block;}
+  .mj-catdie-face.f1{transform:translateZ(34px);}
+  .mj-catdie-face.f2{transform:rotateY(90deg) translateZ(34px);}
+  .mj-catdie-face.f3{transform:rotateY(180deg) translateZ(34px);}
+  .mj-catdie-face.f4{transform:rotateY(-90deg) translateZ(34px);}
+  .mj-catdie-face.f5{transform:rotateX(90deg) translateZ(34px);}
+  .mj-catdie-face.f6{transform:rotateX(-90deg) translateZ(34px);}
+  .mj-catdie-result{
+    display:inline-block;margin:2px auto 0;padding:2px 12px;border-radius:999px;
+    background:rgba(5,28,21,0.85);border:1.5px solid #fde047;
+    font-size:1.04em;font-weight:800;color:#fde047;
+    text-shadow:0 1px 2px rgba(0,0,0,.7);
+  }
+  .mj-catdie-reveal{
+    opacity:0;transform:translateY(4px) scale(0.9);
+    animation:mjCatTextReveal 0.3s cubic-bezier(.18,.88,.32,1) 1.62s forwards;
+  }
+  @keyframes mjCatTextReveal{
+    0%{opacity:0;transform:translateY(6px) scale(0.86);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+  }
   .mj-swap-float{
     position:absolute;left:50%;top:calc(var(--pad-t) + 39%);
     transform:translate(-50%,-50%);
@@ -22464,9 +22684,6 @@ function mjGiveTile(game, seat, fromTail) {
 
 function mjNewGame(room, roundNo, dealer) {
   const wall = mjBuildWall();
-  const swapRoll = 1 + Math.floor(Math.random() * 6);
-  const needChoose = swapRoll <= 2;
-  const swapCount = needChoose ? 0 : swapRoll;
   const game = {
     round: roundNo,
     dealer: dealer,
@@ -22478,7 +22695,7 @@ function mjNewGame(room, roundNo, dealer) {
     flowers: [[], [], [], []],
     discards: [[], [], [], []],
     turn: dealer,
-    phase: needChoose ? 'swapchoose' : 'swap',
+    phase: 'swaproll',
     drawn: null,
     ding: [false, false, false, false],
     dingFresh: [false, false, false, false],
@@ -22499,23 +22716,25 @@ function mjNewGame(room, roundNo, dealer) {
     robSevenOffer: null,
     swap: {
       round: 1,
-      roll: swapRoll,
-      count: swapCount,
+      roll: 0,
+      count: 0,
       picked: {},
-      deadline: Date.now() + MJ_SWAP_MS,
+      deadline: 0,
       pattern: '',
-      done: false
+      done: false,
+      startedAt: Date.now(),
+      rolledAt: 0
     },
     claim: null,
     robKong: null,
     result: null,
-    deadline: Date.now() + MJ_SWAP_MS,
+    deadline: 0,
     log: []
   };
   const active = mjActiveSeats(room);
   active.forEach(s => { for (let i = 0; i < 16; i++) mjGiveTile(game, s, false); });
   // 莊家換牌前唔抽取頭牌，全員先完成換牌再摸頭牌！
-  game.log.push('第 ' + roundNo + ' 局開始，莊家：' + mjSeatName(room, dealer) + '・骰出 ' + swapRoll + '（換 ' + swapCount + ' 張）');
+  game.log.push('第 ' + roundNo + ' 局開始，莊家：' + mjSeatName(room, dealer) + '・等待莊家擲換牌骰子…');
   return game;
 }
 
@@ -23030,19 +23249,226 @@ function mjCheckChase(room, game, seat, tileId) {
   }
 }
 
+// ---- 16-bit 立體貓咪骰子（6 面全部貓咪設計 + 貓手拿起拋出動畫）----
+function mjCatHeadSVG(cx, cy, sc, col, inner) {
+  return '<g transform="translate(' + cx + ',' + cy + ') scale(' + sc + ')">' +
+    '<polygon points="-8,-10 -8,-3 -3,-3" fill="' + col + '"/>' +
+    '<polygon points="8,-10 8,-3 3,-3" fill="' + col + '"/>' +
+    '<polygon points="-6,-8 -6,-4 -4,-4" fill="' + inner + '"/>' +
+    '<polygon points="6,-8 6,-4 4,-4" fill="' + inner + '"/>' +
+    '<rect x="-8" y="-3" width="16" height="10" rx="2" fill="' + col + '"/>' +
+    '<rect x="-5" y="0" width="2" height="2" fill="#fffdf2"/>' +
+    '<rect x="3" y="0" width="2" height="2" fill="#fffdf2"/>' +
+    '<rect x="-1" y="3" width="2" height="1.5" fill="' + inner + '"/>' +
+  '</g>';
+}
+function mjCatPawIconSVG(cx, cy, sc, col, pad) {
+  return '<g transform="translate(' + cx + ',' + cy + ') scale(' + sc + ')">' +
+    '<circle cx="-5" cy="-4" r="2.2" fill="' + col + '"/>' +
+    '<circle cx="0" cy="-6" r="2.3" fill="' + col + '"/>' +
+    '<circle cx="5" cy="-4" r="2.2" fill="' + col + '"/>' +
+    '<ellipse cx="0" cy="2" rx="5.5" ry="4.5" fill="' + col + '"/>' +
+    '<ellipse cx="0" cy="2.6" rx="3" ry="2.2" fill="' + pad + '" opacity=".85"/>' +
+  '</g>';
+}
+function mjCatDieFaceSVG(n) {
+  const red = '#dc2626', ink = '#1e293b', pink = '#fda4af', warm = '#fbbf24';
+  if (n === 1) {
+    return '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' +
+      mjCatHeadSVG(30, 32, 2.25, red, '#ffe4e6') +
+      '<line x1="6" y1="34" x2="15" y2="33" stroke="' + red + '" stroke-width="2"/>' +
+      '<line x1="6" y1="39" x2="15" y2="37" stroke="' + red + '" stroke-width="2"/>' +
+      '<line x1="54" y1="34" x2="45" y2="33" stroke="' + red + '" stroke-width="2"/>' +
+      '<line x1="54" y1="39" x2="45" y2="37" stroke="' + red + '" stroke-width="2"/>' +
+    '</svg>';
+  }
+  if (n === 2) {
+    return '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' +
+      mjCatPawIconSVG(18, 19, 1.35, ink, pink) +
+      mjCatPawIconSVG(42, 42, 1.35, ink, pink) +
+    '</svg>';
+  }
+  if (n === 3) {
+    return '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' +
+      mjCatHeadSVG(15, 16, 1.0, ink, pink) +
+      mjCatHeadSVG(30, 31, 1.0, ink, pink) +
+      mjCatHeadSVG(45, 46, 1.0, ink, pink) +
+    '</svg>';
+  }
+  if (n === 4) {
+    return '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' +
+      mjCatPawIconSVG(17, 17, 1.15, red, '#ffe4e6') +
+      mjCatPawIconSVG(43, 17, 1.15, red, '#ffe4e6') +
+      mjCatPawIconSVG(17, 43, 1.15, red, '#ffe4e6') +
+      mjCatPawIconSVG(43, 43, 1.15, red, '#ffe4e6') +
+    '</svg>';
+  }
+  if (n === 5) {
+    return '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' +
+      mjCatHeadSVG(14, 15, 0.92, ink, pink) +
+      mjCatHeadSVG(46, 15, 0.92, ink, pink) +
+      mjCatHeadSVG(30, 31, 0.98, warm, '#be123c') +
+      mjCatHeadSVG(14, 47, 0.92, ink, pink) +
+      mjCatHeadSVG(46, 47, 0.92, ink, pink) +
+    '</svg>';
+  }
+  return '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' +
+    mjCatPawIconSVG(17, 13, 0.95, ink, pink) +
+    mjCatPawIconSVG(43, 13, 0.95, ink, pink) +
+    mjCatPawIconSVG(17, 30, 0.95, ink, pink) +
+    mjCatPawIconSVG(43, 30, 0.95, ink, pink) +
+    mjCatPawIconSVG(17, 47, 0.95, ink, pink) +
+    mjCatPawIconSVG(43, 47, 0.95, ink, pink) +
+  '</svg>';
+}
+function mjCatPawArmSVG() {
+  return '<svg class="mj-catdie-paw-arm" viewBox="0 0 64 64" shape-rendering="crispEdges">' +
+    '<rect x="26" y="34" width="24" height="30" rx="6" fill="#2a1810"/>' +
+    '<rect x="29" y="36" width="18" height="28" rx="4" fill="#fbbf24"/>' +
+    '<rect x="33" y="38" width="10" height="4" fill="#d97706"/>' +
+    '<rect x="33" y="46" width="10" height="4" fill="#d97706"/>' +
+    '<rect x="18" y="16" width="32" height="26" rx="10" fill="#2a1810"/>' +
+    '<rect x="21" y="19" width="26" height="20" rx="8" fill="#fef3c7"/>' +
+    '<rect x="22" y="11" width="9" height="10" rx="4" fill="#2a1810"/>' +
+    '<rect x="32" y="8" width="9" height="11" rx="4" fill="#2a1810"/>' +
+    '<rect x="42" y="12" width="8" height="10" rx="4" fill="#2a1810"/>' +
+    '<rect x="24" y="13" width="5" height="6" rx="2" fill="#fda4af"/>' +
+    '<rect x="34" y="10" width="5" height="7" rx="2" fill="#fda4af"/>' +
+    '<rect x="44" y="14" width="4" height="6" rx="2" fill="#fda4af"/>' +
+    '<rect x="27" y="25" width="14" height="10" rx="5" fill="#fb7185"/>' +
+    '<rect x="30" y="27" width="6" height="4" rx="2" fill="#ffe4e6" opacity=".8"/>' +
+  '</svg>';
+}
+function mjCatDiceHTML(roll, isRolling, seed) {
+  const r = Math.max(1, Math.min(6, Number(roll) || 1));
+  const rotMap = {
+    1: [0, 0],
+    2: [0, -90],
+    3: [0, 180],
+    4: [0, 90],
+    5: [-90, 0],
+    6: [90, 0]
+  };
+  const rot = rotMap[r] || [0, 0];
+  // 每次擲骰以 rolledAt 產生獨特擬真物理軌跡／旋轉方向／彈跳高度（全員同步睇到同一條）
+  let st = (Number(seed) || 1234567) ^ (r * 2654435761);
+  const rand = () => {
+    st = (Math.imul(st ^ (st >>> 16), 2246822507) >>> 0);
+    return (st % 10000) / 10000;
+  };
+  const dirX = rand() < 0.72 ? -1 : 1; // 多數向左斜拋，間中向右偏拋
+  const dirSpinX = rand() < 0.5 ? 1 : -1;
+  const dirSpinY = rand() < 0.5 ? 1 : -1;
+  const dirSpinZ = rand() < 0.5 ? 1 : -1;
+  const extraX = (4 + Math.floor(rand() * 3)) * 360 * dirSpinX;
+  const extraY = (4 + Math.floor(rand() * 3)) * 360 * dirSpinY;
+  const x1 = Math.round(dirX * (44 + rand() * 48));
+  const y1 = Math.round(-(64 + rand() * 34));
+  const x2 = Math.round(x1 * (0.5 + rand() * 0.16));
+  const x3 = Math.round(x2 * 0.56);
+  const y2 = Math.round(-(24 + rand() * 18));
+  const x4 = Math.round(x3 * 0.45);
+  const x5 = Math.round(x4 * 0.42);
+  const rz = Math.round((rand() * 22 - 11));
+  const faceHTML = (n) => '<div class="mj-catdie-face f' + n + '">' + mjCatDieFaceSVG(n) + '</div>';
+  const cls = isRolling ? 'mj-catdie-cube rolling' : 'mj-catdie-cube idle';
+  const style = isRolling
+    ? (' style="' +
+        '--rx:' + rot[0] + 'deg;--ry:' + rot[1] + 'deg;--rz:' + rz + 'deg;' +
+        '--x1:' + x1 + 'px;--y1:' + y1 + 'px;--x2:' + x2 + 'px;--x3:' + x3 + 'px;--y2:' + y2 + 'px;--x4:' + x4 + 'px;--x5:' + x5 + 'px;' +
+        '--sx1:' + (extraX + Math.round(dirSpinX * (160 + rand() * 140))) + 'deg;' +
+        '--sy1:' + (extraY + Math.round(dirSpinY * (140 + rand() * 140))) + 'deg;' +
+        '--sx2:' + Math.round(extraX * 0.55 + dirSpinX * 90) + 'deg;' +
+        '--sy2:' + Math.round(extraY * 0.55 + dirSpinY * 80) + 'deg;' +
+        '--sx3:' + Math.round(extraX * 0.25 + dirSpinX * 45) + 'deg;' +
+        '--sy3:' + Math.round(extraY * 0.25 + dirSpinY * 40) + 'deg;' +
+        '--sx4:' + Math.round(dirSpinX * (28 + rand() * 28)) + 'deg;' +
+        '--sy4:' + Math.round(dirSpinY * (24 + rand() * 24)) + 'deg;' +
+        '--sz1:' + Math.round(dirSpinZ * (280 + rand() * 220)) + 'deg;' +
+        '--sz2:' + Math.round(dirSpinZ * (130 + rand() * 90)) + 'deg;' +
+        '--sz3:' + Math.round(-dirSpinZ * (18 + rand() * 24)) + 'deg;' +
+        '--sz4:' + Math.round(dirSpinZ * (8 + rand() * 12)) + 'deg;' +
+      '"')
+    : '';
+  const fxHTML = isRolling
+    ? '<div class="mj-catdie-ring"></div>' +
+      '<svg class="mj-catdie-whoosh" viewBox="0 0 120 90" shape-rendering="crispEdges">' +
+        '<path d="M98,66 Q66,34 18,22" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="square"/>' +
+        '<path d="M104,52 Q74,26 32,12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="square" opacity=".9"/>' +
+        '<path d="M84,78 Q56,50 22,42" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="square" opacity=".8"/>' +
+        '<rect x="16" y="18" width="6" height="6" fill="#fffdf2"/>' +
+        '<rect x="34" y="8" width="5" height="5" fill="#fde047"/>' +
+      '</svg>' +
+      '<svg class="mj-catdie-dust" viewBox="0 0 54 18" shape-rendering="crispEdges">' +
+        '<rect x="2" y="10" width="8" height="6" fill="#f8fafc" opacity=".88"/>' +
+        '<rect x="10" y="6" width="6" height="6" fill="#fef9c3" opacity=".72"/>' +
+        '<rect x="38" y="6" width="6" height="6" fill="#fef9c3" opacity=".72"/>' +
+        '<rect x="44" y="10" width="8" height="6" fill="#f8fafc" opacity=".88"/>' +
+      '</svg>' +
+      '<svg class="mj-catdie-dust b2" viewBox="0 0 54 18" shape-rendering="crispEdges">' +
+        '<rect x="6" y="10" width="7" height="5" fill="#f8fafc" opacity=".78"/>' +
+        '<rect x="41" y="10" width="7" height="5" fill="#f8fafc" opacity=".78"/>' +
+      '</svg>' +
+      '<svg class="mj-catdie-sparkle" viewBox="0 0 196 132" shape-rendering="crispEdges">' +
+        '<polygon points="48,26 52,36 62,40 52,44 48,54 44,44 34,40 44,36" fill="#fef08a"/>' +
+        '<polygon points="148,24 151,32 159,35 151,38 148,46 145,38 137,35 145,32" fill="#ffffff"/>' +
+        '<polygon points="142,84 145,91 152,94 145,97 142,104 139,97 132,94 139,91" fill="#fde047"/>' +
+        '<polygon points="56,88 58,93 63,95 58,97 56,102 54,97 49,95 54,93" fill="#fda4af"/>' +
+      '</svg>'
+    : '';
+  return '<div class="mj-catdie-stage' + (isRolling ? ' rolling' : '') + '">' +
+    '<div class="mj-catdie-shadow ' + (isRolling ? 'rolling' : 'idle') + '"></div>' +
+    '<div class="mj-catdie-ears' + (isRolling ? ' rolling' : '') + '"><span class="mj-catdie-ear"></span><span class="mj-catdie-ear"></span></div>' +
+    '<div class="' + cls + '"' + style + '>' +
+      [1, 2, 3, 4, 5, 6].map(faceHTML).join('') +
+    '</div>' +
+    fxHTML +
+    (isRolling ? mjCatPawArmSVG() : '') +
+  '</div>';
+}
+
+// ---- 莊家手動按鍵擲換牌骰子（第一次／第二次共用）----
+function mjActRollSwapDice() {
+  let reason = '';
+  mjTx((r, g) => {
+    if (!g || g.phase !== 'swaproll' || !g.swap) return false;
+    const my = mjFindMySeat(r);
+    if (my !== g.dealer) { reason = '要由莊家擲換牌骰子'; return false; }
+    if (g.swap.roll > 0) return false;
+    const roll = 1 + Math.floor(Math.random() * 6);
+    const now = Date.now();
+    g.swap.roll = roll;
+    g.swap.rolledAt = now;
+    g.swap.deadline = now + 2800;
+    g.deadline = g.swap.deadline;
+    g.log.push('🎲 莊家擲出第 ' + (g.swap.round || g.swapRound || 1) + ' 次換牌骰子：' + roll + (roll <= 2 ? '（由莊家揀換 3-6 張）' : '（每人換 ' + roll + ' 張）'));
+    return true;
+  }).then(ok => {
+    if (ok) {
+      sfx('click');
+      mjHaptic(28);
+      if (typeof mjPlayTileClackSfx === 'function') {
+        setTimeout(() => { try { mjPlayTileClackSfx(false, false); } catch (e) {} }, 860);
+        setTimeout(() => { try { mjPlayTileClackSfx(false, false); } catch (e) {} }, 1150);
+        setTimeout(() => { try { mjPlayTileClackSfx(false, false); } catch (e) {} }, 1400);
+      }
+      setTimeout(() => { if (mjRoom && mjIsHost(mjRoom)) mjHostTick(); }, 2850);
+    } else if (reason) {
+      mjToast(reason);
+    }
+  });
+}
+
 // ---- 莊家決定是否換第二次牌 ----
 function mjActSwap2Decision(doSwap) {
   mjTx((r, g) => {
     if (!g || g.phase !== 'swap2ask') return false;
     if (doSwap) {
-      const roll = 1 + Math.floor(Math.random() * 6);
-      const needChoose = roll <= 2;
-      const count = needChoose ? 0 : roll;
       g.swapRound = 2;
-      g.phase = needChoose ? 'swapchoose' : 'swap';
-      g.swap = { round: 2, roll, count, picked: {}, deadline: Date.now() + (needChoose ? 25000 : MJ_SWAP_MS), pattern: '', done: false };
-      g.deadline = g.swap.deadline;
-      g.log.push('莊家決定再換一次牌！骰出 ' + roll + (needChoose ? '（由莊家揀換 3-6 張）' : '（換 ' + count + ' 張）'));
+      g.phase = 'swaproll';
+      g.swap = { round: 2, roll: 0, count: 0, picked: {}, deadline: 0, pattern: '', done: false, startedAt: Date.now(), rolledAt: 0 };
+      g.deadline = 0;
+      g.log.push('莊家決定再換一次牌！等待莊家擲骰子…');
     } else {
       g.tianDingEligible = [false, false, false, false];
       g.tianDingDone = {};
@@ -24697,6 +25123,49 @@ function mjHostTick() {
     }
   }
 
+  // ---- 換牌擲骰子階段（真人按鍵擲骰；電腦自動擲；動畫播完自動推進）----
+  if (game.phase === 'swaproll' && game.swap) {
+    const dealerBot = mjIsBot(mjSeatInfo(room, game.dealer));
+    const srDeadline = game.deadline || (game.swap && game.swap.deadline) || 0;
+    const expired = srDeadline > 0 && now >= srDeadline;
+    if (!game.swap.roll) {
+      const waitElapsed = now - (Number(game.swap.startedAt) || 0);
+      if (dealerBot && waitElapsed > 1500 && now - mjBotLastAct > 800) {
+        mjBotLastAct = now;
+        mjBusy = true; mjBusyAt = now;
+        mjTx((r, g) => {
+          if (!g || g.phase !== 'swaproll' || !g.swap || g.swap.roll > 0) return false;
+          const roll = 1 + Math.floor(Math.random() * 6);
+          const tNow = Date.now();
+          g.swap.roll = roll;
+          g.swap.rolledAt = tNow;
+          g.swap.deadline = tNow + 2800;
+          g.deadline = g.swap.deadline;
+          g.log.push('🎲 莊家擲出換牌骰子：' + roll + (roll <= 2 ? '（由莊家揀換 3-6 張）' : '（每人換 ' + roll + ' 張）'));
+          return true;
+        }).then(() => {
+          mjBusy = false; mjBusyAt = 0;
+          setTimeout(() => { if (mjRoom && mjIsHost(mjRoom)) mjHostTick(); }, 2850);
+        }, () => { mjBusy = false; mjBusyAt = 0; });
+      }
+      return;
+    }
+    if (expired) {
+      mjBusy = true; mjBusyAt = now;
+      mjTx((r, g) => {
+        if (!g || g.phase !== 'swaproll' || !g.swap || !g.swap.roll) return false;
+        const roll = g.swap.roll;
+        const needChoose = roll <= 2;
+        g.swap.count = needChoose ? 0 : roll;
+        g.phase = needChoose ? 'swapchoose' : 'swap';
+        g.swap.deadline = Date.now() + (needChoose ? 25000 : MJ_SWAP_MS);
+        g.deadline = g.swap.deadline;
+        return true;
+      }).then(() => { mjBusy = false; mjBusyAt = 0; }, () => { mjBusy = false; mjBusyAt = 0; });
+    }
+    return;
+  }
+
   // ---- 骰出 1/2：莊家選擇換 3/4/5/6 張（含超時自動決定）----
   if (game.phase === 'swapchoose' && game.swap) {
     const dealerBot = mjIsBot(mjSeatInfo(room, game.dealer));
@@ -24797,12 +25266,10 @@ function mjHostTick() {
       mjTx((r, g) => {
         if (!g || g.phase !== 'swap2ask') return false;
         if (wantSwap2) {
-          const roll = 1 + Math.floor(Math.random() * 6);
-          const count = (roll <= 2) ? (3 + Math.floor(Math.random() * 4)) : roll;
-          g.swapRound = 2; g.phase = 'swap';
-          g.swap = { round: 2, roll, count, picked: {}, deadline: Date.now() + MJ_SWAP_MS, pattern: '', done: false };
-          g.deadline = Date.now() + MJ_SWAP_MS;
-          g.log.push('莊家決定再換一次牌！骰出 ' + roll + '（換 ' + count + ' 張）');
+          g.swapRound = 2; g.phase = 'swaproll';
+          g.swap = { round: 2, roll: 0, count: 0, picked: {}, deadline: 0, pattern: '', done: false, startedAt: Date.now(), rolledAt: 0 };
+          g.deadline = 0;
+          g.log.push('莊家決定再換一次牌！等待擲骰子…');
         } else {
           g.tianDingEligible = [false, false, false, false];
           g.tianDingDone = {};
@@ -24962,12 +25429,28 @@ function mjActStartGame() {
     if (room.status !== 'lobby') { reason = '房間已經開始咗'; return false; }
     const seats = room.seats || [];
     if (seats.filter(s => !!s).length < 4) { reason = '要四位朋友齊人先可以開局'; return false; }
-    if (!seats[0] || seats[0].code !== ensureMyFriendCode()) { reason = '要由房主（東位）開始遊戲'; return false; }
+    if (!mjIsHost(room)) { reason = '要由房主開始遊戲'; return false; }
+    const hostCode = (seats[mjHostSeat(room)] && seats[mjHostSeat(room)].code) || ensureMyFriendCode();
+    // 每次開局隨機重新排列四家座位（不一定房主坐東位／開局莊位）
+    const shuffled = seats.slice(0, 4);
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = shuffled[i];
+      shuffled[i] = shuffled[j];
+      shuffled[j] = tmp;
+    }
+    room.seats = shuffled;
+    const newHostSeat = shuffled.findIndex(s => s && s.code === hostCode);
+    room.hostSeat = newHostSeat >= 0 ? newHostSeat : 0;
     const dealer = 0;
     room.round = 1;
     room.dealer = dealer;
+    room.dealerStreak = 0;
     room.scores = [0, 0, 0, 0];
     room.game = mjNewGame(room, 1, dealer);
+    if (room.game && Array.isArray(room.game.log)) {
+      room.game.log.push('🎲 座位已隨機重排！東位（開局莊）：' + mjSeatName(room, dealer));
+    }
     room.status = 'playing';
     room.updatedAt = Date.now();
     return true;
@@ -25791,6 +26274,7 @@ function mjRender() {
   if (room.status === 'lobby') turnText = '等候朋友加入';
   else if (game) {
     if (game.phase === 'ended') turnText = '本局完結';
+    else if (game.phase === 'swaproll') turnText = (game.swap && game.swap.roll > 0 ? (Date.now() - (Number(game.swap.rolledAt) || 0) >= 1620 ? ('骰出 ' + game.swap.roll + '！') : '🎲 擲骰中…') : '等待莊家擲骰子…');
     else if (game.phase === 'claim' || game.phase === 'robkong') turnText = '等待玩家決定…';
     else turnText = (game.turn === my ? '輪到你' : mjShort(mjSeatName(room, game.turn), 6) + ' 出牌');
   }
@@ -25941,7 +26425,27 @@ function mjRenderMe(room, game) {
   if (sfEl) {
     let sfHtml = '';
     if (game && room.status !== 'lobby') {
-      if (game.phase === 'swapchoose' && game.swap) {
+      if (game.phase === 'swaproll' && game.swap) {
+        const sw = game.swap;
+        const rNum = Number(sw.round) || Number(game.swapRound) || 1;
+        if (sw.roll > 0) {
+          const isChoose = sw.roll <= 2;
+          sfHtml = '<div class="sf-title">🎲 第 ' + rNum + ' 次換牌擲骰</div>' +
+            mjCatDiceHTML(sw.roll, true, sw.rolledAt || (rNum * 997 + sw.roll)) +
+            '<div class="mj-catdie-result mj-catdie-reveal">骰出 ' + sw.roll + ' 點！</div>' +
+            '<div class="sf-sub mj-catdie-reveal">' + (isChoose ? '由莊家選擇換 3／4／5／6 張牌…' : ('每人揀 ' + sw.roll + ' 張牌交換…')) + '</div>';
+        } else if (my === game.dealer) {
+          sfHtml = '<div class="sf-title">🎲 第 ' + rNum + ' 次換牌・輪到莊家擲骰</div>' +
+            '<button type="button" class="mj-catdie-btn" data-mj="rollSwapDice" aria-label="擲換牌骰子">' +
+              mjCatDiceHTML(1, false) +
+              '<span class="tap-hint">🐾 撳骰子擲出！</span>' +
+            '</button>';
+        } else {
+          sfHtml = '<div class="sf-title">🎲 第 ' + rNum + ' 次換牌・等莊家擲骰</div>' +
+            mjCatDiceHTML(1, false) +
+            '<div class="sf-sub">等待莊家按鍵擲骰子…</div>';
+        }
+      } else if (game.phase === 'swapchoose' && game.swap) {
         if (my === game.dealer) {
           sfHtml = '<div class="sf-title">🎲 骰出 ' + game.swap.roll + '！請選擇換幾張牌</div>' +
             '<div class="sf-sub">莊家親自決定（唔用隨機）</div>' +
@@ -25985,6 +26489,7 @@ function mjRenderMe(room, game) {
       }
     }
     sfEl.classList.toggle('show', !!sfHtml);
+    sfEl.classList.toggle('on-table', !!(game && room.status !== 'lobby' && game.phase === 'swaproll'));
     if (sfHtml) mjSetHTML(sfEl, sfHtml);
     else mjSetHTML(sfEl, '');
   }
@@ -26565,6 +27070,7 @@ function mjBindEvents() {
     if (act === 'addBot') { mjActAddBot(Number(t.dataset.seat)); return; }
     if (act === 'fillBots') { mjActFillBots(); return; }
     if (act === 'rmBot') { mjActRemoveBot(Number(t.dataset.seat)); return; }
+    if (act === 'rollSwapDice') { mjActRollSwapDice(); return; }
     if (act === 'chooseSwap') { mjActChooseSwapCount(t.dataset.n); return; }
     if (act === 'swapPick') { mjActSwapDrawPick(t.dataset.owner, t.dataset.idx); return; }
     if (act === 'swap2Yes') { mjActSwap2Decision(true); return; }
