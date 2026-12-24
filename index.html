@@ -22742,20 +22742,20 @@ function mjFinishFlowerHu(room, game, opt) {
   }
   const totalFan = flowerFan + handFan;
 
-  // 全部花胡（八仙過海／七搶一／一搶七）一律入拉／踢半帳簿
+  // 全部花胡（八仙過海／七搶一／一搶七）一律入拉／踢半整局批次帳簿
   const laiEvents = Array.isArray(game.laiEvents) ? game.laiEvents.slice() : [];
+  const flowerTxs = [];
   if (target === -1) {
-    // 八仙過海：通殺三家，每家獨立計入拉踢帳簿
+    // 八仙過海：通殺三家，整局批次處理拉踢與第三家清數
     active.forEach(o => {
       if (o === winner) return;
-      const evs = mjApplyLaiTx(room, game, o, winner, totalFan);
-      evs.forEach(ev => laiEvents.push(ev));
+      flowerTxs.push({ from: o, to: winner, fan: totalFan });
     });
   } else {
-    // 七搶一 / 一搶七：由被搶者賠付（花胡＋若補花手牌同時食胡則疊加），計入拉踢帳簿
-    const evs = mjApplyLaiTx(room, game, target, winner, totalFan);
-    evs.forEach(ev => laiEvents.push(ev));
+    // 七搶一 / 一搶七：由被搶者賠付（花胡＋若補花手牌同時食胡則疊加）
+    flowerTxs.push({ from: target, to: winner, fan: totalFan });
   }
+  mjApplyLaiRound(room, game, flowerTxs).forEach(ev => laiEvents.push(ev));
   game.laiEvents = laiEvents;
 
   const msg = opt.msg + (alsoHandWin ? (' ＋ 補花手牌同時食糊 +' + handFan + '番（合計 ' + totalFan + '番）') : '') + '（即時完局・可拉踢）';
@@ -23006,72 +23006,108 @@ function mjEnsureLaiLedger(room) {
   return room.laiLedger;
 }
 
-// 處理一筆 (fromSeat 輸 fan 番給 toSeat) 的拉／踢半／第三家清數規則
-// 回傳本筆交易事件陣列，供結算畫面清楚展示
-function mjApplyLaiTx(room, game, fromSeat, toSeat, fan) {
+// ===== 港式台牌正宗「拉／踢半／第三家清數」整局批次引擎（V13）=====
+// 支援單食、自摸、雙響、三響、八仙過海、七搶一／一搶七；先清後拉，同局多贏家互不誤清！
+function mjApplyLaiRound(room, game, roundTxs) {
   const ledger = mjEnsureLaiLedger(room);
   const events = [];
-  const f = Math.max(0, Number(fan) || 0);
-  if (fromSeat === toSeat || fromSeat < 0 || toSeat < 0) return events;
+  const txs = (roundTxs || [])
+    .filter(t => t && t.from !== t.to && t.from >= 0 && t.to >= 0)
+    .map(t => ({ from: Number(t.from), to: Number(t.to), fan: Math.max(0, Number(t.fan) || 0) }));
+  if (txs.length === 0) return events;
 
   const nm = (s) => mjSeatName(room, s);
-
-  // 1) 第三家清數：贏家 toSeat 若原本有欠「非 fromSeat」的其他人 X，則無踢半，即時全額付給 X！
-  const existingDebts = Object.keys(ledger).filter(k => {
-    const e = ledger[k];
-    return e && e.from === toSeat && e.to !== fromSeat;
+  const txMap = {};
+  const winnerSet = new Set();
+  const loserSet = new Set();
+  txs.forEach(t => {
+    txMap[t.from + '_' + t.to] = t;
+    winnerSet.add(t.to);
+    loserSet.add(t.from);
   });
-  existingDebts.forEach(k => {
-    const e = ledger[k];
+
+  // 拍攝本局開算前的帳簿快照，避免雙響／三響迴圈內互相覆蓋或誤清
+  const preLedger = {};
+  Object.keys(ledger).forEach(k => {
+    if (ledger[k]) preLedger[k] = Object.assign({}, ledger[k]);
+  });
+
+  // Phase 1：清數判定（先於任何本局拉／踢更新執行）
+  // 對每一條原有暫欠 X -> Y（即 Y 拉緊 X）：
+  //   a) 本局有同向 X -> Y：保留至 Phase 2「拉」（⌈舊數×1.5⌉ + 新番）
+  //   b) 本局有反向 Y -> X：保留至 Phase 2「踢半」（X 付 ⌊舊數÷2⌋ 給 Y，反轉為 Y -> X 拉一）
+  //   c) Y 今局繼續食緊胡（winnerSet.has(e.to)）：保留唔清算，繼續拉（即使 X 今局雙響/三響贏第三家亦照保留）！
+  //   d) Y 今局冇食胡：斷纜，一律無踢半即時全額清數！
+  Object.keys(preLedger).forEach(k => {
+    const e = preLedger[k];
+    if (!e) return;
+    const sameKey = e.from + '_' + e.to;
+    const oppKey = e.to + '_' + e.from;
+    if (txMap[sameKey] || txMap[oppKey]) return;
+    if (winnerSet.has(e.to)) return;
+
     const pay = Math.max(0, Number(e.total) || 0);
     if (pay > 0) {
       room.scores[e.from] = (room.scores[e.from] || 0) - pay;
       room.scores[e.to] = (room.scores[e.to] || 0) + pay;
     }
-    const msg = '💸 ' + nm(e.from) + ' 胡第三家（無踢半），即時全額清數 ' + pay + ' 番給 ' + nm(e.to);
+    let reason;
+    if (winnerSet.has(e.from)) reason = nm(e.from) + ' 贏第三家且 ' + nm(e.to) + ' 未繼續食胡（無踢半）';
+    else if (loserSet.has(e.from)) reason = nm(e.to) + ' 斷胡，' + nm(e.from) + ' 被新贏家截胡斷纜';
+    else reason = nm(e.to) + ' 未繼續食胡，中斷拉數';
+    const msg = '💸 ' + reason + '，' + nm(e.from) + ' 即時全額清數 ' + pay + ' 番給 ' + nm(e.to);
     events.push({ kind: 'clear3', from: e.from, to: e.to, pay, msg });
     if (game && Array.isArray(game.log)) game.log.push(msg);
     delete ledger[k];
   });
 
-  const sameKey = fromSeat + '_' + toSeat;
-  const oppKey = toSeat + '_' + fromSeat;
+  // Phase 2：按本局所有交易逐筆執行「踢半／續拉／新開拉一」（全部對照 preLedger）
+  txs.forEach(t => {
+    const fromSeat = t.from;
+    const toSeat = t.to;
+    const f = t.fan;
+    const sameKey = fromSeat + '_' + toSeat;
+    const oppKey = toSeat + '_' + fromSeat;
 
-  // 2) 踢半：原本方向相反（toSeat 欠 fromSeat），今局交易反轉 → 只需付 ⌊舊數 ÷ 2⌋（下捨），並改由 toSeat 拉 fromSeat（拉一）
-  if (ledger[oppKey]) {
-    const old = ledger[oppKey];
-    const kickPay = Math.floor((Number(old.total) || 0) / 2); // 下捨 round down
-    if (kickPay > 0) {
-      room.scores[toSeat] = (room.scores[toSeat] || 0) - kickPay;
-      room.scores[fromSeat] = (room.scores[fromSeat] || 0) + kickPay;
+    if (preLedger[oppKey]) {
+      const old = preLedger[oppKey];
+      const kickPay = Math.floor((Number(old.total) || 0) / 2); // 下捨 round down
+      if (kickPay > 0) {
+        room.scores[toSeat] = (room.scores[toSeat] || 0) - kickPay;
+        room.scores[fromSeat] = (room.scores[fromSeat] || 0) + kickPay;
+      }
+      delete ledger[oppKey];
+      ledger[sameKey] = { from: fromSeat, to: toSeat, count: 1, total: f, lastBase: f, prevTotal: 0 };
+      const msg = '⚡ 踢半！' + nm(toSeat) + ' 原欠 ' + nm(fromSeat) + ' ' + old.total + ' 番，下捨只需付 ' + kickPay + ' 番；改由 ' + nm(toSeat) + ' 拉 ' + nm(fromSeat) + '（拉一 ' + f + ' 番）';
+      events.push({ kind: 'kick', from: toSeat, to: fromSeat, oldTotal: old.total, pay: kickPay, newCount: 1, newTotal: f, msg });
+      if (game && Array.isArray(game.log)) game.log.push(msg);
+      return;
     }
-    delete ledger[oppKey];
+
+    if (preLedger[sameKey]) {
+      const old = preLedger[sameKey];
+      const pulled = Math.ceil((Number(old.total) || 0) * 1.5); // 上捨 round up
+      const newTotal = pulled + f;
+      const newCount = (Number(old.count) || 1) + 1;
+      ledger[sameKey] = { from: fromSeat, to: toSeat, count: newCount, total: newTotal, lastBase: f, prevTotal: old.total };
+      const msg = '🔥 拉 ' + newCount + '！' + nm(toSeat) + ' 再贏 ' + nm(fromSeat) + '：⌈' + old.total + '×1.5⌉=' + pulled + ' + ' + f + ' = ' + newTotal + ' 番（暫記）';
+      events.push({ kind: 'pull', from: fromSeat, to: toSeat, prevTotal: old.total, pulled, add: f, newCount, newTotal, msg });
+      if (game && Array.isArray(game.log)) game.log.push(msg);
+      return;
+    }
+
     ledger[sameKey] = { from: fromSeat, to: toSeat, count: 1, total: f, lastBase: f, prevTotal: 0 };
-    const msg = '⚡ 踢半！' + nm(toSeat) + ' 原欠 ' + nm(fromSeat) + ' ' + old.total + ' 番，下捨只需付 ' + kickPay + ' 番；改由 ' + nm(toSeat) + ' 拉 ' + nm(fromSeat) + '（拉一 ' + f + ' 番）';
-    events.push({ kind: 'kick', from: toSeat, to: fromSeat, oldTotal: old.total, pay: kickPay, newCount: 1, newTotal: f, msg });
+    const msg = '🔥 拉 1！' + nm(fromSeat) + ' 暫欠 ' + nm(toSeat) + ' ' + f + ' 番（未即時結算）';
+    events.push({ kind: 'start', from: fromSeat, to: toSeat, newCount: 1, newTotal: f, msg });
     if (game && Array.isArray(game.log)) game.log.push(msg);
-    return events;
-  }
+  });
 
-  // 3) 同向再贏（拉二／拉三…）：舊暫記 × 1.5（上捨 round up）＋ 今局新番
-  if (ledger[sameKey]) {
-    const old = ledger[sameKey];
-    const pulled = Math.ceil((Number(old.total) || 0) * 1.5); // 上捨 round up
-    const newTotal = pulled + f;
-    const newCount = (Number(old.count) || 1) + 1;
-    ledger[sameKey] = { from: fromSeat, to: toSeat, count: newCount, total: newTotal, lastBase: f, prevTotal: old.total };
-    const msg = '🔥 拉 ' + newCount + '！' + nm(toSeat) + ' 再贏 ' + nm(fromSeat) + '：⌈' + old.total + '×1.5⌉=' + pulled + ' + ' + f + ' = ' + newTotal + ' 番（暫記）';
-    events.push({ kind: 'pull', from: fromSeat, to: toSeat, prevTotal: old.total, pulled, add: f, newCount, newTotal, msg });
-    if (game && Array.isArray(game.log)) game.log.push(msg);
-    return events;
-  }
-
-  // 4) 新開始（拉一）：暫記本局番數，唔即時扣總分
-  ledger[sameKey] = { from: fromSeat, to: toSeat, count: 1, total: f, lastBase: f, prevTotal: 0 };
-  const msg = '🔥 拉 1！' + nm(fromSeat) + ' 暫欠 ' + nm(toSeat) + ' ' + f + ' 番（未即時結算）';
-  events.push({ kind: 'start', from: fromSeat, to: toSeat, newCount: 1, newTotal: f, msg });
-  if (game && Array.isArray(game.log)) game.log.push(msg);
   return events;
+}
+
+// 兼容單筆呼叫介面
+function mjApplyLaiTx(room, game, fromSeat, toSeat, fan) {
+  return mjApplyLaiRound(room, game, [{ from: fromSeat, to: toSeat, fan }]);
 }
 
 // 結清單條拉數（投降或不再拉下去）
@@ -23098,32 +23134,28 @@ function mjSettleAllLai(room, game) {
   return keys.length;
 }
 
-// 更新手動拉／結清／投降按鈕處理
+// 拉踢清算全自動；只有連拉 3/6/9… 次時被拉者可按「投降」結清
 function mjActLai(action, pairKeyArg) {
+  if (action !== 'surrender') return;
   mjTx((r, g) => {
     if (!g || g.phase !== 'ended') return false;
     const ledger = mjEnsureLaiLedger(r);
     const key = pairKeyArg || '';
     const e = key ? ledger[key] : null;
-    if (action === 'surrender') {
-      if (!e || !e.count || e.count % 3 !== 0) return false;
-      mjSettleLaiEntry(r, g, key, '🏳️ 連拉 ' + e.count + ' 次投降');
+    if (!e || !e.count || e.count % 3 !== 0) return false;
+    const pay = Math.max(0, Number(e.total) || 0);
+    const cnt = Number(e.count) || 0;
+    const fromS = e.from, toS = e.to;
+    const ok = mjSettleLaiEntry(r, g, key, '🏳️ 連拉 ' + cnt + ' 次投降');
+    if (ok) {
+      g.laiEvents = Array.isArray(g.laiEvents) ? g.laiEvents : [];
+      g.laiEvents.push({
+        kind: 'clear3', from: fromS, to: toS, pay,
+        msg: '🏳️ 連拉 ' + cnt + ' 次投降：' + mjSeatName(r, fromS) + ' 賠付 ' + pay + ' 番給 ' + mjSeatName(r, toS)
+      });
       mjHaptic([60, 40, 60]);
-      return true;
     }
-    if (action === 'settle') {
-      if (!e) return false;
-      mjSettleLaiEntry(r, g, key, '💰 停止追拉結清');
-      mjHaptic([25, 20, 25]);
-      return true;
-    }
-    if (action === 'settleAll') {
-      if (Object.keys(ledger).length === 0) return false;
-      mjSettleAllLai(r, g);
-      mjHaptic([35, 25, 35]);
-      return true;
-    }
-    return false;
+    return ok;
   });
 }
 
@@ -23526,6 +23558,7 @@ function mjFinishWin(room, game, opt) {
   if (!opt.selfDraw && game.head > game.tail) baseKeys.push('riverFish');
   const results = [];
   const laiEvents = Array.isArray(game.laiEvents) ? game.laiEvents.slice() : [];
+  const roundTxs = [];
   winners.forEach(w => {
     const keys = baseKeys.slice();
     const special = [];
@@ -23611,7 +23644,7 @@ function mjFinishWin(room, game, opt) {
       keys: keys,
       hand: (game.hands[w] || []).slice().concat(opt.selfDraw ? [] : [opt.tile])
     });
-    // 正宗港式台牌拉／踢半／第三家清數：暫記拉數，唔即時扣總分（除非觸發踢半或第三家清數）
+    // 收集本局所有交易，等所有贏家（包括雙響／三響）齊集先一次過做拉／踢半／清數
     if (opt.selfDraw) {
       const isNonDealerSelf = (w !== game.dealer);
       if (isNonDealerSelf && dBonus > 0) {
@@ -23620,14 +23653,13 @@ function mjFinishWin(room, game, opt) {
       active.forEach(s => {
         if (s === w) return;
         const charge = (isNonDealerSelf && s === game.dealer) ? (pts + dBonus) : pts;
-        const evs = mjApplyLaiTx(room, game, s, w, charge);
-        evs.forEach(ev => laiEvents.push(ev));
+        roundTxs.push({ from: s, to: w, fan: charge });
       });
     } else {
-      const evs = mjApplyLaiTx(room, game, bySeat, w, pts);
-      evs.forEach(ev => laiEvents.push(ev));
+      roundTxs.push({ from: bySeat, to: w, fan: pts });
     }
   });
+  mjApplyLaiRound(room, game, roundTxs).forEach(ev => laiEvents.push(ev));
   // 更新連莊計數：莊家有份贏 → 連莊 +1，否則歸零
   if (winners.indexOf(game.dealer) >= 0) {
     room.dealerStreak = (Number(room.dealerStreak) || 0) + 1;
@@ -26216,34 +26248,27 @@ function mjResultHTML(room, game) {
         const remain = canSurr ? 0 : (3 - (e.count % 3));
         const nextPulled = Math.ceil((Number(e.total) || 0) * 1.5);
         const kickHalf = Math.floor((Number(e.total) || 0) / 2);
-        const isInvolved = (mjMySeat === e.from || mjMySeat === e.to || mjIsHost(room));
+        const canClickSurr = canSurr && (mjMySeat === e.from || (mjIsHost(room) && mjIsBot(mjSeatInfo(room, e.from))));
         body += '<div style="padding:.36em .5em;border-radius:.52em;background:rgba(0,0,0,.32);border:1px solid rgba(251,191,36,.45);">';
         body += '<div style="display:flex;justify-content:space-between;align-items:center;gap:.4em;flex-wrap:wrap;">' +
           '<span style="font-size:.76em;font-weight:900;color:#fef08a;">' + wins[e.to] + '・' + escapeHtml(mjShort(mjSeatName(room, e.to), 6)) + ' 拉 ' + wins[e.from] + '・' + escapeHtml(mjShort(mjSeatName(room, e.from), 6)) + '（拉 ' + e.count + '）</span>' +
           '<b style="font-size:.9em;color:#fb923c;">暫記 ' + e.total + ' 番</b>' +
         '</div>';
         body += '<div style="font-size:.66em;color:#fde68a;opacity:.9;margin-top:.14em;">再拉：⌈×1.5⌉ = ' + nextPulled + ' 番＋新番　｜　踢半：⌊÷2⌋ = ' + kickHalf + ' 番</div>';
-        if (isInvolved) {
-          body += '<div class="mj-rs-lp-btns" style="margin-top:.3em;">';
-          if (canSurr) {
-            body += '<button type="button" class="mj-rs-lp-btn surr-open" data-mj="lai" data-a="surrender" data-k="' + k + '">' +
+        if (canClickSurr) {
+          body += '<div class="mj-rs-lp-btns" style="margin-top:.3em;">' +
+            '<button type="button" class="mj-rs-lp-btn surr-open" data-mj="lai" data-a="surrender" data-k="' + k + '">' +
               '<span class="main">🏳️ 連拉 ' + e.count + ' 次・投降結清</span>' +
-              '<span class="sub">賠付 ' + e.total + ' 番給 ' + escapeHtml(mjShort(mjSeatName(room, e.to), 5)) + '</span>' +
-            '</button>';
-          } else {
-            body += '<span style="font-size:.65em;color:#cbd5e1;align-self:center;">再連拉 ' + remain + ' 次先可投降</span>';
-          }
-          body += '<button type="button" class="mj-rs-lp-btn" style="background:linear-gradient(180deg,#bae6fd,#0284c7);color:#fff;border-color:#075985;" data-mj="lai" data-a="settle" data-k="' + k + '">' +
-            '<span class="main">💰 結清（停止追拉）</span>' +
-            '<span class="sub">' + escapeHtml(mjShort(mjSeatName(room, e.from), 4)) + ' 付 ' + e.total + ' 番</span>' +
-          '</button>';
-          body += '</div>';
+              '<span class="sub">賠付 ' + e.total + ' 番給 ' + escapeHtml(mjShort(mjSeatName(room, e.to), 5)) + '（唔投降自動繼續拉）</span>' +
+            '</button>' +
+          '</div>';
+        } else if (!canSurr) {
+          body += '<div style="font-size:.64em;color:#cbd5e1;margin-top:.16em;">自動續拉中（再連拉 ' + remain + ' 次先可投降）</div>';
+        } else {
+          body += '<div style="font-size:.64em;color:#fde68a;margin-top:.16em;">連拉 ' + e.count + ' 次：等待 ' + escapeHtml(mjShort(mjSeatName(room, e.from), 6)) + ' 決定是否投降（唔投降自動繼續拉）</div>';
         }
         body += '</div>';
       });
-      if (ledgerKeys.length > 1 && mjIsHost(room)) {
-        body += '<button type="button" class="mj-mini-btn" style="margin-top:.2em;align-self:center;" data-mj="lai" data-a="settleAll">💰 一次過結清全部 ' + ledgerKeys.length + ' 條拉數</button>';
-      }
       body += '</div>';
     }
     body += '</div>';
