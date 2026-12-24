@@ -23415,7 +23415,10 @@ function mjClaimCapability(room, game, seat, tileId) {
   const srcSeat = (game.phase === 'robkong' ? (game.robKong || {}).seat : (game.claim || {}).seat);
   const opts = { hu: false, pong: false, kong: false, chow: [] };
   if (mjCanWinWith(room, game, seat, tileId, false)) opts.hu = true;
-  if (game.phase === 'robkong') return opts;
+  if (game && game.passLock && opts.hu && game.passLock.hu && Array.isArray(game.passLock.hu[seat]) && game.passLock.hu[seat].indexOf(tileId) >= 0) {
+    opts.hu = false;
+  }
+  if (game.phase === 'robkong' || mjIsDingSeat(game, seat)) return opts;
   if (cnt >= 2) opts.pong = true;
   if (cnt >= 3) opts.kong = true;
   const t = TILE_MAP[tileId];
@@ -25920,78 +25923,90 @@ function mjActionsHTML(room, game, my) {
     }
     return parts.join('');
   }
+  const isDingMe = mjIsDingSeat(game, my);
+  const peekBtnHtml = (isDingMe && game.phase !== 'ended' && room.status !== 'lobby')
+    ? '<button type="button" class="mj-act peek" data-mj="togglePeek">' + (mjPeekOpen ? '🙈 收起偷睇' : '👁 偷睇別家牌') + '</button>'
+    : '';
   if (game.phase === 'claim' || game.phase === 'robkong') {
     const isRob = game.phase === 'robkong';
     const c = isRob ? game.robKong : game.claim;
     if (c && c.seat !== my && !(c.claims && c.claims[my])) {
       const o = mjClaimCapability(room, game, my, c.tile);
       if (o.hu) parts.push('<button type="button" class="mj-act hu" data-mj="claim" data-type="hu">' + (isRob ? '搶槓胡' : '胡') + '！</button>');
-      if (!isRob) {
+      if (!isRob && !isDingMe) {
         if (o.kong) parts.push('<button type="button" class="mj-act kong" data-mj="claim" data-type="kong">槓</button>');
         if (o.pong) parts.push('<button type="button" class="mj-act pong" data-mj="claim" data-type="pong">碰</button>');
         o.chow.forEach(p => {
           parts.push('<button type="button" class="mj-act chow" data-mj="claim" data-type="chow" data-p1="' + p[0] + '" data-p2="' + p[1] + '">上 ' + mjTileText(p[0]) + mjTileText(p[1]) + '</button>');
         });
       }
-      parts.push('<button type="button" class="mj-act pass" data-mj="pass">過</button>');
+      if (!isDingMe || o.hu) {
+        parts.push('<button type="button" class="mj-act pass" data-mj="pass">過</button>');
+      } else {
+        parts.push('<span class="mj-wait">⚡ 叮牌中（只等自摸／食糊）</span>');
+      }
     } else if (c && c.claims && c.claims[my]) {
       parts.push('<span class="mj-wait">已決定，等待其他玩家…</span>');
     } else {
       parts.push('<span class="mj-wait">等待其他玩家決定…</span>');
     }
+    if (peekBtnHtml) parts.push(peekBtnHtml);
     return parts.join('');
   }
   if (game.phase === 'discard' && game.turn === my) {
     if (game.drawn && mjCanWinWith(room, game, my, game.drawn, true)) {
       parts.push('<button type="button" class="mj-act hu" data-mj="selfwin">自摸！</button>');
     }
-    const hand = game.hands[my] || [];
-    const seen = {};
-    hand.forEach(id => {
-      if (seen[id]) return;
-      seen[id] = 1;
-      const cnt = hand.filter(x => x === id).length;
-      if (cnt >= 4) parts.push('<button type="button" class="mj-act kong" data-mj="kongClosed" data-id="' + id + '">暗槓 ' + mjTileText(id) + '</button>');
-    });
-    (game.melds[my] || []).forEach(m => {
-      if (m.type === 'pong' && hand.indexOf(m.tile) >= 0) {
-        parts.push('<button type="button" class="mj-act kong" data-mj="kongAdded" data-id="' + m.tile + '">加槓 ' + mjTileText(m.tile) + '</button>');
+    if (!isDingMe) {
+      const hand = game.hands[my] || [];
+      const seen = {};
+      hand.forEach(id => {
+        if (seen[id]) return;
+        seen[id] = 1;
+        const cnt = hand.filter(x => x === id).length;
+        if (cnt >= 4) parts.push('<button type="button" class="mj-act kong" data-mj="kongClosed" data-id="' + id + '">暗槓 ' + mjTileText(id) + '</button>');
+      });
+      (game.melds[my] || []).forEach(m => {
+        if (m.type === 'pong' && hand.indexOf(m.tile) >= 0) {
+          parts.push('<button type="button" class="mj-act kong" data-mj="kongAdded" data-id="' + m.tile + '">加槓 ' + mjTileText(m.tile) + '</button>');
+        }
+      });
+      const isFirstDraw = ((game.drawCount && game.drawCount[my]) || 0) === 1 && (game.meldCount || 0) === 0;
+      const dingLabel = (isFirstDraw && !(game.tianDing && game.tianDing[my]))
+        ? (mjDingMode ? '地叮 +40✔' : '地叮 +40')
+        : (mjDingMode ? '叮 ✔' : '叮');
+      if (mjSelectedTile) {
+        const canDingNow = mjIsTenpaiAfterDiscard(room, game, my, mjSelectedTile);
+        if (!canDingNow && mjDingMode) mjDingMode = false;
+        parts.push('<button type="button" class="mj-act play" data-mj="discard">出牌</button>');
+        parts.push('<button type="button" class="mj-act ding' + (mjDingMode ? ' on' : '') + '" data-mj="ding"' + (canDingNow ? '' : ' disabled') + '>' + (canDingNow ? dingLabel : '叮（未叫胡）') + '</button>');
+      } else {
+        parts.push('<span class="mj-wait">揀一張牌打出</span>');
       }
-    });
-    const isFirstDraw = ((game.drawCount && game.drawCount[my]) || 0) === 1 && (game.meldCount || 0) === 0;
-    const dingLabel = (isFirstDraw && !(game.tianDing && game.tianDing[my]))
-      ? (mjDingMode ? '地叮 +40✔' : '地叮 +40')
-      : (mjDingMode ? '叮 ✔' : '叮');
-    if (mjSelectedTile) {
-      const canDingNow = mjIsTenpaiAfterDiscard(room, game, my, mjSelectedTile);
-      if (!canDingNow && mjDingMode) mjDingMode = false;
-      parts.push('<button type="button" class="mj-act play" data-mj="discard">出牌</button>');
-      parts.push('<button type="button" class="mj-act ding' + (mjDingMode ? ' on' : '') + '" data-mj="ding"' + (canDingNow ? '' : ' disabled') + '>' + (canDingNow ? dingLabel : '叮（未叫胡）') + '</button>');
+      if (game.chase && game.chase.tile && game.chase.seats && game.chase.seats.length >= 2) {
+        parts.push('<span class="mj-chase-pill">⚠️ 追牌 ' + mjTileText(game.chase.tile) + ' (' + game.chase.seats.length + '/3)</span>');
+      }
     } else {
-      parts.push('<span class="mj-wait">揀一張牌打出</span>');
+      if (game.tianDing && game.tianDing[my]) parts.push('<span class="mj-wait">⚡ 已天叮 (+60番)</span>');
+      else if (game.deiDing && game.deiDing[my]) parts.push('<span class="mj-wait">🔥 已地叮 (+40番)</span>');
+      else parts.push('<span class="mj-wait">已叮牌（自動摸打中…）</span>');
     }
-    if (game.chase && game.chase.tile && game.chase.seats && game.chase.seats.length >= 2) {
-      parts.push('<span class="mj-chase-pill">⚠️ 追牌 ' + mjTileText(game.chase.tile) + ' (' + game.chase.seats.length + '/3)</span>');
-    }
-    if (game.tianDing && game.tianDing[my]) parts.push('<span class="mj-wait">⚡ 已天叮 (+60番)</span>');
-    else if (game.deiDing && game.deiDing[my]) parts.push('<span class="mj-wait">🔥 已地叮 (+40番)</span>');
-    else if (game.ding[my]) parts.push('<span class="mj-wait">已叮牌（自動摸打胡）</span>');
-    if (mjIsDingSeat(game, my)) {
-      parts.push('<button type="button" class="mj-act peek" data-mj="togglePeek">' + (mjPeekOpen ? '🙈 收起偷睇' : '👁 偷睇別家牌') + '</button>');
-    }
+    if (peekBtnHtml) parts.push(peekBtnHtml);
     return parts.join('');
   }
   if (game.phase === 'discard') {
     const extras = [];
-    if (mjIsDingSeat(game, my)) {
-      extras.push('<button type="button" class="mj-act peek" data-mj="togglePeek">' + (mjPeekOpen ? '🙈 收起偷睇' : '👁 偷睇別家牌') + '</button>');
+    if (isDingMe) {
       extras.push('<span class="mj-wait">⚡ 叮牌自動摸打中…</span>');
+      extras.push(peekBtnHtml);
     } else {
       extras.push('<span class="mj-wait">等待 ' + escapeHtml(mjShort(mjSeatName(room, game.turn), 6)) + ' 出牌…</span>');
     }
     return extras.join('');
   }
-  if (game.phase === 'draw') return '<span class="mj-wait">摸牌中…</span>';
+  if (game.phase === 'draw') {
+    return '<span class="mj-wait">摸牌中…</span>' + peekBtnHtml;
+  }
   return '';
 }
 
