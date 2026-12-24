@@ -23003,7 +23003,9 @@ function mjCheckChase(room, game, seat, tileId) {
         room.scores[first] = (room.scores[first] || 0) - pen;
         room.scores[s] = (room.scores[s] || 0) + pen;
       });
-      game.log.push('⚠️ 追牌連出 4 家「' + mjTileText(prevTile) + '」！' + mjSeatName(room, first) + ' 罰給每家 ' + pen + ' 番！');
+      const chaseMsg = '⚠️ 追牌連出 4 家「' + mjTileText(prevTile) + '」！' + mjSeatName(room, first) + ' 罰給每家 ' + pen + ' 番（' + (isPrevZ ? '風字牌' : '數字牌') + '）！';
+      game.log.push(chaseMsg);
+      game.lastChaseAlert = { text: chaseMsg, ts: Date.now() };
     } else {
       // 第四家出唔到 → 第四家罰（風字 2番/人，數字 4番/人）
       const pen = isPrevZ ? 2 : 4;
@@ -23012,7 +23014,9 @@ function mjCheckChase(room, game, seat, tileId) {
         room.scores[seat] = (room.scores[seat] || 0) - pen;
         room.scores[s] = (room.scores[s] || 0) + pen;
       });
-      game.log.push('⚠️ 追牌失敗！' + mjSeatName(room, seat) + ' 出唔到「' + mjTileText(prevTile) + '」，罰給每家 ' + pen + ' 番！');
+      const chaseMsg = '⚠️ 追牌失敗！' + mjSeatName(room, seat) + ' 出唔到「' + mjTileText(prevTile) + '」，罰給每家 ' + pen + ' 番（' + (isPrevZ ? '風字牌' : '數字牌') + '）！';
+      game.log.push(chaseMsg);
+      game.lastChaseAlert = { text: chaseMsg, ts: Date.now() };
     }
     game.chase = { tile: null, seats: [] };
     return;
@@ -23789,6 +23793,7 @@ function mjDoResolveClaim(room, game) {
   const tc = byType('chow')[0];
   if (tc != null && mjNextSeat(room, c.seat) === tc) { mjApplyClaimMeld(room, game, tc, c, 'chow'); return true; }
   game.claim = null;
+  mjCheckChase(room, game, c.seat, c.tile);
   mjPassTurn(room, game, c.seat);
   return true;
 }
@@ -25430,7 +25435,7 @@ function mjBgmStop() {
   if (typeof startBgmIfEnabled === 'function') startBgmIfEnabled();
 }
 
-let mjFxState = { disc: -1, turn: -1, hand: -1, phase: '', ding: [false, false, false, false] };
+let mjFxState = { disc: -1, turn: -1, hand: -1, phase: '', ding: [false, false, false, false], chaseTs: -1 };
 function mjFxInit() {
   const c = mjEl('mjFx');
   if (!c) return;
@@ -25646,6 +25651,16 @@ function mjEmitFx(room, game) {
   }
   if (game.phase === 'discard' && game.turn === mjMySeat && mjFxState.turn !== game.turn) sfx('click');
   if (mjFxState.hand >= 0 && myHand > mjFxState.hand && game.phase === 'discard' && game.turn === mjMySeat) sfx('click');
+  if (game.lastChaseAlert && game.lastChaseAlert.ts && game.lastChaseAlert.ts !== mjFxState.chaseTs) {
+    if (mjFxState.chaseTs >= 0) {
+      mjToast(game.lastChaseAlert.text);
+      sfx('miss');
+      mjHaptic([40, 30, 40]);
+    }
+    mjFxState.chaseTs = game.lastChaseAlert.ts;
+  } else if (mjFxState.chaseTs < 0) {
+    mjFxState.chaseTs = 0;
+  }
   mjFxState.disc = disc;
   mjFxState.turn = game.turn;
   mjFxState.hand = myHand;
@@ -26324,9 +26339,16 @@ function mjResultHTML(room, game) {
       const modeDesc = r.flowerHu
         ? (r.alsoHandWin ? '花胡＋副牌疊加' : '花胡搶糊')
         : (w.selfDraw ? '自摸' : ('食 ' + escapeHtml(mjSeatName(room, r.loser)) + ' 出銃'));
+      const winTilePill = r.tile
+        ? '<span class="mj-rs-wintile" style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(251,191,36,.6);border-radius:8px;padding:2px 6px;margin-left:6px;vertical-align:middle;">' +
+            '<span style="font-size:.76em;color:#fde68a;font-weight:700;">' + (w.selfDraw ? '摸' : (r.rob ? '搶' : '食')) + '</span>' +
+            mjTileHTML(r.tile, 'xs') +
+            '<span style="font-size:.82em;color:#fff;font-weight:700;">' + escapeHtml(mjTileText(r.tile)) + '</span>' +
+          '</span>'
+        : '';
       body += '<div class="mj-rs-winner">';
       body += '<div class="mj-rs-win-top">' +
-        '<div class="mj-rs-who"><span class="nm">🏆 ' + wins[ws] + '・' + nm + '</span><span class="desc">' + modeDesc + '</span></div>' +
+        '<div class="mj-rs-who"><span class="nm">🏆 ' + wins[ws] + '・' + nm + '</span><span class="desc">' + modeDesc + winTilePill + '</span></div>' +
         '<div class="mj-rs-bigfan"><b>' + (Number(w.fan) || 0) + '</b><small>番</small></div>' +
       '</div>';
 
